@@ -34,8 +34,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
 
-      - name: Run mathematical and spatial test suite
-        run: pytest -v test_seir_multihote.py test_seir_spatial.py
+      - name: Run mathematical, spatial and surveillance test suite
+        run: pytest -v test_seir_multihote.py test_seir_spatial.py test_seuils_surveillance.py
 
       - name: Assemble minimal static site artifact
         run: |

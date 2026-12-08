@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T22:55:34Z",
-  "date_coupure": "2026-12-07",
+  "updated_at": "2026-12-08T17:09:14Z",
+  "date_coupure": "2026-12-08",
   "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
   "indicateurs": {
     "cas_oms_cumules": 993,
@@ -104,7 +104,8 @@
       "verification_scipy": {
         "rayon_spectral": 3.5,
         "abscisse_spectrale_fv": 0.181115
-      }
+      },
+      "categorie": "zoonose_h5n1"
     },
     {
       "id": "h2_h5n1_actuel",
@@ -171,7 +172,8 @@
       "verification_scipy": {
         "rayon_spectral": 3.273853,
         "abscisse_spectrale_fv": 0.240434
-      }
+      },
+      "categorie": "zoonose_h5n1"
     },
     {
       "id": "h3_retro_mammifere",
@@ -238,7 +240,8 @@
       "verification_scipy": {
         "rayon_spectral": 2.897972,
         "abscisse_spectrale_fv": 0.15786
-      }
+      },
+      "categorie": "zoonose_h5n1"
     },
     {
       "id": "h4_verrou_ha",
@@ -305,7 +308,8 @@
       "verification_scipy": {
         "rayon_spectral": 2.770577,
         "abscisse_spectrale_fv": 0.196386
-      }
+      },
+      "categorie": "zoonose_h5n1"
     },
     {
       "id": "h5_controle",
@@ -372,6 +376,279 @@
       "verification_scipy": {
         "rayon_spectral": 0.880922,
         "abscisse_spectrale_fv": -0.013439
+      },
+      "categorie": "zoonose_h5n1"
+    },
+    {
+      "id": "h6_saisonniere_h3n2",
+      "categorie": "grippe_humaine",
+      "label": "H6. Grippe saisonnière A(H3N2) (3 âges)",
+      "description": "Grippe humaine saisonnière A(H3N2) structurée par âge (matrice de contacts assortative POLYMOD/Prem). R0 intrinsèque = 1,60 (Yang 2020), immunité résiduelle [16 %, 25 %, 30 %] abaissant Re initial à 1,28 (Biggerstaff 2014), incubation 1,4 j (Lessler 2009) et durée infectieuse 2,8 j (Vink 2014).",
+      "horizon": 180,
+      "noms": [
+        "Enfants (0-17 ans)",
+        "Adultes (18-64 ans)",
+        "Seniors (65+ ans)"
+      ],
+      "N": [
+        21000,
+        58000,
+        21000
+      ],
+      "beta": [
+        [
+          0.4326,
+          0.239,
+          0.036
+        ],
+        [
+          0.0865,
+          0.3811,
+          0.0577
+        ],
+        [
+          0.036,
+          0.1593,
+          0.1339
+        ]
+      ],
+      "incubation": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "infectieuse": [
+        2.8,
+        2.8,
+        2.8
+      ],
+      "mu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "I0": [
+        15.0,
+        10.0,
+        2.0
+      ],
+      "immunity": [
+        0.16,
+        0.25,
+        0.3
+      ],
+      "intervention": {
+        "active": false,
+        "day": 28,
+        "reduction": 0.25
+      },
+      "verification_scipy": {
+        "rayon_spectral": 1.277493,
+        "abscisse_spectrale_fv": 0.062432
+      }
+    },
+    {
+      "id": "h7_pandemie_2009",
+      "categorie": "grippe_humaine",
+      "label": "H7. Pandémie 2009 A(H1N1)pdm09",
+      "description": "Grippe pandémique 2009 A(H1N1)pdm09 (Fraser 2009, Biggerstaff 2014, Van Kerkhove 2013): R0 intrinsèque = 1,54, immunité croisée concentrée chez les seniors (32 % contre 2 % chez les enfants) portant Re à 1,47 avec fort taux d'attaque pédiatrique et pic syndromique supérieur aux seuils saisonniers.",
+      "horizon": 180,
+      "noms": [
+        "Enfants (0-17 ans)",
+        "Adultes (18-64 ans)",
+        "Seniors (65+ ans)"
+      ],
+      "N": [
+        21000,
+        58000,
+        21000
+      ],
+      "beta": [
+        [
+          0.4509,
+          0.2491,
+          0.0376
+        ],
+        [
+          0.0739,
+          0.3256,
+          0.0493
+        ],
+        [
+          0.0308,
+          0.1361,
+          0.1144
+        ]
+      ],
+      "incubation": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "infectieuse": [
+        2.8,
+        2.8,
+        2.8
+      ],
+      "mu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "I0": [
+        15.0,
+        10.0,
+        2.0
+      ],
+      "immunity": [
+        0.02,
+        0.08,
+        0.32
+      ],
+      "intervention": {
+        "active": false,
+        "day": 21,
+        "reduction": 0.3
+      },
+      "verification_scipy": {
+        "rayon_spectral": 1.470597,
+        "abscisse_spectrale_fv": 0.102283
+      }
+    },
+    {
+      "id": "h8_pandemie_1918",
+      "categorie": "grippe_humaine",
+      "label": "H8. Pandémie sévère 1918 A(H1N1)",
+      "description": "Référence pandémique sévère de 1918 (Mills 2004, Biggerstaff 2014): incubation 1,9 j, durée infectieuse 4,1 j, R0 intrinsèque = 2,39 et Re initial = 1,97 en population largement susceptible. Activez l'intervention précoce (jour 21, -30 % selon Bin Nafisah 2018) pour mesurer le recul du pic.",
+      "horizon": 180,
+      "noms": [
+        "Enfants (0-17 ans)",
+        "Adultes (18-64 ans)",
+        "Seniors (65+ ans)"
+      ],
+      "N": [
+        21000,
+        58000,
+        21000
+      ],
+      "beta": [
+        [
+          0.441,
+          0.2436,
+          0.0368
+        ],
+        [
+          0.0882,
+          0.3885,
+          0.0588
+        ],
+        [
+          0.0368,
+          0.1624,
+          0.1365
+        ]
+      ],
+      "incubation": [
+        1.9,
+        1.9,
+        1.9
+      ],
+      "infectieuse": [
+        4.1,
+        4.1,
+        4.1
+      ],
+      "mu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "I0": [
+        15.0,
+        10.0,
+        2.0
+      ],
+      "immunity": [
+        0.15,
+        0.2,
+        0.25
+      ],
+      "intervention": {
+        "active": false,
+        "day": 21,
+        "reduction": 0.3
+      },
+      "verification_scipy": {
+        "rayon_spectral": 1.971454,
+        "abscisse_spectrale_fv": 0.137399
+      }
+    },
+    {
+      "id": "h9_vaccin_pediatrique",
+      "categorie": "grippe_humaine",
+      "label": "H9. Vaccination pédiatrique (effet indirect)",
+      "description": "Variante d'intervention sur H6 A(H3N2): la couverture vaccinale pédiatrique élevée (immunité enfants portée à 60 %, Loeb 2010 JAMA / Charu 2011) abaisse Re sous 1 (0,97) et protège indirectement adultes et seniors non vaccinés, maintenant la courbe sous les seuils MEM et MASS.",
+      "horizon": 180,
+      "noms": [
+        "Enfants (0-17 ans)",
+        "Adultes (18-64 ans)",
+        "Seniors (65+ ans)"
+      ],
+      "N": [
+        21000,
+        58000,
+        21000
+      ],
+      "beta": [
+        [
+          0.4326,
+          0.239,
+          0.036
+        ],
+        [
+          0.0865,
+          0.3811,
+          0.0577
+        ],
+        [
+          0.036,
+          0.1593,
+          0.1339
+        ]
+      ],
+      "incubation": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "infectieuse": [
+        2.8,
+        2.8,
+        2.8
+      ],
+      "mu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "I0": [
+        15.0,
+        10.0,
+        2.0
+      ],
+      "immunity": [
+        0.6,
+        0.25,
+        0.3
+      ],
+      "intervention": {
+        "active": false,
+        "day": 28,
+        "reduction": 0.25
+      },
+      "verification_scipy": {
+        "rayon_spectral": 0.968989,
+        "abscisse_spectrale_fv": -0.007435
       }
     }
   ],
@@ -1132,6 +1409,517 @@
         "rayon_spectral_spatial": 3.735926,
         "abscisse_spectrale_spatiale": 0.273769,
         "foyers_atteints": 10
+      }
+    }
+  },
+  "surveillance_mem_mass": {
+    "referentiel": "Saisons hivernales calibrées sur l'échelle Sentinelles France (ILI pour 100 000 hab.), MEM corrigé (Bracher et Littek 2024/2025, JRSS-A) et consensus MASS (Pelat et al. 2017, SpF).",
+    "parametres_defaut": {
+      "fraction_consultation": 0.12,
+      "fond_non_grippal": 22.0,
+      "seuil_virologique_ecdc": 0.1,
+      "exclure_covid": true,
+      "delta_map_pct": 2.8
+    },
+    "saisons_historiques": [
+      {
+        "label": "2015-2016",
+        "taux_hebdo": [
+          16.16,
+          17.0,
+          17.84,
+          18.68,
+          19.48,
+          20.26,
+          20.99,
+          21.7,
+          22.45,
+          23.5,
+          25.47,
+          29.8,
+          39.06,
+          57.0,
+          87.59,
+          132.59,
+          188.73,
+          246.25,
+          291.13,
+          310.94,
+          300.89,
+          265.89,
+          217.11,
+          166.02,
+          120.27,
+          83.3,
+          55.82,
+          37.12,
+          25.61,
+          19.21,
+          15.9,
+          14.17,
+          13.14,
+          12.38,
+          11.77,
+          11.24,
+          10.8,
+          10.45,
+          10.2,
+          10.05,
+          10.0,
+          10.05,
+          10.2,
+          10.45,
+          10.8,
+          11.24,
+          11.76,
+          12.36,
+          13.02,
+          13.75,
+          14.52,
+          15.32
+        ],
+        "perturbee_covid": false,
+        "sous_type": "A(H1N1)pdm09 + B"
+      },
+      {
+        "label": "2016-2017",
+        "taux_hebdo": [
+          17.6,
+          18.5,
+          19.41,
+          20.3,
+          21.22,
+          22.27,
+          23.97,
+          27.83,
+          37.46,
+          59.53,
+          102.72,
+          172.63,
+          263.54,
+          353.37,
+          410.24,
+          410.18,
+          353.21,
+          263.27,
+          172.26,
+          102.25,
+          58.97,
+          36.82,
+          27.12,
+          23.2,
+          21.45,
+          20.35,
+          19.41,
+          18.5,
+          17.6,
+          16.71,
+          15.84,
+          15.01,
+          14.24,
+          13.53,
+          12.89,
+          12.33,
+          11.86,
+          11.49,
+          11.22,
+          11.05,
+          11.0,
+          11.05,
+          11.22,
+          11.49,
+          11.86,
+          12.33,
+          12.89,
+          13.53,
+          14.24,
+          15.01,
+          15.84,
+          16.71
+        ],
+        "perturbee_covid": false,
+        "sous_type": "A(H3N2)"
+      },
+      {
+        "label": "2017-2018",
+        "taux_hebdo": [
+          16.6,
+          17.52,
+          18.48,
+          19.58,
+          21.19,
+          24.25,
+          30.81,
+          44.57,
+          70.62,
+          113.6,
+          174.05,
+          244.74,
+          310.36,
+          352.83,
+          360.22,
+          333.08,
+          282.92,
+          224.58,
+          169.02,
+          121.53,
+          83.85,
+          56.37,
+          38.42,
+          28.07,
+          22.74,
+          20.09,
+          18.61,
+          17.55,
+          16.6,
+          15.71,
+          14.84,
+          14.01,
+          13.24,
+          12.53,
+          11.89,
+          11.33,
+          10.86,
+          10.49,
+          10.22,
+          10.05,
+          10.0,
+          10.05,
+          10.22,
+          10.49,
+          10.86,
+          11.33,
+          11.89,
+          12.53,
+          13.24,
+          14.01,
+          14.84,
+          15.71
+        ],
+        "perturbee_covid": false,
+        "sous_type": "A(H1N1)pdm09 + B/Yamagata"
+      },
+      {
+        "label": "2018-2019",
+        "taux_hebdo": [
+          15.72,
+          16.5,
+          17.28,
+          18.06,
+          18.8,
+          19.52,
+          20.19,
+          20.82,
+          21.42,
+          22.15,
+          23.59,
+          27.48,
+          37.97,
+          62.34,
+          109.03,
+          180.91,
+          266.6,
+          338.89,
+          367.26,
+          338.16,
+          265.16,
+          178.76,
+          106.22,
+          58.91,
+          33.96,
+          22.96,
+          18.62,
+          16.8,
+          15.78,
+          14.95,
+          14.2,
+          13.48,
+          12.81,
+          12.19,
+          11.63,
+          11.15,
+          10.74,
+          10.42,
+          10.19,
+          10.05,
+          10.0,
+          10.05,
+          10.19,
+          10.42,
+          10.74,
+          11.15,
+          11.63,
+          12.19,
+          12.81,
+          13.48,
+          14.2,
+          14.94
+        ],
+        "perturbee_covid": false,
+        "sous_type": "A(H3N2) + A(H1N1)pdm09"
+      },
+      {
+        "label": "2019-2020",
+        "taux_hebdo": [
+          15.6,
+          16.5,
+          17.4,
+          18.29,
+          19.16,
+          19.99,
+          20.77,
+          21.54,
+          22.43,
+          23.86,
+          27.01,
+          34.41,
+          50.25,
+          79.4,
+          124.22,
+          180.15,
+          233.76,
+          266.97,
+          266.6,
+          232.65,
+          178.32,
+          121.69,
+          76.22,
+          46.46,
+          30.06,
+          22.16,
+          18.59,
+          16.81,
+          15.67,
+          14.72,
+          13.84,
+          13.01,
+          12.24,
+          11.53,
+          10.89,
+          10.33,
+          9.86,
+          9.49,
+          9.22,
+          9.05,
+          9.0,
+          9.05,
+          9.22,
+          9.49,
+          9.86,
+          10.33,
+          10.89,
+          11.53,
+          12.24,
+          13.01,
+          13.84,
+          14.71
+        ],
+        "perturbee_covid": false,
+        "sous_type": "A(H1N1)pdm09 + B/Victoria"
+      },
+      {
+        "label": "2020-2021",
+        "taux_hebdo": [
+          11.52,
+          12.0,
+          12.48,
+          12.97,
+          13.44,
+          13.92,
+          14.41,
+          14.95,
+          15.58,
+          16.37,
+          17.38,
+          18.62,
+          20.05,
+          21.51,
+          22.79,
+          23.65,
+          23.88,
+          23.42,
+          22.34,
+          20.83,
+          19.16,
+          17.54,
+          16.11,
+          14.94,
+          14.01,
+          13.25,
+          12.62,
+          12.06,
+          11.54,
+          11.05,
+          10.58,
+          10.14,
+          9.73,
+          9.35,
+          9.01,
+          8.71,
+          8.46,
+          8.26,
+          8.12,
+          8.03,
+          8.0,
+          8.03,
+          8.12,
+          8.26,
+          8.46,
+          8.71,
+          9.01,
+          9.35,
+          9.73,
+          10.14,
+          10.58,
+          11.04
+        ],
+        "perturbee_covid": true,
+        "sous_type": "Compression INP COVID-19 (-92 à -99 %)"
+      },
+      {
+        "label": "2021-2022",
+        "taux_hebdo": [
+          14.84,
+          15.5,
+          16.16,
+          16.82,
+          17.45,
+          18.06,
+          18.62,
+          19.15,
+          19.62,
+          20.03,
+          20.37,
+          20.64,
+          20.84,
+          20.96,
+          21.02,
+          21.04,
+          21.14,
+          21.68,
+          23.47,
+          28.13,
+          38.08,
+          55.8,
+          82.07,
+          113.81,
+          143.43,
+          161.32,
+          160.66,
+          141.48,
+          110.59,
+          77.63,
+          50.2,
+          31.41,
+          20.48,
+          14.96,
+          12.42,
+          11.27,
+          10.71,
+          10.37,
+          10.16,
+          10.04,
+          10.0,
+          10.04,
+          10.16,
+          10.36,
+          10.63,
+          10.97,
+          11.38,
+          11.85,
+          12.38,
+          12.94,
+          13.55,
+          14.18
+        ],
+        "perturbee_covid": true,
+        "sous_type": "Vague tardive atypique post-INP"
+      },
+      {
+        "label": "2022-2023",
+        "taux_hebdo": [
+          17.16,
+          18.01,
+          18.89,
+          19.9,
+          21.44,
+          24.69,
+          32.5,
+          50.12,
+          84.4,
+          139.77,
+          211.83,
+          283.54,
+          330.69,
+          335.99,
+          300.82,
+          243.19,
+          183.74,
+          133.7,
+          94.64,
+          65.11,
+          44.39,
+          31.76,
+          25.22,
+          22.19,
+          20.7,
+          19.72,
+          18.85,
+          18.0,
+          17.16,
+          16.32,
+          15.52,
+          14.75,
+          14.02,
+          13.36,
+          12.76,
+          12.24,
+          11.8,
+          11.45,
+          11.2,
+          11.05,
+          11.0,
+          11.05,
+          11.2,
+          11.45,
+          11.8,
+          12.24,
+          12.76,
+          13.36,
+          14.02,
+          14.75,
+          15.52,
+          16.32
+        ],
+        "perturbee_covid": false,
+        "sous_type": "Rebond A(H3N2) + B/Victoria"
+      }
+    ],
+    "verification_scipy": {
+      "mem_corrige_hors_covid": {
+        "nb_saisons": 6,
+        "n_par_saison": 1,
+        "seuil_epidemique": 57.14,
+        "seuil_moyen": 324.58,
+        "seuil_eleve": 429.73,
+        "seuil_tres_eleve": 512.55,
+        "facteur_quantile_tres_eleve": 2.7765
+      },
+      "mem_defaut_hors_covid": {
+        "nb_saisons": 6,
+        "n_par_saison": 5,
+        "seuil_epidemique": 57.14,
+        "seuil_moyen": 284.83,
+        "seuil_eleve": 377.66,
+        "seuil_tres_eleve": 427.81,
+        "facteur_quantile_tres_eleve": 1.96
+      },
+      "mem_corrige_avec_covid": {
+        "nb_saisons": 8,
+        "seuil_epidemique": 57.28,
+        "seuil_moyen": 170.26,
+        "seuil_eleve": 916.1,
+        "seuil_tres_eleve": 2374.38
       }
     }
   }

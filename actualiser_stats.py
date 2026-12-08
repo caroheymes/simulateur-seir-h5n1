@@ -30,6 +30,16 @@ from seir_spatial import (
     territoire_depuis_dict,
     territoire_vers_dict,
 )
+from seuils_surveillance import (
+    FOND_NON_GRIPPAL_DEFAUT,
+    FRACTION_CONSULTATION_DEFAUT,
+    SAISONS_HISTORIQUES_DEFAUT,
+    SEUIL_VIROLOGIQUE_ECDC,
+    calculer_seuils_mem_corrige,
+    calculer_seuils_mem_defaut,
+    saisons_historiques_depuis_dict,
+    saisons_historiques_vers_dict,
+)
 
 RACINE = Path(__file__).resolve().parent
 FICHIER_STATS_DEFAUT = RACINE / "stats_h5n1.json"
@@ -136,6 +146,14 @@ def valider_et_enrichir_scenarios(donnees: dict[str, Any]) -> dict[str, Any]:
         if n < 2 or n > 4:
             raise ValueError(f"Scénario {sc.get('id')}: le nombre d'hôtes doit être dans [2, 4].")
 
+        if "categorie" not in sc:
+            sc_id = str(sc.get("id", ""))
+            sc["categorie"] = (
+                "grippe_humaine"
+                if sc_id.startswith(("h6_", "h7_", "h8_", "h9_"))
+                else "zoonose_h5n1"
+            )
+
         # Si le scénario représente la zoonose actuelle (H2 ou H5), synchronise beta_HH avec r0_humain
         if sc.get("id") in {"h2_h5n1_actuel", "h5_controle"} and n >= 3:
             duree_inf_h = float(sc["infectieuse"][2])
@@ -189,6 +207,59 @@ def valider_et_enrichir_scenarios(donnees: dict[str, Any]) -> dict[str, Any]:
             "foyers_atteints": sum(1 for j in res_sp.jours_arrivee.values() if j is not None),
         }
         donnees["carte_foyers"][tid] = terr_out
+
+    # Validation et enrichissement des seuils de surveillance MEM corrigé / MASS
+    surv_bloc = donnees.get("surveillance_mem_mass")
+    if isinstance(surv_bloc, dict) and isinstance(surv_bloc.get("saisons_historiques"), list):
+        saisons = saisons_historiques_depuis_dict(surv_bloc["saisons_historiques"])
+    else:
+        saisons = SAISONS_HISTORIQUES_DEFAUT
+
+    mem_cor_clean = calculer_seuils_mem_corrige(saisons, exclure_covid=True)
+    mem_def_clean = calculer_seuils_mem_defaut(saisons, exclure_covid=True)
+    mem_cor_covid = calculer_seuils_mem_corrige(saisons, exclure_covid=False)
+
+    donnees["surveillance_mem_mass"] = {
+        "referentiel": (
+            "Saisons hivernales calibrées sur l'échelle Sentinelles France (ILI pour 100 000 hab.), "
+            "MEM corrigé (Bracher et Littek 2024/2025, JRSS-A) et consensus MASS (Pelat et al. 2017, SpF)."
+        ),
+        "parametres_defaut": {
+            "fraction_consultation": FRACTION_CONSULTATION_DEFAUT,
+            "fond_non_grippal": FOND_NON_GRIPPAL_DEFAUT,
+            "seuil_virologique_ecdc": SEUIL_VIROLOGIQUE_ECDC,
+            "exclure_covid": True,
+            "delta_map_pct": 2.8,
+        },
+        "saisons_historiques": saisons_historiques_vers_dict(saisons),
+        "verification_scipy": {
+            "mem_corrige_hors_covid": {
+                "nb_saisons": mem_cor_clean.nb_saisons,
+                "n_par_saison": mem_cor_clean.n_par_saison,
+                "seuil_epidemique": round(mem_cor_clean.seuil_epidemique, 2),
+                "seuil_moyen": round(mem_cor_clean.seuil_moyen, 2),
+                "seuil_eleve": round(mem_cor_clean.seuil_eleve, 2),
+                "seuil_tres_eleve": round(mem_cor_clean.seuil_tres_eleve, 2),
+                "facteur_quantile_tres_eleve": round(mem_cor_clean.facteur_quantile_tres_eleve, 4),
+            },
+            "mem_defaut_hors_covid": {
+                "nb_saisons": mem_def_clean.nb_saisons,
+                "n_par_saison": mem_def_clean.n_par_saison,
+                "seuil_epidemique": round(mem_def_clean.seuil_epidemique, 2),
+                "seuil_moyen": round(mem_def_clean.seuil_moyen, 2),
+                "seuil_eleve": round(mem_def_clean.seuil_eleve, 2),
+                "seuil_tres_eleve": round(mem_def_clean.seuil_tres_eleve, 2),
+                "facteur_quantile_tres_eleve": round(mem_def_clean.facteur_quantile_tres_eleve, 4),
+            },
+            "mem_corrige_avec_covid": {
+                "nb_saisons": mem_cor_covid.nb_saisons,
+                "seuil_epidemique": round(mem_cor_covid.seuil_epidemique, 2),
+                "seuil_moyen": round(mem_cor_covid.seuil_moyen, 2),
+                "seuil_eleve": round(mem_cor_covid.seuil_eleve, 2),
+                "seuil_tres_eleve": round(mem_cor_covid.seuil_tres_eleve, 2),
+            },
+        },
+    }
 
     return donnees
 

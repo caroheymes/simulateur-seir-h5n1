@@ -39,7 +39,7 @@ jobs:
         run: python actualiser_stats.py
 
       - name: Run unit tests after update
-        run: pytest -q test_seir_multihote.py test_seir_spatial.py
+        run: pytest -q test_seir_multihote.py test_seir_spatial.py test_seuils_surveillance.py
 
       - name: Commit updated stats_h5n1.json if changed
         id: commit

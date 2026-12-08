@@ -219,8 +219,45 @@
     .scenario-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      align-items: center;
+      gap: 8px 14px;
       flex: 1;
+    }
+
+    .scenario-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scenario-group-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .scenario-group-tag.human {
+      background-color: #e9f2f9;
+      border-color: #b7d2e8;
+      color: #1e5a8a;
+    }
+
+    .scenario-btn.human-btn {
+      border-color: #c7d9e8;
+    }
+
+    .scenario-btn.human-btn[aria-pressed="true"] {
+      background-color: #1e5a8a;
+      border-color: #1e5a8a;
+      color: #ffffff;
     }
 
     .scenario-btn {
@@ -415,6 +452,18 @@
       background-color: var(--bg-subtle);
       border-color: var(--border-hairline);
       color: var(--ink-secondary);
+    }
+
+    .badge-warn {
+      background-color: var(--status-warn-bg);
+      border-color: var(--status-warn-border);
+      color: var(--status-warn-ink);
+    }
+
+    .badge-human {
+      background-color: #e9f2f9;
+      border-color: #b7d2e8;
+      color: #1e5a8a;
     }
 
     .delta-pill {
@@ -1658,10 +1707,147 @@
       color: var(--status-danger-ink);
     }
 
+    /* Panneau surveillance MEM corrigé / MASS */
+    .surv-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-inset);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .surv-slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .surv-slider-group label {
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .surv-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .surv-kpi-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .surv-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .surv-kpi-main {
+      font-family: var(--font-mono);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .surv-kpi-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .surv-chart-frame {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: #fdfcfa;
+      padding: 8px 8px 4px;
+      margin-bottom: 10px;
+    }
+
+    .surv-bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
+    .surv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surv-table th,
+    .surv-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+    }
+
+    .surv-table th {
+      font-family: var(--font-sans);
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background-color: var(--bg-inset);
+    }
+
+    .surv-table td.num,
+    .surv-table th.num {
+      text-align: right;
+    }
+
+    .surv-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .surv-empty-note {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-inset);
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
     /* Responsive */
     @media (max-width: 1240px) {
       .kpi-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .surv-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .surv-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
       .viz-row-2 {
         grid-template-columns: minmax(0, 1fr);
@@ -1705,8 +1891,8 @@
     <div class="topbar-inner">
       <div class="brand-block">
         <p class="brand-eyebrow">Dynamique compartimentale et nouvelle génération</p>
-        <h1 class="brand-title">Simulateur SEIR multi-populations et analyse spectrale K = F V<sup>-1</sup></h1>
-        <p class="brand-sub">Exploration dynamique d'hypothèses épidémiologiques, calcul exact du rayon spectral, des vecteurs propres et des bifurcations de seuil</p>
+        <h1 class="brand-title">Simulateur SEIR multi-populations, grippe humaine et analyse spectrale K = F V<sup>-1</sup></h1>
+        <p class="brand-sub">Scénarios zoonotiques H5N1 et grippe humaine (saisonnière et pandémique), rayon spectral exact, propagation spatiale et seuils opérationnels MEM corrigés / MASS</p>
       </div>
       <div class="topbar-actions">
         <button type="button" class="btn" id="btnFreezeRef" title="Figer le scénario courant comme référence A pour visualiser les écarts">
@@ -2092,6 +2278,105 @@
             <div id="trajectoriesContainer"></div>
             <div class="hover-readout tabular" id="hoverReadout">
               Déplacez le curseur sur une courbe pour inspecter l'état instantané (S, E, I, R) et l'écart par rapport à la référence A.
+            </div>
+          </div>
+        </section>
+
+        <!-- Bloc 1bis: Surveillance opérationnelle MEM corrigé (Bracher-Littek) et MASS (SpF) -->
+        <section class="panel" id="surveillanceMemMassPanel" aria-label="Seuils d'alerte MEM corrigés et consensus MASS">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Surveillance opérationnelle: seuils MEM corrigés (Bracher-Littek) et consensus MASS (SpF)</h2>
+              <p class="panel-subtitle">Incidence ILI hebdomadaire pour 100 000 humains, détection de surclassification MEM (n=1 + Student-t vs n=30/m + normale) et synthèse 3 flux x 3 modèles</p>
+            </div>
+            <div class="chart-toolbar">
+              <div class="segmented" role="group" aria-label="Mode d'affichage des seuils MEM">
+                <button type="button" class="seg-btn" data-mem-mode="comparatif" aria-pressed="true">Comparatif</button>
+                <button type="button" class="seg-btn" data-mem-mode="corrige" aria-pressed="false">MEM corrigé</button>
+                <button type="button" class="seg-btn" data-mem-mode="defaut" aria-pressed="false">MEM défaut</button>
+              </div>
+              <div class="comp-toggles" role="group" aria-label="Options méthodologiques de surveillance">
+                <button type="button" class="comp-pill" id="btnToggleExclCovid" aria-pressed="true">Exclure COVID 2020-2022</button>
+                <button type="button" class="comp-pill" id="btnToggleViroEcdc" aria-pressed="false">Filtre viro. ECDC (&ge; 10 %)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="surv-controls-row">
+              <div class="surv-slider-group">
+                <label for="sliderConsultFrac" title="Part des infections grippales aboutissant à une consultation ILI en médecine de ville (19,1 % asymptomatiques et 43,4 % subcliniques selon Furuya-Kanamori 2016)">Recours soins ILI</label>
+                <input type="range" id="sliderConsultFrac" min="2" max="30" step="1" value="12">
+                <span class="slider-readout tabular" id="valConsultFrac">12 %</span>
+              </div>
+              <div class="surv-slider-group">
+                <label for="sliderBgNonFlu" title="Incidence hebdomadaire hivernale de fond attribuable aux autres virus respiratoires (VRS, SARS-CoV-2, rhinovirus)">Fond non grippal</label>
+                <input type="range" id="sliderBgNonFlu" min="10" max="160" step="2" value="22">
+                <span class="slider-readout tabular" id="valBgNonFlu">22 /100k</span>
+              </div>
+              <span class="badge badge-neutral mono" id="survPopulationBadge">Pop. humaine: -</span>
+            </div>
+
+            <div class="surv-empty-note" id="survNoHumanNote" hidden>
+              Ce scénario ne comporte aucune sous-population humaine (hôtes animaux uniquement). Sélectionnez H2 à H5 (zoonose avec humains) ou H6 à H9 (grippe humaine) pour projeter les alertes MEM/MASS.
+            </div>
+
+            <div class="surv-kpi-grid">
+              <div class="surv-kpi-card">
+                <div class="surv-kpi-top">
+                  <span>MEM corrigé (n=1, Student-t)</span>
+                  <span class="badge badge-neutral" id="survKpiMemCorBadge">-</span>
+                </div>
+                <span class="surv-kpi-main tabular" id="survKpiPeak">-</span>
+                <span class="surv-kpi-sub" id="survKpiMemCorSub">-</span>
+              </div>
+
+              <div class="surv-kpi-card">
+                <div class="surv-kpi-top">
+                  <span>MEM défaut (n=30/m, norm.)</span>
+                  <span class="badge badge-neutral" id="survKpiMemDefBadge">-</span>
+                </div>
+                <span class="surv-kpi-main tabular" id="survKpiMemDefLevel">-</span>
+                <span class="surv-kpi-sub" id="survKpiMemDefSub">-</span>
+              </div>
+
+              <div class="surv-kpi-card">
+                <div class="surv-kpi-top">
+                  <span>Consensus MASS (SpF)</span>
+                  <span class="badge badge-neutral" id="survKpiMassBadge">-</span>
+                </div>
+                <span class="surv-kpi-main tabular" id="survKpiMassAlarms">-</span>
+                <span class="surv-kpi-sub" id="survKpiMassSub">-</span>
+              </div>
+
+              <div class="surv-kpi-card">
+                <div class="surv-kpi-top">
+                  <span>Positivité viro. (ECDC)</span>
+                  <span class="badge badge-neutral" id="survKpiViroBadge">-</span>
+                </div>
+                <span class="surv-kpi-main tabular" id="survKpiViroPeak">-</span>
+                <span class="surv-kpi-sub" id="survKpiViroSub">-</span>
+              </div>
+            </div>
+
+            <div class="surv-chart-frame" id="surveillanceChartWrap"></div>
+            <div class="hover-readout tabular" id="survHoverReadout">
+              Survolez une semaine du graphique MEM/MASS pour lire l'incidence ILI, le palier MEM corrigé vs défaut, le détail des 9 alarmes MASS et la positivité virologique.
+            </div>
+
+            <div class="surv-bottom-grid">
+              <table class="surv-table" aria-label="Comparaison numérique des seuils MEM corrigés et MEM par défaut">
+                <thead>
+                  <tr>
+                    <th>Palier MEM (ILI / 100 000)</th>
+                    <th class="num">Corrigé (n=1, t)</th>
+                    <th class="num">Défaut (n=30/m, z)</th>
+                    <th class="num">Écart défaut</th>
+                  </tr>
+                </thead>
+                <tbody id="survThresholdsBody"></tbody>
+              </table>
+              <div class="insight-callout" id="survDiagnosticInsight"></div>
             </div>
           </div>
         </section>
@@ -3382,9 +3667,914 @@
     })();
     /* === MOTEUR_SPATIAL_FIN === */
 
+    /* === MOTEUR_SURVEILLANCE_DEBUT === */
+    const SurveillanceEngine = (() => {
+      const Z_95_UNILATERAL = 1.6448536269514722;
+      const Z_40 = -0.2533471031357997;
+      const Z_90 = 1.2815515655446004;
+      const Z_975 = 1.959963984540054;
+      const SEUIL_VIROLOGIQUE_ECDC = 0.10;
+      const PERIODE_ANNUELLE_SEMAINES = 52.0;
+      const SEMAINES_HIVER_MEM = 33;
+
+      const ORDRE_NIVEAUX_MEM = {
+        ligne_base: 0,
+        faible: 1,
+        moyen: 2,
+        eleve: 3,
+        tres_eleve: 4,
+      };
+
+      const ORDRE_PHASES_MASS = {
+        inter_epidemique: 0,
+        post_epidemique: 1,
+        pre_epidemique: 2,
+        epidemique: 3,
+      };
+
+      function roundHalfToEven(x) {
+        const floor = Math.floor(x);
+        const diff = x - floor;
+        if (Math.abs(diff - 0.5) < 1e-12) {
+          return floor % 2 === 0 ? floor : floor + 1;
+        }
+        return Math.round(x);
+      }
+
+      function mean(arr) {
+        if (!arr.length) return 0;
+        let s = 0;
+        for (let i = 0; i < arr.length; i++) s += arr[i];
+        return s / arr.length;
+      }
+
+      function stdSample(arr, ddof = 1) {
+        const n = arr.length;
+        if (n <= ddof) return 0;
+        const m = mean(arr);
+        let acc = 0;
+        for (let i = 0; i < n; i++) {
+          const d = arr[i] - m;
+          acc += d * d;
+        }
+        return Math.sqrt(acc / (n - ddof));
+      }
+
+      function quantileLinear(arr, q) {
+        const sorted = arr.slice().sort((a, b) => a - b);
+        const n = sorted.length;
+        if (n === 0) return 0;
+        if (n === 1) return sorted[0];
+        const pos = q * (n - 1);
+        const lo = Math.floor(pos);
+        const hi = Math.ceil(pos);
+        if (lo === hi) return sorted[lo];
+        return sorted[lo] + (pos - lo) * (sorted[hi] - sorted[lo]);
+      }
+
+      function median(arr) {
+        return quantileLinear(arr, 0.5);
+      }
+
+      // Lanczos log-gamma exact à ~1e-14
+      function logGamma(z) {
+        const p = [
+          676.5203681218851,
+          -1259.1392167224028,
+          771.32342877765313,
+          -176.61502916214059,
+          12.507343278686905,
+          -0.13857109526572012,
+          9.9843695780195716e-6,
+          1.5056327351493116e-7,
+        ];
+        if (z < 0.5) {
+          return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+        }
+        let x = 0.99999999999980993;
+        const zm1 = z - 1;
+        for (let i = 0; i < p.length; i++) {
+          x += p[i] / (zm1 + i + 1);
+        }
+        const t = zm1 + p.length - 0.5;
+        return 0.5 * Math.log(2 * Math.PI) + (zm1 + 0.5) * Math.log(t) - t + Math.log(x);
+      }
+
+      function betacf(a, b, x) {
+        const MAXIT = 200;
+        const EPS = 3e-14;
+        const FPMIN = 1e-300;
+        const qab = a + b;
+        const qap = a + 1;
+        const qam = a - 1;
+        let c = 1;
+        let d = 1 - (qab * x) / qap;
+        if (Math.abs(d) < FPMIN) d = FPMIN;
+        d = 1 / d;
+        let h = d;
+        for (let m = 1; m <= MAXIT; m++) {
+          const m2 = 2 * m;
+          let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2));
+          d = 1 + aa * d;
+          if (Math.abs(d) < FPMIN) d = FPMIN;
+          c = 1 + aa / c;
+          if (Math.abs(c) < FPMIN) c = FPMIN;
+          d = 1 / d;
+          h *= d * c;
+          aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2));
+          d = 1 + aa * d;
+          if (Math.abs(d) < FPMIN) d = FPMIN;
+          c = 1 + aa / c;
+          if (Math.abs(c) < FPMIN) c = FPMIN;
+          d = 1 / d;
+          const del = d * c;
+          h *= del;
+          if (Math.abs(del - 1) < EPS) break;
+        }
+        return h;
+      }
+
+      function betainc(a, b, x) {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        const bt = Math.exp(
+          logGamma(a + b) - logGamma(a) - logGamma(b) + a * Math.log(x) + b * Math.log(1 - x)
+        );
+        if (x < (a + 1) / (a + b + 2)) {
+          return (bt * betacf(a, b, x)) / a;
+        }
+        return 1 - (bt * betacf(b, a, 1 - x)) / b;
+      }
+
+      function studentTCdf(t, df) {
+        const x = df / (df + t * t);
+        const ib = betainc(0.5 * df, 0.5, x);
+        return t >= 0 ? 1 - 0.5 * ib : 0.5 * ib;
+      }
+
+      function studentTPdf(t, df) {
+        const logC =
+          logGamma(0.5 * (df + 1)) - logGamma(0.5 * df) - 0.5 * Math.log(df * Math.PI);
+        return Math.exp(logC - 0.5 * (df + 1) * Math.log(1 + (t * t) / df));
+      }
+
+      function studentTQuantile(p, df) {
+        if (p <= 0 || p >= 1) throw new Error("Probabilité p hors de (0, 1).");
+        if (Math.abs(p - 0.5) < 1e-15) return 0;
+        if (p < 0.5) return -studentTQuantile(1 - p, df);
+        let lo = 0;
+        let hi = 1;
+        while (studentTCdf(hi, df) < p) hi *= 2;
+        let x = 0.5 * (lo + hi);
+        for (let iter = 0; iter < 60; iter++) {
+          const cdf = studentTCdf(x, df);
+          const err = cdf - p;
+          if (Math.abs(err) < 1e-12) break;
+          if (err < 0) lo = x;
+          else hi = x;
+          const pdf = studentTPdf(x, df);
+          const xNew = pdf > 1e-15 ? x - err / pdf : 0.5 * (lo + hi);
+          x = xNew > lo && xNew < hi ? xNew : 0.5 * (lo + hi);
+        }
+        return x;
+      }
+
+      function solveLinear(A, b) {
+        const n = A.length;
+        const M = A.map((row, i) => [...row, b[i]]);
+        for (let col = 0; col < n; col++) {
+          let pivotRow = col;
+          let maxAbs = Math.abs(M[col][col]);
+          for (let r = col + 1; r < n; r++) {
+            const v = Math.abs(M[r][col]);
+            if (v > maxAbs) {
+              maxAbs = v;
+              pivotRow = r;
+            }
+          }
+          if (pivotRow !== col) {
+            const tmp = M[col];
+            M[col] = M[pivotRow];
+            M[pivotRow] = tmp;
+          }
+          const piv = M[col][col];
+          for (let r = col + 1; r < n; r++) {
+            const f = M[r][col] / piv;
+            M[r][col] = 0;
+            for (let c = col + 1; c <= n; c++) {
+              M[r][c] -= f * M[col][c];
+            }
+          }
+        }
+        const x = new Array(n).fill(0);
+        for (let i = n - 1; i >= 0; i--) {
+          let s = M[i][n];
+          for (let c = i + 1; c < n; c++) s -= M[i][c] * x[c];
+          x[i] = s / M[i][i];
+        }
+        return x;
+      }
+
+      function invertMatrix(A) {
+        const n = A.length;
+        const inv = Array.from({ length: n }, () => new Array(n).fill(0));
+        for (let j = 0; j < n; j++) {
+          const e = new Array(n).fill(0);
+          e[j] = 1;
+          const col = solveLinear(A, e);
+          for (let i = 0; i < n; i++) inv[i][j] = col[i];
+        }
+        return inv;
+      }
+
+      function filtrerSaisons(saisons, exclureCovid) {
+        const retenues = saisons.filter((s) => !exclureCovid || !s.perturbee_covid);
+        if (retenues.length < 3) {
+          throw new Error("Au moins 3 saisons historiques valides sont requises pour MEM/MASS.");
+        }
+        return retenues;
+      }
+
+      function extraireFenetreEpidemiqueMAP(tauxSaison, deltaPct = 2.8) {
+        const arr = tauxSaison.slice(0, SEMAINES_HIVER_MEM);
+        const w = arr.length;
+        let total = 0;
+        for (let i = 0; i < w; i++) total += arr[i];
+        if (total <= 1e-12) {
+          const mid = Math.floor(w / 2);
+          return [Math.max(1, mid - 2), Math.min(w - 1, mid + 2)];
+        }
+        const cumsum = new Array(w + 1).fill(0);
+        for (let i = 0; i < w; i++) cumsum[i + 1] = cumsum[i] + arr[i];
+
+        const mapVals = new Array(w + 1).fill(0);
+        const bestStarts = new Array(w + 1).fill(0);
+        for (let r = 1; r <= w; r++) {
+          let bestSum = -1;
+          let bestIdx = 0;
+          for (let s = 0; s <= w - r; s++) {
+            const val = cumsum[s + r] - cumsum[s];
+            if (val > bestSum) {
+              bestSum = val;
+              bestIdx = s;
+            }
+          }
+          mapVals[r] = (100 * bestSum) / total;
+          bestStarts[r] = bestIdx;
+        }
+
+        let rOpt = 3;
+        const rMax = Math.min(w - 4, 18);
+        for (let r = 2; r <= rMax; r++) {
+          if (mapVals[r] - mapVals[r - 1] >= deltaPct) {
+            rOpt = r;
+          } else if (r >= 4) {
+            break;
+          }
+        }
+        rOpt = Math.max(3, Math.min(rOpt, rMax));
+        let debut = bestStarts[rOpt];
+        let fin = debut + rOpt;
+        debut = Math.max(2, Math.min(debut, w - 5));
+        fin = Math.max(debut + 3, Math.min(fin, w - 2));
+        return [debut, fin];
+      }
+
+      function calculerSeuilsPrePost(saisonsRetenues, deltaPct) {
+        const m = saisonsRetenues.length;
+        const nPre = Math.max(1, roundHalfToEven(30.0 / m));
+        const prePool = [];
+        const postPool = [];
+        const epiParSaison = [];
+
+        for (const s of saisonsRetenues) {
+          const hiver = s.taux_hebdo.slice(0, SEMAINES_HIVER_MEM);
+          const [debut, fin] = extraireFenetreEpidemiqueMAP(hiver, deltaPct);
+          const pre = hiver.slice(0, debut).sort((a, b) => b - a);
+          const post = hiver.slice(fin).sort((a, b) => b - a);
+          const epi = hiver.slice(debut, fin).sort((a, b) => b - a);
+          for (let i = 0; i < Math.min(nPre, pre.length); i++) prePool.push(pre[i]);
+          for (let i = 0; i < Math.min(nPre, post.length); i++) postPool.push(post[i]);
+          epiParSaison.push(epi);
+        }
+
+        const seuilEpi = mean(prePool) + Z_95_UNILATERAL * stdSample(prePool, 1);
+        const seuilPost = mean(postPool) + Z_95_UNILATERAL * stdSample(postPool, 1);
+        return { seuilEpi, seuilPost, epiParSaison };
+      }
+
+      function calculerSeuilsMEMDefaut(saisons, exclureCovid = true, deltaPct = 2.8) {
+        const retenues = filtrerSaisons(saisons, exclureCovid);
+        const m = retenues.length;
+        const { seuilEpi, seuilPost, epiParSaison } = calculerSeuilsPrePost(retenues, deltaPct);
+        const nParSaison = Math.max(1, roundHalfToEven(30.0 / m));
+        const logVals = [];
+        for (const epi of epiParSaison) {
+          const k = Math.min(nParSaison, epi.length);
+          for (let i = 0; i < k; i++) {
+            logVals.push(Math.log(Math.max(1e-3, epi[i])));
+          }
+        }
+        const muLog = mean(logVals);
+        const sdLog = stdSample(logVals, 1);
+        const seuilMoyen = Math.max(seuilEpi, Math.exp(muLog + Z_40 * sdLog));
+        const seuilEleve = Math.max(seuilMoyen, Math.exp(muLog + Z_90 * sdLog));
+        const seuilTresEleve = Math.max(seuilEleve, Math.exp(muLog + Z_975 * sdLog));
+        return {
+          methode: "mem_defaut",
+          nbSaisons: m,
+          nParSaison,
+          exclureCovid,
+          seuilEpidemique: seuilEpi,
+          seuilPostEpidemique: seuilPost,
+          seuilMoyen,
+          seuilEleve,
+          seuilTresEleve,
+          moyenneLog: muLog,
+          ecartTypeLog: sdLog,
+          facteurQuantileTresEleve: Z_975,
+        };
+      }
+
+      function calculerSeuilsMEMCorrige(saisons, exclureCovid = true, deltaPct = 2.8) {
+        const retenues = filtrerSaisons(saisons, exclureCovid);
+        const m = retenues.length;
+        const { seuilEpi, seuilPost } = calculerSeuilsPrePost(retenues, deltaPct);
+        const logPics = retenues.map((s) => {
+          const hiver = s.taux_hebdo.slice(0, SEMAINES_HIVER_MEM);
+          let pic = 1e-3;
+          for (let i = 0; i < hiver.length; i++) if (hiver[i] > pic) pic = hiver[i];
+          return Math.log(pic);
+        });
+        const muLog = mean(logPics);
+        const sdLog = stdSample(logPics, 1);
+        const df = m - 1;
+        const facteurPred = Math.sqrt(1 + 1 / m);
+        const q40 = facteurPred * studentTQuantile(0.40, df);
+        const q90 = facteurPred * studentTQuantile(0.90, df);
+        const q975 = facteurPred * studentTQuantile(0.975, df);
+        const seuilMoyen = Math.max(seuilEpi, Math.exp(muLog + q40 * sdLog));
+        const seuilEleve = Math.max(seuilMoyen, Math.exp(muLog + q90 * sdLog));
+        const seuilTresEleve = Math.max(seuilEleve, Math.exp(muLog + q975 * sdLog));
+        return {
+          methode: "mem_corrige_bracher_littek",
+          nbSaisons: m,
+          nParSaison: 1,
+          exclureCovid,
+          seuilEpidemique: seuilEpi,
+          seuilPostEpidemique: seuilPost,
+          seuilMoyen,
+          seuilEleve,
+          seuilTresEleve,
+          moyenneLog: muLog,
+          ecartTypeLog: sdLog,
+          facteurQuantileTresEleve: q975,
+        };
+      }
+
+      function classifierNiveauMEM(valeur, seuils) {
+        if (valeur < seuils.seuilEpidemique) return "ligne_base";
+        if (valeur < seuils.seuilMoyen) return "faible";
+        if (valeur < seuils.seuilEleve) return "moyen";
+        if (valeur < seuils.seuilTresEleve) return "eleve";
+        return "tres_eleve";
+      }
+
+      function evaluerTrajectoireMEM(incidenceHebdo, saisons, exclureCovid = true, deltaPct = 2.8) {
+        const seuilsCorrige = calculerSeuilsMEMCorrige(saisons, exclureCovid, deltaPct);
+        const seuilsDefaut = calculerSeuilsMEMDefaut(saisons, exclureCovid, deltaPct);
+        const niveauxHebdoCorrige = incidenceHebdo.map((v) => classifierNiveauMEM(v, seuilsCorrige));
+        const niveauxHebdoDefaut = incidenceHebdo.map((v) => classifierNiveauMEM(v, seuilsDefaut));
+        let idxPic = 0;
+        for (let i = 1; i < incidenceHebdo.length; i++) {
+          if (incidenceHebdo[i] > incidenceHebdo[idxPic]) idxPic = i;
+        }
+        const picIncidence = incidenceHebdo[idxPic];
+        const niveauMaxCorrige = classifierNiveauMEM(picIncidence, seuilsCorrige);
+        const niveauMaxDefaut = classifierNiveauMEM(picIncidence, seuilsDefaut);
+        const semDebutCorrige = incidenceHebdo.findIndex((v) => v >= seuilsCorrige.seuilEpidemique);
+        const semDebutDefaut = incidenceHebdo.findIndex((v) => v >= seuilsDefaut.seuilEpidemique);
+        return {
+          seuilsCorrige,
+          seuilsDefaut,
+          niveauMaxCorrige,
+          niveauMaxDefaut,
+          surclassificationDefaut:
+            ORDRE_NIVEAUX_MEM[niveauMaxDefaut] > ORDRE_NIVEAUX_MEM[niveauMaxCorrige],
+          semaineDebutCorrige: semDebutCorrige >= 0 ? semDebutCorrige + 1 : null,
+          semaineDebutDefaut: semDebutDefaut >= 0 ? semDebutDefaut + 1 : null,
+          semainePic: idxPic + 1,
+          picIncidence,
+          niveauxHebdoCorrige,
+          niveauxHebdoDefaut,
+        };
+      }
+
+      function deriverFluxCliniques(serie) {
+        const n = serie.length;
+        const sent = serie.slice();
+        const sos = new Array(n);
+        const osc = new Array(n);
+        for (let i = 0; i < n; i++) {
+          const nextVal = i + 1 < n ? sent[i + 1] : sent[n - 1];
+          const prevVal = i > 0 ? sent[i - 1] : sent[0];
+          sos[i] = 0.042 * sent[i] + 0.008 * nextVal;
+          osc[i] = 0.0115 * (0.35 * sent[i] + 0.65 * prevVal);
+        }
+        return [sent, sos, osc];
+      }
+
+      function designRow(tIdx, tScale) {
+        const w1 = (2 * Math.PI * tIdx) / PERIODE_ANNUELLE_SEMAINES;
+        const w2 = (4 * Math.PI * tIdx) / PERIODE_ANNUELLE_SEMAINES;
+        return [1, tIdx / Math.max(tScale, 1), Math.cos(w1), Math.sin(w1), Math.cos(w2), Math.sin(w2)];
+      }
+
+      function normalEquations(X, y, weights = null) {
+        const n = X.length;
+        const p = X[0].length;
+        const xtx = Array.from({ length: p }, () => new Array(p).fill(0));
+        const xty = new Array(p).fill(0);
+        for (let i = 0; i < n; i++) {
+          const wi = weights ? weights[i] : 1.0;
+          const xi = X[i];
+          const yi = y[i];
+          for (let a = 0; a < p; a++) {
+            const wxa = wi * xi[a];
+            xty[a] += wxa * yi;
+            for (let b = 0; b < p; b++) {
+              xtx[a][b] += wxa * xi[b];
+            }
+          }
+        }
+        for (let a = 0; a < p; a++) xtx[a][a] += 1e-8;
+        return { xtx, xty };
+      }
+
+      function quadForm(x, M) {
+        const p = x.length;
+        let acc = 0;
+        for (let a = 0; a < p; a++) {
+          let rowSum = 0;
+          for (let b = 0; b < p; b++) rowSum += M[a][b] * x[b];
+          acc += x[a] * rowSum;
+        }
+        return acc;
+      }
+
+      function dotVec(a, b) {
+        let s = 0;
+        for (let i = 0; i < a.length; i++) s += a[i] * b[i];
+        return s;
+      }
+
+      function alarmeSerfling(yHist, yEval) {
+        const lHist = yHist.length;
+        const q85 = quantileLinear(yHist, 0.85);
+        const XFit = [];
+        const yFit = [];
+        for (let i = 0; i < lHist; i++) {
+          if (yHist[i] <= q85) {
+            XFit.push(designRow(i, lHist));
+            yFit.push(yHist[i]);
+          }
+        }
+        if (XFit.length < 12) {
+          XFit.length = 0;
+          yFit.length = 0;
+          for (let i = 0; i < lHist; i++) {
+            XFit.push(designRow(i, lHist));
+            yFit.push(yHist[i]);
+          }
+        }
+        const p = 6;
+        const { xtx, xty } = normalEquations(XFit, yFit);
+        const xtxInv = invertMatrix(xtx);
+        const beta = solveLinear(xtx, xty);
+        let rss = 0;
+        for (let i = 0; i < XFit.length; i++) {
+          const r = yFit[i] - dotVec(XFit[i], beta);
+          rss += r * r;
+        }
+        const ddl = Math.max(1, XFit.length - p);
+        const sigma = Math.sqrt(rss / ddl);
+        const tCrit = studentTQuantile(0.975, ddl);
+
+        const alarmes = [];
+        const seuils = [];
+        for (let k = 0; k < yEval.length; k++) {
+          const xk = designRow(lHist + k, lHist);
+          const pred = dotVec(xk, beta);
+          const lev = Math.max(0, quadForm(xk, xtxInv));
+          const seuilK = pred + tCrit * sigma * Math.sqrt(1 + lev);
+          seuils.push(seuilK);
+          alarmes.push(yEval[k] > seuilK ? 1 : 0);
+        }
+        return { alarmes, seuils };
+      }
+
+      function alarmeRobuste(yHist, yEval) {
+        const lHist = yHist.length;
+        const X = Array.from({ length: lHist }, (_, i) => designRow(i, lHist));
+        let weights = new Array(lHist).fill(1.0);
+        let eq0 = normalEquations(X, yHist);
+        let beta = solveLinear(eq0.xtx, eq0.xty);
+
+        for (let iter = 0; iter < 20; iter++) {
+          const resid = X.map((xi, i) => yHist[i] - dotVec(xi, beta));
+          const medR = median(resid);
+          const absDev = resid.map((r) => Math.abs(r - medR));
+          const scale = Math.max(median(absDev) * 1.4826, 1e-4);
+          const seuilHuber = 1.345 * scale;
+          weights = resid.map((r) => {
+            const ar = Math.abs(r);
+            return ar <= seuilHuber ? 1.0 : seuilHuber / Math.max(ar, 1e-12);
+          });
+          const eq = normalEquations(X, yHist, weights);
+          const betaNew = solveLinear(eq.xtx, eq.xty);
+          let maxDiff = 0;
+          for (let j = 0; j < beta.length; j++) {
+            maxDiff = Math.max(maxDiff, Math.abs(betaNew[j] - beta[j]));
+          }
+          beta = betaNew;
+          if (maxDiff < 1e-9) break;
+        }
+
+        const resid = X.map((xi, i) => yHist[i] - dotVec(xi, beta));
+        const medR = median(resid);
+        const sigmaRob = Math.max(median(resid.map((r) => Math.abs(r - medR))) * 1.4826, 1e-4);
+        const eqFin = normalEquations(X, yHist, weights);
+        const covInv = invertMatrix(eqFin.xtx);
+
+        const alarmes = [];
+        const seuils = [];
+        for (let k = 0; k < yEval.length; k++) {
+          const xk = designRow(lHist + k, lHist);
+          const pred = dotVec(xk, beta);
+          const lev = Math.max(0, quadForm(xk, covInv));
+          const seuilK = pred + Z_975 * sigmaRob * Math.sqrt(1 + lev);
+          seuils.push(seuilK);
+          alarmes.push(yEval[k] > seuilK ? 1 : 0);
+        }
+        return { alarmes, seuils };
+      }
+
+      function gaussPdf(x, mu, sigma) {
+        const s = Math.max(sigma, 1e-4);
+        const z = (x - mu) / s;
+        return Math.exp(-0.5 * z * z) / (s * Math.sqrt(2 * Math.PI));
+      }
+
+      function alarmeHMM(yHist, yEval) {
+        const lHist = yHist.length;
+        const q80 = quantileLinear(yHist, 0.80);
+        const bas = yHist.filter((v) => v <= q80);
+        const haut = yHist.filter((v) => v > q80);
+        const stdGlob = Math.max(stdSample(yHist, 0), 1e-3);
+        const sigMin = Math.max(0.05 * stdGlob, 1e-3);
+
+        let mu0 = bas.length > 0 ? mean(bas) : Math.min(...yHist);
+        let sig0 = Math.max(bas.length > 1 ? stdSample(bas, 1) : 0.25 * stdGlob, sigMin);
+        let mu1 = haut.length > 0 ? mean(haut) : mu0 + 2 * stdGlob;
+        let sig1 = Math.max(haut.length > 1 ? stdSample(haut, 1) : 0.6 * stdGlob, sigMin);
+        if (mu1 <= mu0 + sigMin) mu1 = mu0 + Math.max(stdGlob, 1.0);
+
+        let a00 = 0.92, a01 = 0.08, a10 = 0.18, a11 = 0.82;
+        const pi0 = 0.90, pi1 = 0.10;
+
+        for (let iter = 0; iter < 12; iter++) {
+          const b0 = new Array(lHist);
+          const b1 = new Array(lHist);
+          const alpha0 = new Array(lHist);
+          const alpha1 = new Array(lHist);
+          const scales = new Array(lHist);
+
+          for (let t = 0; t < lHist; t++) {
+            b0[t] = Math.max(gaussPdf(yHist[t], mu0, sig0), 1e-300);
+            b1[t] = Math.max(gaussPdf(yHist[t], mu1, sig1), 1e-300);
+          }
+
+          alpha0[0] = pi0 * b0[0];
+          alpha1[0] = pi1 * b1[0];
+          scales[0] = alpha0[0] + alpha1[0] || 1.0;
+          alpha0[0] /= scales[0];
+          alpha1[0] /= scales[0];
+
+          for (let t = 1; t < lHist; t++) {
+            alpha0[t] = (alpha0[t - 1] * a00 + alpha1[t - 1] * a10) * b0[t];
+            alpha1[t] = (alpha0[t - 1] * a01 + alpha1[t - 1] * a11) * b1[t];
+            scales[t] = alpha0[t] + alpha1[t] || 1.0;
+            alpha0[t] /= scales[t];
+            alpha1[t] /= scales[t];
+          }
+
+          const beta0 = new Array(lHist).fill(1.0);
+          const beta1 = new Array(lHist).fill(1.0);
+          for (let t = lHist - 2; t >= 0; t--) {
+            const c0 = b0[t + 1] * beta0[t + 1];
+            const c1 = b1[t + 1] * beta1[t + 1];
+            beta0[t] = (a00 * c0 + a01 * c1) / scales[t + 1];
+            beta1[t] = (a10 * c0 + a11 * c1) / scales[t + 1];
+          }
+
+          const g0 = new Array(lHist);
+          const g1 = new Array(lHist);
+          let w0Sum = 0, w1Sum = 0;
+          for (let t = 0; t < lHist; t++) {
+            const p0 = alpha0[t] * beta0[t];
+            const p1 = alpha1[t] * beta1[t];
+            const tot = Math.max(p0 + p1, 1e-300);
+            g0[t] = p0 / tot;
+            g1[t] = p1 / tot;
+            w0Sum += g0[t];
+            w1Sum += g1[t];
+          }
+          if (w0Sum < 1.0 || w1Sum < 1.0) break;
+
+          let mu0New = 0, mu1New = 0;
+          for (let t = 0; t < lHist; t++) {
+            mu0New += g0[t] * yHist[t];
+            mu1New += g1[t] * yHist[t];
+          }
+          mu0New /= w0Sum;
+          mu1New /= w1Sum;
+
+          let var0 = 0, var1 = 0;
+          for (let t = 0; t < lHist; t++) {
+            const d0 = yHist[t] - mu0New;
+            const d1 = yHist[t] - mu1New;
+            var0 += g0[t] * d0 * d0;
+            var1 += g1[t] * d1 * d1;
+          }
+          const sig0New = Math.max(Math.sqrt(var0 / w0Sum), sigMin);
+          const sig1New = Math.max(Math.sqrt(var1 / w1Sum), sigMin);
+
+          let xi00 = 0, xi01 = 0, xi10 = 0, xi11 = 0;
+          for (let t = 0; t < lHist - 1; t++) {
+            const n00 = alpha0[t] * a00 * b0[t + 1] * beta0[t + 1];
+            const n01 = alpha0[t] * a01 * b1[t + 1] * beta1[t + 1];
+            const n10 = alpha1[t] * a10 * b0[t + 1] * beta0[t + 1];
+            const n11 = alpha1[t] * a11 * b1[t + 1] * beta1[t + 1];
+            const tot = Math.max(n00 + n01 + n10 + n11, 1e-300);
+            xi00 += n00 / tot;
+            xi01 += n01 / tot;
+            xi10 += n10 / tot;
+            xi11 += n11 / tot;
+          }
+          a00 = (xi00 + 1) / (xi00 + xi01 + 2);
+          a01 = 1 - a00;
+          a11 = (xi11 + 1) / (xi10 + xi11 + 2);
+          a10 = 1 - a11;
+
+          if (mu0New <= mu1New) {
+            mu0 = mu0New; sig0 = sig0New; mu1 = mu1New; sig1 = sig1New;
+          } else {
+            mu0 = mu1New; sig0 = sig1New; mu1 = mu0New; sig1 = sig0New;
+            const tmp = a00;
+            a00 = a11; a11 = tmp;
+            a01 = 1 - a00; a10 = 1 - a11;
+          }
+        }
+
+        let p0 = 0.95, p1 = 0.05;
+        const alarmes = [];
+        for (let t = 0; t < yEval.length; t++) {
+          const yt = yEval[t];
+          const pred0 = p0 * a00 + p1 * a10;
+          const pred1 = p0 * a01 + p1 * a11;
+          const l0 = pred0 * Math.max(gaussPdf(yt, mu0, sig0), 1e-300);
+          const l1 = pred1 * Math.max(gaussPdf(yt, mu1, sig1), 1e-300);
+          const denom = l0 + l1;
+          if (denom <= 0) {
+            p0 = 1; p1 = 0;
+          } else {
+            p0 = l0 / denom; p1 = l1 / denom;
+          }
+          alarmes.push(p1 >= 0.50 && yt > mu0 + 1.5 * sig0 ? 1 : 0);
+        }
+        return alarmes;
+      }
+
+      function evaluerConsensusMASS(
+        incidenceHebdo,
+        saisons,
+        exclureCovid = true,
+        filtreVirologiqueEcdc = false,
+        fondNonGrippal = 22.0
+      ) {
+        const retenues = filtrerSaisons(saisons, exclureCovid);
+        const fenetre = retenues.length >= 5 ? retenues.slice(-5) : retenues;
+        const histConcat = [];
+        for (const s of fenetre) {
+          for (let w = 0; w < 52; w++) histConcat.push(s.taux_hebdo[w]);
+        }
+        const [hSent, hSos, hOsc] = deriverFluxCliniques(histConcat);
+        const [eSent, eSos, eOsc] = deriverFluxCliniques(incidenceHebdo);
+        const wCount = eSent.length;
+
+        const alarmSerf = new Array(wCount).fill(0);
+        const alarmRob = new Array(wCount).fill(0);
+        const alarmHmm = new Array(wCount).fill(0);
+        let seuilsSerflingSentinelles = [];
+
+        const pairs = [
+          [hSent, eSent],
+          [hSos, eSos],
+          [hOsc, eOsc],
+        ];
+        pairs.forEach(([yh, ye], idx) => {
+          const sRes = alarmeSerfling(yh, ye);
+          const rRes = alarmeRobuste(yh, ye);
+          const hRes = alarmeHMM(yh, ye);
+          if (idx === 0) seuilsSerflingSentinelles = sRes.seuils;
+          for (let w = 0; w < wCount; w++) {
+            alarmSerf[w] += sRes.alarmes[w];
+            alarmRob[w] += rRes.alarmes[w];
+            alarmHmm[w] += hRes[w];
+          }
+        });
+
+        const fond = Math.max(1.0, fondNonGrippal);
+        const positiviteVirologique = eSent.map((v) => {
+          const incGrippe = Math.max(0, v - fond);
+          return Math.min(0.95, incGrippe / (incGrippe + 4.0 * fond));
+        });
+
+        const alarmesParSemaine = [];
+        const proportionsAlarmes = [];
+        for (let w = 0; w < wCount; w++) {
+          let na = alarmSerf[w] + alarmRob[w] + alarmHmm[w];
+          if (filtreVirologiqueEcdc && positiviteVirologique[w] < SEUIL_VIROLOGIQUE_ECDC) {
+            na = 0;
+          }
+          alarmesParSemaine.push(na);
+          proportionsAlarmes.push(na / 9.0);
+        }
+
+        let idxPic = 0;
+        for (let w = 1; w < wCount; w++) {
+          if (eSent[w] > eSent[idxPic]) idxPic = w;
+        }
+        const phasesHebdo = proportionsAlarmes.map((pw, w) => {
+          if (pw >= 1.0 - 1e-12) return "epidemique";
+          if (pw >= 0.40 - 1e-12) return w <= idxPic ? "pre_epidemique" : "post_epidemique";
+          return "inter_epidemique";
+        });
+
+        let phaseMax = "inter_epidemique";
+        for (const ph of phasesHebdo) {
+          if (ORDRE_PHASES_MASS[ph] > ORDRE_PHASES_MASS[phaseMax]) phaseMax = ph;
+        }
+        const semPre = phasesHebdo.findIndex(
+          (ph) => ph === "pre_epidemique" || ph === "epidemique"
+        );
+        const semEpi = phasesHebdo.findIndex((ph) => ph === "epidemique");
+        const nbSemainesEpidemiques = phasesHebdo.filter((ph) => ph === "epidemique").length;
+
+        return {
+          semaines: Array.from({ length: wCount }, (_, i) => i + 1),
+          incidenceSentinelles: eSent,
+          incidenceSosMedecins: eSos,
+          incidenceOscour: eOsc,
+          positiviteVirologique,
+          alarmesParSemaine,
+          proportionsAlarmes,
+          detailModeles: {
+            serfling: alarmSerf,
+            robuste: alarmRob,
+            hmm: alarmHmm,
+          },
+          phasesHebdo,
+          phaseMax,
+          semainePreEpidemique: semPre >= 0 ? semPre + 1 : null,
+          semaineEpidemique: semEpi >= 0 ? semEpi + 1 : null,
+          nbSemainesEpidemiques,
+          filtreVirologiqueEcdc,
+          exclureCovid,
+          seuilsSerflingSentinelles,
+        };
+      }
+
+      function detecterIndicesHumains(params, categorie = null) {
+        if (categorie === "grippe_humaine") {
+          return params.noms.map((_, i) => i);
+        }
+        const mots = ["humain", "enfant", "adulte", "senior", "personne"];
+        const out = [];
+        for (let i = 0; i < params.noms.length; i++) {
+          const low = params.noms[i].toLowerCase();
+          if (mots.some((m) => low.includes(m))) out.push(i);
+        }
+        return out;
+      }
+
+      function interp1D(xs, ys, xTarget) {
+        if (xTarget <= xs[0]) return ys[0];
+        const last = xs.length - 1;
+        if (xTarget >= xs[last]) return ys[last];
+        let lo = 0;
+        let hi = last;
+        while (hi - lo > 1) {
+          const mid = (lo + hi) >> 1;
+          if (xs[mid] <= xTarget) lo = mid;
+          else hi = mid;
+        }
+        const frac = (xTarget - xs[lo]) / Math.max(1e-12, xs[hi] - xs[lo]);
+        return ys[lo] + frac * (ys[hi] - ys[lo]);
+      }
+
+      function convertirSimulationEnIncidenceHebdo(
+        sim,
+        params,
+        indicesHumains = null,
+        fractionConsultation = 0.12,
+        fondNonGrippal = 22.0
+      ) {
+        const t = sim.t;
+        const horizon = t[t.length - 1];
+        const nbSemaines = Math.max(1, Math.floor(horizon / 7.0));
+        const indices = indicesHumains !== null ? indicesHumains : detecterIndicesHumains(params);
+
+        if (!indices.length) {
+          return new Array(nbSemaines).fill(fondNonGrippal);
+        }
+        let nHumTotal = 0;
+        for (const i of indices) nHumTotal += params.N[i];
+        if (nHumTotal <= 0) {
+          return new Array(nbSemaines).fill(fondNonGrippal);
+        }
+
+        const flux = new Array(t.length).fill(0);
+        for (const i of indices) {
+          const sigI = params.sigma[i];
+          const Ei = sim.E[i];
+          for (let k = 0; k < t.length; k++) flux[k] += sigI * Ei[k];
+        }
+        const cumul = new Array(t.length).fill(0);
+        for (let k = 1; k < t.length; k++) {
+          cumul[k] = cumul[k - 1] + 0.5 * (flux[k - 1] + flux[k]) * (t[k] - t[k - 1]);
+        }
+
+        const iliHebdo = [];
+        for (let w = 0; w < nbSemaines; w++) {
+          const c0 = interp1D(t, cumul, w * 7.0);
+          const c1 = interp1D(t, cumul, (w + 1) * 7.0);
+          const nouvCas = Math.max(0, c1 - c0);
+          const taux100k = (nouvCas / nHumTotal) * 100000.0;
+          iliHebdo.push(fondNonGrippal + fractionConsultation * taux100k);
+        }
+        return iliHebdo;
+      }
+
+      function evaluerSurveillanceSimulation(sim, params, saisons, options = {}) {
+        const {
+          categorie = null,
+          indicesHumains = null,
+          fractionConsultation = 0.12,
+          fondNonGrippal = 22.0,
+          exclureCovid = true,
+          filtreVirologiqueEcdc = false,
+        } = options;
+        const indices =
+          indicesHumains !== null ? indicesHumains : detecterIndicesHumains(params, categorie);
+        const incidenceHebdo = convertirSimulationEnIncidenceHebdo(
+          sim,
+          params,
+          indices,
+          fractionConsultation,
+          fondNonGrippal
+        );
+        const mem = evaluerTrajectoireMEM(incidenceHebdo, saisons, exclureCovid);
+        const mass = evaluerConsensusMASS(
+          incidenceHebdo,
+          saisons,
+          exclureCovid,
+          filtreVirologiqueEcdc,
+          fondNonGrippal
+        );
+        return { indicesHumains: indices, incidenceHebdo, mem, mass };
+      }
+
+      return {
+        studentTQuantile,
+        extraireFenetreEpidemiqueMAP,
+        calculerSeuilsMEMDefaut,
+        calculerSeuilsMEMCorrige,
+        classifierNiveauMEM,
+        evaluerTrajectoireMEM,
+        evaluerConsensusMASS,
+        detecterIndicesHumains,
+        convertirSimulationEnIncidenceHebdo,
+        evaluerSurveillanceSimulation,
+      };
+    })();
+    /* === MOTEUR_SURVEILLANCE_FIN === */
+
     // === Fonds vectoriels embarqués (Natural Earth / US Census) et territoires ===
     const BASEMAPS_SVG = {"monde":{"viewBox":"0 0 920 460","path":"M535,273L548,284L548,294L551,299L549,301L536,303L534,297L526,294L523,289L523,283L526,280L526,274ZM425,193L425,198L416,198L416,205L414,205L414,211L403,212L409,211L418,195L424,194ZM130,124L119,117L118,112L114,110L111,104L112,98L108,95L98,82L93,86L89,82L84,80L84,38L95,42L101,38L104,39L112,36L114,38L117,34L123,39L126,36L127,40L134,38L150,42L153,44L150,47L155,48L164,46L166,49L169,47L167,45L168,43L173,42L178,46L186,48L193,47L193,44L195,44L199,45L199,50L201,46L203,46L204,41L198,36L199,31L202,27L205,28L211,36L209,38L214,39L214,44L217,40L220,43L219,47L222,50L226,43L227,37L234,38L238,41L238,43L236,46L237,50L232,54L226,53L222,61L213,66L213,69L210,70L204,78L203,86L207,87L209,93L213,93L228,100L235,101L235,108L241,116L244,111L241,103L245,101L250,96L245,86L248,82L246,72L257,71L263,77L268,77L268,86L273,89L281,80L289,94L288,96L299,103L303,108L304,112L292,119L276,119L264,131L276,123L279,123L282,125L279,127L281,133L289,135L291,131L293,134L290,137L277,142L277,139L281,137L274,137L272,130L269,129L263,138L254,138L249,142L244,142L244,145L235,149L233,148L235,142L234,136L219,126L211,127L204,125L203,122L202,124ZM241,22L239,18L246,18L251,22ZM206,11L204,13L198,11L200,8L204,8ZM220,14L209,11L208,8L240,8L241,11L236,14ZM304,115L301,121L302,119L304,120L303,122L309,123L308,125L310,125L311,129L310,132L307,131L307,128L304,131L303,131L305,129L302,128L294,129L299,117L303,114ZM231,60L241,66L238,67L233,64L227,69L226,66L222,67L224,64L226,57ZM244,25L246,23L256,28L256,30L261,29L264,32L270,34L274,41L270,43L280,47L284,51L288,52L282,60L275,54L272,54L271,57L279,63L280,67L279,70L270,66L277,74L264,69L254,62L247,64L245,62L246,59L256,58L256,54L260,50L258,46L249,42L251,41L248,38L244,36L238,38L218,35L216,33L219,31L215,31L215,25L219,18L226,17L224,20L226,24L228,20L235,17L239,23L239,26ZM203,15L214,17L204,26L201,26L200,19ZM105,105L107,105L107,109L109,112L104,107L104,105ZM129,125L123,124L117,120L116,117L123,119ZM134,14L144,15L149,19L140,24L137,30L130,32L122,27L128,18L125,14ZM175,8L173,11L154,14L154,12L159,10L147,10L144,9L144,8ZM172,21L175,23L178,32L187,36L186,39L182,39L183,43L174,41L155,44L154,41L148,41L145,37L157,35L143,34L142,32L148,30L139,29L143,23L150,20L153,21L151,23L157,22L161,24L164,22L168,28L169,26L168,21ZM188,23L185,19L188,17L196,17L194,21L198,24L198,28L191,30L183,24L183,22ZM172,18L178,19L175,23ZM195,8L194,11L190,11L187,10L187,8ZM253,49L249,51L249,46L253,46ZM199,39L201,41L199,43L190,40L194,36ZM282,131L287,133L285,134L282,133ZM130,124L202,124L203,122L204,125L211,127L219,126L234,136L234,149L244,145L244,142L249,142L254,138L263,138L269,129L272,130L274,138L266,142L265,147L267,149L257,151L262,151L256,152L254,158L252,156L254,159L251,163L250,157L250,160L249,160L252,168L237,181L241,195L240,200L236,198L231,186L228,187L224,184L216,185L217,188L203,187L197,192L196,198L192,196L187,187L183,186L181,189L179,188L173,180L161,181L151,177L145,178L142,173L136,171L126,153L128,136L126,127L130,127L131,130ZM52,90L55,91L50,95L48,92ZM84,38L84,80L89,82L93,86L98,82L108,95L112,98L111,102L107,100L101,89L95,89L80,81L76,82L68,78L65,79L66,82L56,85L59,76L50,84L52,86L49,89L39,98L22,104L40,91L42,86L37,88L34,85L30,87L28,82L25,82L21,79L19,75L20,73L23,68L27,69L33,66L31,63L33,61L22,63L14,57L23,53L25,53L25,55L30,55L17,45L19,42L23,42L30,35L43,30L49,33L55,32ZM672,123L668,126L667,131L662,130L660,136L653,138L656,144L654,146L638,143L637,146L631,145L624,152L619,150L618,144L614,142L607,143L598,136L591,138L591,150L587,147L582,148L582,145L579,144L577,139L584,137L584,131L579,130L574,133L571,128L567,126L570,118L572,120L573,118L578,114L591,118L593,116L605,117L606,115L602,113L606,109L604,107L605,105L625,100L630,101L631,105L637,105L636,107L645,103L644,105L653,117L655,115L658,117L662,116ZM591,150L591,138L598,136L607,143L614,142L618,144L619,150L624,152L630,147L629,149L635,151L632,154L629,153L629,151L626,152L624,156L622,156L623,160L622,163L619,163L619,161L613,158L607,151L603,150L602,147L598,145L594,148L594,150ZM811,278L820,281L828,288L827,291L836,300L828,299L820,292L815,297L811,296ZM841,281L841,284L836,278ZM837,287L833,288L829,287L834,285L836,286L839,282ZM811,278L811,296L808,294L802,294L805,291L803,286L792,281L790,282L787,279L792,277L788,277L784,273L788,272L793,273L794,278L796,280L801,276ZM751,259L750,262L754,268L751,269L747,282L731,279L728,270L730,265L732,269L741,267L743,267L746,259ZM781,279L784,281L777,280ZM777,265L779,268L777,273L776,268ZM764,268L770,267L766,270L757,270L757,272L759,275L765,272L760,276L765,286L762,285L763,283L760,283L759,278L757,279L758,286L756,286L753,279L756,270L759,267ZM727,289L737,290L745,294L742,295L719,290L721,287ZM716,274L721,279L720,287L717,287L712,282L693,256L698,256L707,265L711,267L715,271L714,273ZM270,431L272,436L279,439L278,441L270,440ZM299,357L296,370L300,372L301,377L298,382L294,383L286,384L287,390L285,391L279,391L280,394L284,396L279,399L278,404L274,406L273,409L278,412L269,424L271,430L262,429L258,419L261,415L263,403L261,395L265,383L264,377L267,369L265,360L268,351L271,347L271,340L274,338L276,332L281,335L282,332L285,333L290,338L298,342L296,347L304,348L308,343L309,347ZM270,431L270,440L274,440L271,442L264,440L255,432L264,437L266,432ZM268,320L271,325L272,335L274,335L271,340L271,347L268,351L265,360L267,369L264,377L265,383L261,395L263,403L261,415L258,419L262,429L270,430L264,432L263,436L254,430L252,417L256,411L252,410L255,401L258,402L260,395L258,394L257,399L255,398L258,385L257,378L263,363L266,322ZM523,283L526,294L521,294L520,303L523,305L524,308L517,303L504,302L503,291L499,290L496,293L492,293L489,287L479,287L482,283L485,285L488,281L493,272L495,259L497,257L505,260L506,258L513,256L518,256L520,259L524,258L527,265L524,269ZM554,275L553,263L556,259L563,257L573,245L573,239L579,237L572,256ZM548,284L535,273L537,266L535,259L538,256L545,261L555,260L553,263L554,275ZM510,248L508,246L508,243L504,236L506,227L509,227L509,215L512,215L512,209L542,209L544,219L546,221L542,224L541,233L535,241L535,247L532,237L528,244L524,242L522,245L516,245L512,242L509,247ZM509,216L509,227L506,227L504,236L506,240L493,249L487,250L483,244L487,243L485,234L482,231L486,225L488,214L485,207L488,205ZM262,216L262,220L255,220L261,219L258,215ZM262,220L263,215L271,219L265,219L263,222ZM821,8L819,12L805,13L801,8ZM829,9L836,10L833,12L824,10L824,8ZM808,19L813,17L817,20ZM506,104L498,104L502,101L506,102ZM585,17L591,13L591,10L595,8L609,8L598,14L590,25L591,29L595,33L585,33L585,31L580,29L582,23L587,18ZM816,106L820,124L816,123L815,128L817,134L815,132L813,134L812,108L815,104ZM784,147L785,138L790,137L795,125L785,128L781,122L776,121L772,110L770,108L759,108L757,110L758,113L755,120L751,122L742,119L732,123L727,123L723,119L714,120L711,118L710,115L702,113L698,121L685,117L672,123L662,116L658,117L655,115L653,117L644,105L645,103L636,107L637,105L631,105L630,101L625,100L605,105L604,107L606,109L602,113L606,115L605,117L593,116L591,118L578,114L573,118L572,120L570,118L567,126L571,128L574,133L567,139L572,148L570,150L564,146L550,143L542,137L546,133L544,132L548,131L546,129L550,128L550,121L538,118L534,112L529,112L528,109L531,108L526,102L527,99L520,97L517,92L518,87L522,81L519,80L528,69L525,67L526,64L523,60L525,56L522,51L524,48L520,45L521,41L530,37L551,47L553,52L550,54L546,56L533,53L537,56L537,63L543,65L541,61L543,59L549,62L551,61L550,58L556,53L560,55L562,52L559,44L566,45L568,48L565,48L565,51L567,53L586,42L588,42L585,45L599,42L602,45L605,42L602,39L603,37L611,39L624,46L625,43L623,40L620,39L619,31L627,21L634,23L632,30L635,35L634,41L637,44L631,54L634,55L641,47L639,45L640,42L637,41L637,38L639,33L636,29L640,26L640,22L642,25L641,30L644,31L643,27L647,25L652,25L657,28L655,18L671,16L669,14L672,10L678,8L741,8L729,15L738,16L740,20L745,17L753,18L754,21L765,21L765,17L774,18L779,21L780,24L778,27L786,33L788,27L792,30L808,29L806,24L809,22L833,26L841,32L857,32L859,34L859,38L862,39L880,39L884,43L887,41L885,38L887,36L908,40L911,60L904,62L910,69L909,72L904,71L895,75L886,82L883,79L876,82L875,81L869,82L865,89L868,91L867,97L865,97L864,100L865,102L861,104L860,108L856,109L855,113L851,116L848,100L849,95L851,90L855,89L869,77L871,71L868,71L866,75L860,79L858,74L851,76L845,83L847,85L837,87L837,84L833,83L830,85L814,86L795,102L800,103L803,106L808,105L812,109L808,126L795,143L791,145L788,143ZM533,134L541,136L534,140L531,136ZM289,428L296,426L298,427L294,430ZM527,39L521,41L522,38L519,36L515,37L511,43L505,42L502,40L499,41L498,44L494,44L482,61L482,64L480,64L478,68L479,81L476,86L474,84L469,88L465,89L462,87L460,73L474,62L485,47L497,38L506,36L510,31L520,31L528,34L524,36ZM396,8L394,10L397,14L391,15L394,17L394,19L386,20L390,26L385,23L383,25L390,29L391,33L386,34L381,29L382,33L379,35L389,36L376,44L365,46L359,52L344,58L341,67L337,70L338,74L335,81L332,81L328,78L323,78L314,66L308,50L311,45L314,43L316,37L309,40L306,39L307,33L315,34L308,29L303,28L306,23L296,8ZM625,417L629,418L628,421L624,421ZM489,352L490,350L495,353L498,351L498,341L501,347L503,346L507,342L513,343L523,333L528,333L529,339L529,344L527,343L526,346L528,348L532,346L530,352L520,365L514,368L505,368L499,371L494,369L494,361ZM522,353L521,356L519,358L517,356L519,353ZM145,178L151,177L161,181L173,180L179,188L181,189L185,186L192,196L197,198L195,208L200,218L204,220L211,218L214,212L223,210L221,220L213,221L211,223L214,226L211,226L209,230L205,226L198,227L180,220L175,215L174,207L158,189L155,182L151,180L151,185L165,206L163,207L158,201L158,197L150,192L153,190L149,187ZM299,357L308,362L310,364L308,370L302,371L296,368ZM310,368L308,362L299,357L309,347L309,345L306,343L307,338L304,338L303,334L298,333L299,321L297,316L292,316L291,309L278,303L279,298L271,301L265,301L265,297L261,299L258,297L256,292L259,285L267,283L268,274L267,269L269,268L267,266L273,265L274,268L278,269L284,265L281,264L280,260L284,260L291,256L292,257L292,263L295,267L303,266L303,264L311,265L315,259L318,266L317,271L322,271L322,274L324,272L331,275L332,278L344,279L355,285L358,291L357,296L347,307L346,321L342,332L339,335L332,336L324,341L322,344L321,352ZM268,301L279,298L278,303L291,309L292,316L297,316L299,321L298,327L295,325L288,326L286,333L282,332L281,335L276,332L272,335L271,325L268,320L270,306ZM267,283L259,285L256,292L258,297L261,299L265,297L265,301L268,301L270,306L269,317L266,322L251,312L241,291L238,288L237,284L240,280L240,283L244,283L246,279L252,275L253,271L259,277L267,278L265,281ZM275,267L273,265L267,266L269,268L267,269L268,274L267,283L265,281L267,278L259,277L253,271L244,267L248,260L247,247L252,245L254,240L262,236L264,237L258,245L262,251L274,254L272,263ZM248,247L246,251L243,246L239,251L236,248L234,248L233,245L237,246L243,244ZM234,244L233,248L228,243L228,244L226,243L226,241L231,240ZM231,240L226,240L221,235L228,230L233,229ZM233,229L228,230L222,235L217,231L220,227L228,226ZM217,231L221,233L220,234L215,233ZM209,230L211,226L214,226L211,223L213,221L217,221L217,227L220,227L217,231L215,233ZM217,221L220,220L218,227ZM291,256L284,260L280,260L281,264L284,265L276,269L272,263L274,254L262,251L258,245L259,242L263,238L261,243L263,246L263,240L267,237L271,242L280,243L288,241L285,242L286,243L293,248L289,254ZM301,266L296,267L293,266L292,257L289,254L293,248L300,254L297,260ZM307,264L303,264L301,266L299,262L297,260L300,254L308,255ZM314,259L311,265L307,264L308,255ZM463,122L468,124L466,128L463,132L466,142L464,144L455,144L455,146L452,146L443,144L444,134L439,129L436,127L435,125L443,125L442,121L445,122L454,116L458,120ZM253,271L252,275L246,279L244,283L240,283L241,278L238,277L238,274L241,269L244,267ZM235,206L245,208L256,214L247,215L248,214L244,210L236,207L228,209ZM528,333L519,331L512,320L517,321L525,314L532,317L531,328ZM523,333L513,343L507,342L501,347L498,341L498,332L501,332L501,322L512,320L519,331ZM498,341L498,351L495,353L490,350L489,352L486,347L484,333L477,319L512,320L501,322L501,332L498,332ZM404,233L402,230L406,225L410,225L416,230L417,236L404,236L404,234L411,233ZM417,236L416,230L417,228L433,228L430,200L434,200L455,216L455,218L458,217L456,227L444,229L437,233L433,242L426,243L424,237L421,238ZM403,212L414,211L414,205L416,205L416,198L425,198L425,193L434,200L430,200L433,228L417,228L416,230L410,225L405,226L405,215ZM454,254L452,254L451,246L449,242L454,237L457,241L454,247ZM485,207L488,214L486,225L482,231L485,234L484,236L481,233L470,235L461,232L458,233L456,238L450,235L448,229L456,227L458,217L478,205L484,208ZM454,254L458,233L470,235L481,233L485,237L477,252L471,253L469,258L462,259L458,253ZM484,235L487,243L483,244L487,250L484,258L488,266L472,264L469,258L470,256L473,251L477,252ZM449,240L452,254L450,254L447,241ZM447,240L450,254L442,258L440,257L440,240ZM426,243L431,242L440,244L440,257L427,259L428,255L425,253ZM412,236L421,238L424,237L426,243L426,250L423,251L422,247L420,248L418,243L413,246L408,240L412,238ZM404,236L412,236L412,238L408,240ZM425,250L427,259L418,252L421,248L423,251ZM413,246L418,243L421,248L418,252L414,249ZM433,242L436,234L444,229L448,229L450,235L453,236L449,240L440,240L440,244ZM518,256L510,257L505,260L497,257L495,261L491,261L488,265L484,256L487,250L493,249L506,240L508,246ZM495,261L493,272L488,281L485,285L480,283L478,285L476,282L478,280L477,278L480,276L483,278L484,274L484,267L481,267L481,265L488,266L491,261ZM476,265L480,264L481,267L484,267L484,274L483,278L480,276L477,278L478,280L476,282L470,274L472,268L476,268ZM472,264L476,265L476,268L472,268ZM526,294L533,298L531,309L533,310L525,312L525,314L517,321L507,320L504,316L504,307L509,307L509,301L517,303L524,308L523,305L520,303L520,296L522,294ZM532,296L535,299L536,308L539,311L537,318L536,311L531,309L533,300ZM536,303L544,303L551,299L552,312L549,317L537,326L539,339L532,342L532,346L530,346L528,333L531,328L532,317L525,315L525,312L533,310L536,311L537,318L539,311L536,308ZM530,346L528,348L526,346L527,343L529,344ZM479,288L489,287L492,293L496,293L499,290L503,291L504,302L509,302L509,307L504,307L504,316L507,320L477,319L483,302ZM526,277L526,280L523,283L522,279ZM539,177L537,180L537,187L535,182L538,176L539,175ZM575,305L577,314L575,314L569,341L564,343L561,341L559,335L562,325L560,319L562,316L567,315L574,304ZM472,185L467,173L469,164L472,163L473,165L476,164L473,172L477,176ZM425,193L425,189L444,179L442,170L444,168L451,165L469,164L467,173L470,179L472,187L471,197L474,202L478,205L462,216L455,218L455,216ZM539,178L542,178L547,175L548,179L543,181L545,184L540,188L537,187ZM580,203L586,203L592,198L589,208L581,206ZM571,186L572,190L567,188ZM548,179L547,175L553,172L554,166L557,163L563,163L566,168L564,173L569,178L572,186L562,188ZM589,207L593,201L601,208L596,214L596,218L588,224L584,224L581,218L589,215L591,209ZM712,237L713,231L724,231L724,237L720,239L721,240L714,241ZM718,231L713,231L712,237L705,234L703,245L710,254L708,255L700,248L704,238L700,229L702,226L698,219L700,216L706,215L708,216L708,222L715,220L719,227ZM724,231L718,231L719,227L715,220L708,222L708,216L705,214L708,211L710,212L709,208L713,213L716,213L717,215L715,217L724,227ZM705,214L700,216L698,219L702,226L700,229L704,238L701,243L701,234L698,224L693,227L690,226L690,220L685,211L692,196L698,194L698,191L702,193L699,204L701,203L704,206L703,209L708,210ZM716,242L721,240L720,239L724,237L724,229L718,219L715,217L717,215L716,213L713,213L711,208L719,205L726,210L720,218L728,228L729,238L718,247ZM784,146L781,151L776,155L778,159L770,162L769,160L770,156L767,154L770,152L774,148L778,149L777,148L782,144ZM772,161L778,159L781,165L780,170L773,172L772,165L774,164ZM673,123L685,117L698,121L702,113L710,115L711,118L714,120L723,119L727,123L732,123L742,119L748,120L745,128L751,127L756,130L750,132L740,138L736,137L734,139L735,142L732,145L718,149L707,145L696,145L693,140L682,137L682,131ZM698,191L698,194L692,196L686,209L685,204L684,206L682,205L685,200L679,200L675,196L675,198L676,200L674,202L676,203L676,210L671,211L670,214L659,225L654,227L653,242L647,249L637,226L634,211L629,212L623,204L625,202L630,202L626,195L629,192L632,192L641,179L637,172L645,171L648,169L651,172L650,181L656,185L654,189L667,195L674,196L676,191L676,194L678,195L684,195L684,192L691,188L695,187L695,190ZM686,209L685,213L683,207L680,207L680,210L677,209L674,202L676,200L675,198L675,196L679,200L685,200L682,205L684,206L685,204ZM684,192L684,195L676,194L679,191ZM674,192L674,196L672,196L654,189L657,184L668,191ZM648,169L645,171L637,172L641,179L632,192L629,192L626,195L630,202L625,202L623,204L618,199L606,200L607,197L610,195L604,186L608,188L618,186L620,182L626,180L632,165L641,163L644,167ZM619,163L625,163L630,159L632,165L636,162L641,163L631,167L632,170L630,173L627,173L628,175L626,180L620,182L618,186L608,188L604,186L606,183L603,176L605,168L609,169L617,162ZM622,163L623,160L622,156L629,151L630,153L626,154L626,156L637,156L638,159L640,159L640,163L636,162L632,165L630,159L625,163ZM630,147L632,145L637,146L638,143L654,146L644,153L632,157L626,156L626,154L632,154L635,151L629,149ZM582,148L587,147L590,150L594,150L594,148L598,145L602,147L603,150L607,151L613,158L619,161L619,163L617,162L614,166L608,169L605,168L605,165L595,161L586,163L586,158L583,154L584,151L588,151L586,147L583,150ZM572,186L569,178L564,173L566,170L561,161L561,156L563,155L566,158L571,156L574,162L578,164L586,164L593,160L605,165L603,176L606,183L604,186L610,195L607,197L606,200L595,198L594,195L585,195L580,192L576,185ZM539,177L541,173L540,169L542,164L556,163L554,166L553,172L542,178ZM567,158L560,153L559,151L565,152ZM476,86L479,81L478,68L480,64L482,64L482,61L490,46L493,46L494,44L498,44L500,41L508,47L509,56L504,57L502,63L493,70L491,76L496,81L493,86L490,87L488,97L485,97L483,100L480,100ZM520,97L527,99L526,102L531,108L528,109L529,112L527,113L526,115L512,113L508,114L508,106L513,104L515,99ZM529,112L534,112L538,118L550,121L550,128L537,133L537,135L529,132L521,137L522,133L525,133L521,127L518,126L511,128L504,126L509,119L508,114L512,113L526,115L527,113ZM508,106L508,110L507,111L509,117L505,122L506,124L503,122L498,123L489,119L486,116L483,109L484,106L493,102ZM491,127L488,132L485,133L472,130L473,129L480,129L482,124L490,124ZM504,126L506,128L501,133L495,135L489,131L491,127L493,128L501,125ZM516,126L521,127L525,133L522,133L520,136L520,131ZM520,136L523,137L521,142L517,140L506,142L499,134L507,127L511,128L516,126L520,131ZM515,99L513,104L508,106L506,102L502,101L501,97L511,96ZM517,92L520,97L515,99L511,96L501,97L503,92L505,91L507,94L512,90ZM519,84L517,92L510,91L510,88L508,87L507,85L511,84ZM484,106L486,116L479,119L482,124L480,129L466,128L468,124L463,122L463,113L465,112L465,106L468,107L470,105L469,102L473,102L475,105L479,103ZM506,140L521,142L519,148L514,148L514,150L506,150ZM506,150L516,149L514,152L508,152L510,154L505,153L509,162L507,161L507,166L505,166L499,155L501,151ZM563,163L542,164L540,168L540,165L537,164L535,166L526,165L524,167L518,165L515,156L517,153L521,153L522,150L527,151L534,148L546,151L557,149L563,155L561,156ZM514,148L519,148L522,150L515,154ZM501,151L499,155L497,152L498,145ZM490,132L497,137L488,137L488,138L495,146L488,143L486,137L482,137L487,136ZM472,129L474,131L473,133L466,135L463,133L464,129ZM463,117L462,122L454,116L460,115ZM465,107L463,117L460,115L456,115L459,109ZM424,148L426,147L431,150L428,155L429,160L427,164L424,164L424,160L423,158ZM428,164L428,155L431,150L426,147L424,148L423,144L427,142L455,146L453,150L449,151L446,156L447,158L442,165L436,165L433,167ZM431,106L430,112L421,113L423,110L422,106L428,101L428,105ZM874,330L878,333L874,332L870,327ZM903,388L901,392L899,393L897,392L899,389L895,386L897,379L892,370L897,372L901,380L907,380ZM885,399L893,389L894,392L896,390L896,393L892,399L893,400L889,401L887,407L884,410L877,408L878,404ZM828,390L829,390L828,398L824,399L820,390ZM772,363L767,365L766,368L756,368L751,372L744,369L745,361L739,345L740,346L740,343L742,345L739,339L741,332L742,334L748,329L759,326L764,316L766,318L766,317L771,310L775,309L781,312L784,306L789,304L787,302L788,302L796,305L799,304L800,305L796,312L809,320L811,316L815,300L818,311L820,310L822,312L824,324L831,328L833,333L836,334L842,344L842,359L834,379L824,384L821,382L821,381L817,384L810,381L807,375L803,373L803,370L800,372L802,365L798,371L793,364L786,361ZM658,250L658,253L654,254L653,248L654,244ZM729,220L727,217L733,215ZM654,146L656,144L653,138L660,136L662,130L667,131L668,126L673,123L682,131L682,137L693,140L696,145L707,145L718,149L729,146L735,142L734,139L736,137L740,138L750,132L756,132L751,127L745,128L745,127L748,120L751,122L755,120L758,113L757,110L762,107L772,110L776,121L781,122L785,128L795,125L790,137L785,138L784,146L782,144L777,148L778,149L774,148L767,154L759,158L762,153L761,151L750,158L756,163L759,161L763,162L763,164L759,165L754,170L761,180L760,183L762,186L761,191L753,202L746,207L733,211L732,214L730,214L730,211L723,210L722,207L719,205L709,208L710,212L703,209L704,206L701,203L699,204L702,193L700,190L695,190L695,187L691,188L686,192L679,191L676,194L676,191L668,191L650,181L651,172L648,169L644,167L637,156ZM761,202L758,209L757,205L760,200ZM474,131L478,130L483,132L483,136L479,136L480,141L494,153L494,155L491,153L491,158L489,161L487,154L476,146L473,141L470,140L466,142L465,140L465,134L470,134ZM485,160L487,160L486,165L479,162L480,160ZM470,151L471,150L472,153L472,157L470,158L468,151ZM473,102L469,102L468,95L474,91L474,94L475,96L472,100ZM479,97L478,102L475,98ZM431,106L428,105L428,101L433,103ZM439,108L438,103L434,101L434,98L433,100L431,95L434,87L439,87L437,91L442,91L439,98L442,98L448,109L451,110L451,115L449,117L432,119L438,115L434,113L436,112L435,107ZM410,53L409,56L412,60L409,63L399,67L388,65L391,63L385,61L390,58L384,57L386,54L390,54L394,57L398,54L401,56L405,53ZM567,148L570,150L572,148L577,153L575,154L573,160L571,156L567,158L565,155L563,150L567,151ZM550,143L564,146L567,150L554,149L554,145ZM773,248L773,251L772,253L772,251L770,252L770,255L767,254L766,249L761,251L765,247L766,248L771,246L770,244ZM753,245L749,248L755,239L756,242ZM763,220L761,231L767,233L767,236L764,233L758,232L759,230L756,228L758,219ZM771,237L771,240L769,239L769,243L767,236ZM705,253L713,256L716,267L708,263ZM751,259L746,259L743,267L732,269L730,267L730,265L734,266L734,263L738,262L742,258L744,259L748,252L754,256ZM483,132L490,132L487,136L482,136ZM521,41L520,45L524,48L522,51L525,56L523,60L526,64L525,67L528,69L519,80L506,82L502,79L501,71L513,60L512,58L508,54L508,47L500,41L502,40L505,42L511,43L515,37L519,36L522,38ZM505,123L503,126L501,125L493,128L491,125L495,122ZM486,116L496,122L491,125L486,123L484,125L479,119ZM541,231L542,224L546,221L548,226L558,236L556,236L550,230L545,229L544,231ZM813,157L809,170L801,171L797,175L795,171L785,174L787,176L786,181L783,181L783,178L781,175L789,169L797,168L800,163L801,164L807,160L809,150L812,150ZM820,141L822,140L822,143L819,144L816,148L812,145L811,149L808,149L808,146L809,143L812,143L813,136ZM788,175L792,172L795,174L790,177ZM297,327L298,333L303,334L304,338L307,338L306,346L304,348L296,347L298,342L286,333L288,326L295,325ZM581,218L584,224L582,227L559,236L557,229L559,222L568,224L574,219ZM537,187L544,185L545,184L543,181L548,179L562,188L569,188L576,195L581,206L589,207L591,209L589,215L574,219L568,224L559,222L557,225L548,211L546,204L536,191ZM442,170L444,179L425,189L424,194L418,195L409,211L403,211L410,197L422,186L423,178L429,173L432,168ZM542,209L512,209L512,181L522,183L527,181L530,183L535,182L537,187L535,193L530,186L539,204L539,206ZM512,209L512,215L509,216L488,205L484,208L474,202L471,197L472,185L477,176L486,179L488,181L496,185L501,177L511,180ZM570,249L563,257L549,261L540,259L532,249L534,248L541,231L544,231L545,229L554,233L556,236L555,240L557,241L560,245ZM556,236L559,236L557,241L555,240ZM573,239L573,245L570,249L560,245L557,242L558,239L561,242ZM535,273L523,275L528,260L535,259L536,261L537,266ZM526,274L526,277L522,279L523,275ZM495,145L490,141L488,137L497,138L497,142ZM505,147L506,150L500,151L501,147ZM496,134L499,134L503,138L506,139L505,147L497,143ZM499,146L497,148L495,146L497,143ZM500,148L499,146L501,143L503,145ZM527,261L524,258L519,259L509,247L514,242L516,245L522,245L524,242L528,244L531,240L530,238L533,237L535,247L532,249L538,256L533,260Z"},"usa":{"viewBox":"0 0 920 460","path":"M569,280L602,277L611,309L616,318L614,326L617,339L582,342L582,345L585,347L585,353L577,355L581,354L577,348L575,354L572,353L569,329L570,281ZM221,295L225,294L224,291L222,290L223,286L226,283L227,277L233,273L229,262L230,257L231,243L236,243L238,245L242,230L305,241L292,330L265,326L219,299ZM313,178L396,186L392,250L305,241ZM675,434L680,429L683,431ZM617,339L619,343L655,340L657,344L658,343L658,336L666,337L670,350L683,368L684,376L695,395L696,411L694,414L694,419L696,416L691,426L693,421L683,423L680,415L674,413L670,406L667,403L666,404L665,401L666,401L666,397L664,401L655,389L659,383L657,384L655,381L657,384L655,388L653,384L652,379L653,381L654,375L653,367L651,364L647,365L638,354L632,351L629,352L628,355L618,359L619,360L623,358L619,361L615,360L613,356L600,351L584,353L586,351L582,342ZM602,277L634,272L632,278L638,280L643,288L659,301L666,314L670,315L666,320L666,329L664,333L666,337L658,336L658,343L657,344L655,340L619,342L615,336L614,326L616,318L611,309ZM568,173L571,174L576,171L599,169L603,211L605,214L601,217L597,218L598,220L591,230L587,227L584,233L581,231L578,234L572,232L572,234L568,233L568,235L566,233L567,228L572,220L570,213L571,210ZM395,202L476,204L481,206L482,208L479,212L482,217L485,218L485,252L392,250ZM757,117L752,113L743,84L746,84L746,81L748,81L746,79L750,72L748,68L749,59L754,45L756,45L759,49L765,44L771,47L777,68L781,68L782,73L784,75L786,74L790,78L788,82L786,82L785,86L783,85L781,89L779,89L779,91L777,91L775,89L776,96L772,92L772,89L770,91L771,98L760,106ZM729,129L752,124L756,120L758,123L760,123L757,125L757,130L760,130L761,133L766,136L770,134L766,131L769,131L771,138L771,136L767,138L761,143L764,140L763,137L759,142L754,135L730,141ZM455,61L477,61L477,55L479,55L482,65L491,67L491,69L500,67L504,68L503,69L505,69L507,73L510,71L516,75L523,72L524,74L538,75L525,82L511,96L512,97L509,98L509,107L503,113L503,115L505,117L504,128L520,139L523,147L463,149L463,120L458,115L462,112L462,108ZM714,184L722,173L715,168L714,162L717,156L718,155L729,158L726,167L730,167L731,178L725,192L723,193L724,189L720,189L715,186ZM648,245L721,232L727,243L719,233L723,239L721,237L722,238L718,237L720,239L715,239L717,240L714,242L711,239L713,244L720,241L721,246L722,242L723,241L726,246L721,252L717,252L715,250L717,249L715,250L716,252L710,251L717,254L714,259L712,259L715,260L718,257L720,257L719,263L717,262L717,263L719,263L724,256L719,264L717,263L712,265L706,270L703,280L695,281L678,269L664,271L660,266L643,268L634,272L618,275L618,271L622,269L623,266L634,260L638,255L639,256L641,253L645,253L649,249ZM383,58L455,61L462,110L379,106ZM380,249L485,252L488,277L488,305L478,300L477,301L466,302L463,304L460,301L458,302L456,300L453,304L452,301L449,302L446,300L443,302L440,297L436,298L426,295L424,291L420,292L416,290L417,259L379,257ZM649,158L657,152L658,156L708,146L712,149L714,153L718,155L714,162L716,163L715,166L722,173L717,179L711,183L655,193ZM378,121L379,106L462,110L458,115L463,120L463,149L461,149L463,155L461,160L463,165L454,159L447,158L445,160L439,156L375,153ZM379,257L417,259L416,290L420,292L424,291L426,295L436,298L440,297L442,301L446,300L449,302L452,301L453,304L456,300L458,302L460,301L463,304L466,302L477,301L478,300L489,306L494,306L494,331L497,335L502,346L499,354L500,362L497,366L498,368L486,373L489,370L485,370L485,366L483,368L482,370L483,374L480,377L486,374L454,396L448,408L451,425L448,418L449,405L453,396L462,388L458,390L457,388L455,393L452,393L451,394L454,394L451,397L447,396L450,400L448,405L445,406L448,406L447,417L451,427L448,429L444,426L436,425L424,420L419,409L418,401L408,389L403,376L393,365L381,362L376,364L369,375L365,374L351,364L346,348L340,343L325,325L326,323L373,328ZM378,121L372,184L290,174L300,111ZM730,141L749,136L751,147L739,151L732,157L730,156L733,153ZM471,195L520,194L523,197L522,200L524,207L532,215L533,219L540,220L538,231L549,238L551,248L555,249L554,255L552,255L551,258L549,256L550,261L548,261L548,265L540,266L543,261L542,258L485,260L485,218L482,217L479,212L482,208L481,206L475,203ZM633,218L636,217L638,207L640,209L642,208L642,203L651,196L652,184L651,180L652,179L655,193L667,191L668,199L676,191L680,192L683,189L687,190L689,193L689,197L681,193L682,198L677,205L675,204L673,211L668,209L663,224L663,228L656,230L652,234L650,232L648,235L645,234L643,231L638,229L633,222ZM523,197L524,193L526,192L528,188L527,180L533,178L536,173L536,169L530,163L563,161L568,173L571,210L570,213L572,220L567,228L566,237L567,240L562,242L563,247L556,245L554,249L551,248L549,238L538,231L540,220L536,219L534,220L532,215L524,207L522,200ZM305,241L380,249L373,328L326,323L327,327L304,324L303,331L292,330ZM485,260L542,258L543,261L540,266L548,265L549,267L545,270L546,273L543,275L544,279L542,281L542,283L539,283L539,291L534,294L536,295L532,298L534,301L532,302L533,303L531,303L532,304L531,307L533,307L532,314L494,315L494,306L488,305L488,277ZM142,124L189,137L177,183L229,260L231,269L233,273L229,275L226,283L223,285L222,290L225,293L224,295L189,292L187,278L181,270L177,269L176,264L169,261L165,255L153,252L152,250L154,241L152,239L152,235L144,219L144,214L146,213L147,209L144,208L141,203L142,194L144,194L143,197L147,200L144,191L146,190L144,189L142,193L137,189L139,185L133,172L136,158L132,147L138,139ZM711,183L715,181L714,186L719,194L722,195L724,200L716,202ZM463,149L523,147L525,159L530,161L536,169L536,173L533,178L527,180L528,188L526,192L524,193L523,197L519,193L471,195L466,173L461,161L463,155L461,149ZM554,249L556,245L563,247L562,242L567,240L566,237L568,233L572,234L572,232L575,232L578,234L582,231L584,233L587,227L590,230L592,229L593,225L598,220L597,218L605,215L603,211L605,210L609,210L612,214L619,216L621,215L626,215L628,213L633,217L635,225L638,229L642,230L630,245L623,248L568,253L568,256L551,257L554,254ZM667,191L711,183L716,202L724,200L723,208L716,211L715,204L714,206L713,204L713,207L710,206L709,201L712,201L709,199L708,200L709,198L707,196L709,195L707,193L709,186L707,190L706,188L707,191L705,189L705,193L703,192L706,195L705,199L710,210L703,207L702,208L700,206L698,207L700,198L693,197L693,195L689,194L687,190L683,189L680,192L676,191L668,199ZM576,171L582,157L581,151L576,141L578,124L585,115L584,121L585,122L586,118L586,122L587,114L591,111L589,109L590,106L592,105L607,110L611,115L608,115L611,120L611,126L609,127L609,131L606,133L605,136L609,138L611,132L617,129L619,130L625,146L624,152L623,153L623,151L621,151L615,167ZM540,77L549,71L544,76ZM529,98L545,90L553,82L557,82L558,83L552,86L550,94L554,90L552,92L557,91L563,97L569,97L576,93L589,90L588,94L593,95L598,92L599,97L597,98L602,100L604,98L606,100L596,102L593,101L593,104L584,101L582,103L575,104L572,110L571,109L573,105L568,109L567,107L562,119L560,118L561,115L559,115L559,110L555,108L555,107L533,102ZM532,314L533,309L533,306L531,307L532,304L531,303L533,303L532,302L534,301L532,298L536,295L534,294L539,291L539,283L542,283L541,282L569,280L570,281L569,329L572,353L559,354L556,357L552,350L553,344L527,346L527,342L529,341L528,339L529,340L528,337L530,337L529,336L530,336L532,334L531,332L534,330L533,329L535,327L533,326L536,324L533,322L535,322L534,319L533,320L533,315L531,315ZM258,39L319,50L383,58L378,121L300,111L298,120L295,115L294,118L285,116L283,118L279,116L278,118L276,111L273,109L271,97L269,95L265,98L263,96L268,79L264,78L260,68L256,64L257,64L257,60L254,55ZM740,89L740,86L743,84L752,113L757,117L756,120L752,124L739,127L737,126L736,114L737,102L741,97ZM657,152L666,142L662,135L668,132L680,132L688,129L693,124L692,120L693,119L690,117L690,114L699,102L704,98L720,94L724,117L727,117L729,129L729,140L733,153L730,156L732,157L730,160L743,155L747,151L749,153L752,151L740,161L730,165L728,163L729,158L714,153L712,149L708,146L658,156ZM600,170L615,167L628,171L636,168L641,163L649,158L652,179L651,180L652,184L651,194L647,200L642,203L642,208L638,208L636,217L633,218L628,213L624,216L621,215L618,216L612,214L609,210L604,210ZM169,61L175,66L174,73L179,76L185,75L191,78L200,79L216,78L238,84L241,88L242,91L229,108L232,112L230,117L223,145L142,124L142,110L151,95L164,60L165,62ZM548,265L549,263L548,261L550,261L550,257L568,256L568,253L616,249L649,244L649,249L645,253L641,253L639,256L638,255L634,260L623,266L622,269L618,271L618,275L541,282L544,279L543,275L546,273L545,270L549,267ZM258,153L292,158L290,174L313,178L305,241L242,230ZM718,210L723,208L718,224L716,216ZM642,230L647,235L663,228L663,224L668,209L673,211L675,204L677,205L682,198L681,193L689,197L689,194L691,194L692,196L699,199L697,207L700,206L702,209L706,209L712,212L711,217L703,213L709,217L712,218L713,221L711,220L712,222L711,223L714,226L712,227L709,224L705,224L708,224L712,228L718,227L721,232L668,242L623,248L630,245ZM185,34L188,31L189,33L186,34L187,37L187,36L189,38L188,40ZM183,27L188,27L186,30ZM248,37L238,78L238,84L216,78L200,79L191,78L185,75L179,76L174,73L175,68L173,64L163,59L165,54L165,58L168,53L165,52L165,49L168,50L166,47L165,49L166,25L173,31L182,33L183,37L185,35L186,39L178,46L180,46L178,45L187,39L184,49L183,49L182,47L181,50L181,47L180,48L182,51L184,48L186,48L187,43L190,39L189,35L189,37L188,36L190,33L187,30L190,31L191,29L190,26L189,26L189,22ZM512,97L524,92L523,98L526,96L531,99L533,102L555,107L555,108L559,110L559,115L561,115L560,118L562,119L558,125L559,128L562,123L565,123L566,118L569,115L562,138L561,149L563,161L530,163L525,159L522,142L514,134L504,128L505,117L503,115L503,113L509,107L509,98ZM375,153L439,156L445,160L447,158L453,159L459,161L461,164L463,165L470,186L469,193L476,204L395,202L396,186L372,184ZM634,272L643,268L660,266L664,271L678,269L695,281L691,285L687,296L684,297L680,304L674,307L675,309L671,310L672,311L669,315L666,314L665,309L661,307L659,301L643,288L638,280L632,278ZM238,84L238,78L248,37L258,39L254,55L257,60L257,64L256,64L260,68L264,78L268,79L263,96L265,98L269,95L271,97L273,109L276,111L278,118L279,116L283,118L285,116L294,118L295,115L298,120L292,158L223,145L230,117L232,112L229,108L242,91ZM189,137L258,153L240,243L238,245L236,243L231,243L229,260L177,183ZM720,94L740,89L741,97L737,102L736,114L737,126L739,127L729,128L727,117L724,117ZM494,315L532,314L532,315L533,314L532,319L534,319L535,322L533,322L536,324L533,326L535,327L533,329L534,330L531,332L532,334L530,336L529,336L530,337L528,337L529,340L528,339L529,341L527,342L527,346L553,344L552,350L557,357L553,361L556,362L557,359L559,361L561,360L559,362L560,364L555,367L565,372L563,376L562,374L560,377L561,373L560,374L553,371L548,375L545,371L539,376L533,373L536,373L534,370L533,371L532,369L531,370L528,367L528,366L525,366L525,365L520,366L523,368L519,370L507,366L498,368L497,366L500,362L499,354L502,346L497,335L494,331ZM751,147L749,136L754,135L757,140L754,139L755,145Z"},"europe":{"viewBox":"0 0 920 460","path":"M340,180L331,182L328,179L324,179L326,177L323,176L318,176L315,172L327,167L330,157L324,158L329,154L337,152L340,154L341,151L343,153L341,150L345,140L342,140L339,132L345,127L336,128L329,126L327,128L326,125L332,116L331,109L334,109L333,105L328,109L331,104L327,107L324,116L322,116L331,95L326,98L323,94L327,93L329,87L329,80L331,77L335,77L333,74L334,71L337,72L339,67L355,69L352,73L345,78L346,80L343,84L360,85L362,88L353,102L346,104L350,104L352,107L345,109L341,108L348,111L352,111L359,119L361,133L370,144L371,153L364,150L367,151L372,157L373,160L369,164L371,165L374,163L381,165L385,171L379,182L374,183L375,186L370,187L380,190L374,196L366,198L350,194L349,196L344,196L344,197L334,194L330,195L326,201L321,197L311,201L306,200L324,185L334,186L342,179ZM373,41L375,42L372,51L373,47L370,44ZM325,101L320,100L321,95L325,98ZM320,106L320,110L318,111L317,108ZM328,68L325,73L319,76L321,74L320,69L323,70L328,66ZM325,82L325,85L328,86L325,89L320,81L324,79ZM313,135L309,135L307,129L303,132L301,132L297,126L308,117L318,118L320,125L318,127L321,127L322,130L320,129L320,133ZM765,205L758,208L752,216L743,221L737,232L739,228L738,226L735,231L739,238L735,235L724,235L721,238L718,237L711,241L703,240L704,237L699,237L708,235L709,232L703,234L698,226L702,234L698,235L698,233L697,236L691,239L688,251L682,255L685,262L681,261L674,265L668,263L671,262L673,252L672,246L684,243L676,236L674,232L669,229L667,222L649,218L624,236L619,233L605,234L602,236L593,231L596,219L599,219L596,210L607,193L599,177L603,177L606,172L619,168L633,168L639,171L643,168L649,169L652,165L656,168L663,165L668,167L666,160L668,154L679,150L681,146L693,141L702,148L700,150L703,156L711,154L714,156L720,165L725,163L731,164L738,158L746,163L748,160L768,160L770,165L768,170L772,172L770,177L775,180L775,187L767,191L763,196ZM834,273L845,269L848,266L861,271L867,282L876,280L883,283L880,282L880,288L876,291L887,304L889,304L889,311L895,312L901,319L896,324L892,320L888,324L876,327L873,333L870,331L863,338L853,342L840,355L833,357L824,357L817,365L806,366L809,374L806,376L805,383L802,383L799,377L801,370L798,367L792,375L782,374L773,388L762,394L741,388L732,389L732,399L723,403L716,402L711,397L702,398L700,401L700,399L692,402L701,395L689,398L689,396L691,395L684,388L685,383L672,381L672,375L676,379L682,376L679,376L676,373L678,369L673,364L675,359L665,363L664,354L670,346L676,344L682,345L683,341L684,343L697,340L694,338L695,336L705,332L696,331L695,327L720,321L729,308L739,301L756,296L758,293L763,297L772,295L778,299L782,297L787,298L803,296L814,289L824,287ZM679,318L683,324L694,327L694,330L677,335L664,353L664,349L670,343L661,345L660,343L665,331L660,326L669,318L674,320ZM444,456L445,435L443,432L448,426L462,419L464,422L465,421L469,421L472,429L480,423L481,426L473,438L474,442L480,446L482,453L480,456ZM460,256L460,263L467,266L469,264L470,266L470,271L466,271L467,276L465,274L460,275L458,272L454,283L448,273L441,281L433,281L430,273L426,273L421,277L423,270L434,256L448,255L450,252ZM542,85L540,87L542,92L536,101L535,90L538,86ZM523,112L521,108L525,95ZM476,71L478,72L478,62L484,53L482,39L485,38L487,33L481,27L479,4L528,4L525,7L523,6L525,10L520,13L522,16L522,25L520,25L520,27L522,41L525,43L528,42L538,54L530,62L535,61L533,65L523,74L517,75L523,77L521,78L521,106L517,115L507,115L504,119L503,128L491,128L491,123L487,114L489,115L488,112L490,109L486,105L475,81L474,71ZM381,377L385,378L380,384L371,379L382,374ZM329,312L333,315L332,319L348,326L356,327L357,325L364,328L365,332L379,335L386,334L385,342L371,351L357,354L353,357L355,359L351,360L338,376L339,384L343,389L333,395L328,406L317,408L308,417L280,413L269,416L262,421L257,417L254,409L257,405L255,406L250,398L243,398L243,392L252,383L248,378L255,369L250,358L257,358L258,352L261,350L262,339L272,332L269,330L269,325L251,323L250,318L243,319L246,314L246,308L243,308L245,306L242,302L244,299L254,298L256,295L263,294L269,299L283,300L298,307L309,307L315,310ZM596,219L593,231L589,232L586,229L576,231L570,238L567,237L559,242L559,246L547,246L541,243L538,238L540,231L545,230L554,219L560,219L562,216L567,222L572,218L579,218L582,216ZM537,269L528,274L528,280L524,282L525,286L519,286L517,284L515,287L506,287L509,285L504,279L506,276L503,275L506,271L516,272L519,268L531,266L532,263L534,263ZM611,295L608,303L616,313L612,318L613,326L603,329L604,322L599,321L591,314L587,322L573,314L576,310L572,306L576,304L570,300L571,291L567,292L568,287L571,286L566,283L564,275L572,270L578,270L585,275L586,279L595,283L593,286L596,287L594,289L603,292L609,289L610,290L608,293ZM904,4L916,20L916,48L913,50L913,55L906,56L903,59L900,70L887,70L891,77L883,72L872,71L866,75L861,73L856,81L849,81L848,89L839,107L846,116L842,119L831,115L830,118L831,128L832,133L836,135L836,142L838,148L843,148L849,154L858,150L872,159L869,161L870,164L879,164L875,170L877,172L875,173L869,183L867,182L869,197L868,202L877,205L883,212L882,207L887,220L907,230L905,243L899,245L889,241L874,241L872,237L865,237L862,238L862,240L858,240L852,246L850,243L837,242L824,247L812,247L806,249L805,252L787,245L780,245L775,242L771,244L759,240L762,237L759,236L760,235L765,236L769,233L768,222L773,219L763,213L770,210L769,208L776,201L773,198L765,205L763,201L763,198L766,191L775,187L775,180L770,177L772,172L768,170L770,165L768,160L748,160L746,163L738,158L731,164L725,163L720,165L714,156L711,154L703,156L700,150L702,148L693,141L681,146L679,150L675,151L666,138L667,135L674,134L678,128L674,124L667,124L667,121L654,112L652,99L645,97L639,101L637,97L625,97L624,91L618,87L618,80L613,77L616,71L609,57L613,47L611,41L613,41L618,35L627,33L622,31L617,32L613,30L611,26L606,29L618,4ZM564,123L562,129L565,129L567,128L567,123L580,124L582,127L583,135L554,138L556,130L561,128ZM722,237L724,235L735,235L746,242L757,237L757,242L747,245L736,261L731,262L729,261L727,252L714,251L724,239ZM668,263L674,265L681,261L685,262L685,269L680,272L679,268L677,270L678,289L660,286L651,291L644,298L614,301L615,297L608,293L610,290L607,288L603,292L594,289L596,287L593,286L595,283L586,279L585,275L579,270L588,266L594,245L605,234L620,233L624,236L642,223L663,245L666,262ZM98,427L104,431L99,431ZM244,319L250,318L251,323L269,325L269,330L272,333L262,339L261,350L258,352L257,358L250,358L255,369L248,378L252,383L244,389L243,398L237,399L228,395L222,395L226,390L229,374L232,375L225,373L225,369L233,364L227,368L223,367L227,358L236,348L240,338ZM599,179L606,188L607,193L595,212L598,220L585,215L572,218L570,221L567,222L562,216L558,220L553,212L543,210L543,207L535,205L536,208L533,211L528,206L530,204L529,202L526,203L515,198L513,200L515,194L510,185L510,174L505,168L507,163L505,155L508,156L508,153L504,151L522,144L526,140L539,134L546,136L543,135L548,141L554,138L584,135L590,138L598,154L599,159L593,167L598,170ZM479,4L481,27L487,33L485,38L482,39L484,53L478,62L478,72L471,68L469,59L466,71L463,72L460,70L461,72L449,85L439,87L438,85L435,85L436,83L431,81L426,75L427,70L431,73L434,71L432,72L430,69L434,62L426,68L424,67L425,60L433,58L429,57L433,51L436,48L436,52L440,47L433,49L424,60L425,53L429,53L426,51L425,47L429,44L425,44L424,38L438,37L440,40L441,38L445,36L444,32L442,36L437,34L435,37L427,37L425,32L427,31L424,25L439,25L427,23L426,20L433,16L438,16L434,16L436,13L446,14L445,12L449,11L439,11L446,5L450,6L453,10L450,4ZM425,203L421,201L423,197L417,194L416,191L409,192L400,189L408,191L405,185L411,177L414,167L425,161L434,160L438,163L436,173L433,175L436,179L433,185L425,186L427,192L426,197L423,199ZM407,192L404,195L399,194L399,191ZM304,443L309,450L308,456L214,456L238,450L257,424L266,423L265,428L272,436L289,439L295,437L296,441ZM572,313L587,322L584,324L584,327L581,329L579,326L576,334L577,339L565,330L565,322L569,316L571,317L570,313ZM640,224L649,218L667,222L669,229L681,238L684,243L672,246L673,252L670,262L668,263L666,262L664,248L660,240L644,224ZM603,329L611,326L618,330L621,334L621,341L618,345L611,346L606,351L596,352L592,347L592,337L594,333ZM425,213L429,219L427,224L422,222L421,216ZM583,135L582,127L580,124L567,123L563,111L568,106L579,103L590,103L596,99L598,102L614,108L614,113L617,114L609,122L609,131L611,133L608,132L603,135L603,138L592,141L589,137ZM614,108L598,102L596,99L590,103L572,104L563,111L562,99L565,86L572,82L584,93L589,87L587,77L593,73L606,79L614,77L618,80L618,87L621,87L626,96L622,104L617,104ZM432,281L441,281L448,273L448,276L455,283L458,272L460,275L465,274L466,276L466,271L470,271L470,266L476,268L479,264L489,262L492,268L506,271L503,275L506,276L504,279L509,285L501,283L491,289L491,292L494,296L491,300L493,308L507,318L513,332L520,338L528,343L540,343L537,349L563,360L571,368L569,373L563,366L551,365L547,377L555,382L556,388L550,392L549,398L544,406L538,405L544,390L536,374L527,370L524,364L519,365L520,363L515,362L511,355L503,356L498,352L485,339L479,338L480,336L472,329L468,313L452,305L443,314L437,316L439,309L435,310L430,306L432,299L428,295L434,290L430,284ZM537,402L532,415L535,421L533,427L525,426L520,421L500,414L498,411L501,405L503,407L508,404L515,407ZM462,362L464,368L461,390L454,389L453,393L449,394L446,389L448,379L444,362L450,362L457,356ZM308,117L297,126L301,132L303,132L307,129L309,135L314,136L312,137L311,154L305,162L306,164L300,163L288,167L285,165L285,168L280,169L270,168L274,166L268,165L274,162L266,162L272,158L268,155L273,156L273,153L276,152L285,152L283,150L273,151L285,143L275,137L276,135L279,135L278,133L281,132L279,131L280,127L278,125L293,128L298,123L292,121L298,114L304,114L303,118L308,113L310,116ZM593,231L602,236L594,245L589,264L583,269L572,270L559,278L552,279L532,263L536,261L535,254L537,252L534,250L541,249L541,244L548,247L559,246L559,242L567,237L570,238L576,231L586,229L590,232ZM601,392L603,397L598,396L600,391ZM592,377L585,372L589,371ZM634,377L644,381L647,387L651,388L651,390L643,385L638,385L632,380L627,380L632,377ZM670,382L667,382L665,377L669,377ZM670,364L673,368L672,369L667,369L668,366L666,369L663,368L666,364ZM655,356L655,359L651,359L651,357ZM700,413L697,410L703,404L703,410ZM650,430L654,429L656,432L675,428L676,432L683,427L682,432L664,437L659,435L647,435L646,431L648,429ZM660,327L665,331L662,334L663,338L661,343L648,341L633,348L635,353L642,356L634,355L637,360L630,357L634,361L631,361L629,358L624,356L623,353L620,355L621,362L632,374L630,376L630,373L627,373L629,377L624,381L643,387L646,395L645,396L638,392L632,395L639,401L635,404L629,401L638,418L631,413L629,419L623,411L621,416L619,414L616,411L616,406L608,399L611,394L614,394L616,391L630,394L633,391L623,388L611,392L609,389L608,392L601,384L606,383L605,381L600,382L590,372L593,372L593,367L597,365L600,356L599,352L606,351L611,346L617,345L620,341L634,335L639,334L649,337L657,334L659,332L657,328ZM460,256L450,252L448,255L439,254L440,245L446,232L431,229L427,224L429,219L425,214L428,208L423,199L427,193L425,186L433,185L436,179L433,175L436,173L438,168L438,157L446,157L447,160L449,158L450,161L452,154L457,154L463,159L455,152L454,148L452,146L455,143L452,137L464,139L463,144L474,145L473,152L478,152L489,144L500,148L501,153L505,155L507,163L505,168L510,174L510,185L515,194L513,201L508,198L509,200L495,209L491,209L488,213L486,211L493,225L505,234L505,238L502,238L501,241L495,246L498,256L489,252L477,258L470,255L467,260L465,256ZM499,144L497,147L494,146L496,140ZM460,331L461,342L456,354L452,351L449,339L452,335L458,333L458,328ZM440,254L437,257L433,256L421,276L424,276L426,273L430,273L432,281L430,284L434,289L428,295L432,299L430,306L435,310L439,309L437,316L420,326L408,320L404,321L395,317L384,327L386,334L372,334L368,330L358,325L354,327L342,324L332,319L333,315L329,314L333,310L340,293L338,293L342,279L347,289L345,281L341,276L343,276L343,267L336,263L334,258L334,252L339,252L331,249L332,247L328,243L313,238L310,233L314,232L311,230L315,230L310,227L313,225L327,223L332,229L346,229L343,212L349,213L350,218L360,221L366,219L363,218L364,215L376,211L379,208L381,198L390,195L392,201L396,201L401,209L406,210L405,214L409,215L412,212L412,218L419,223L426,223L431,229L446,232L440,245ZM618,4L605,30L596,33L596,30L591,37L570,49L571,45L568,42L565,46L565,40L555,38L554,22L551,16L548,4ZM613,77L606,79L594,73L587,77L587,69L581,70L576,58L582,52L591,49L591,47L603,48L611,45L613,47L609,57L616,71ZM570,68L577,70L569,75L567,80L568,76L565,75L564,71ZM572,64L569,67L565,64L569,61ZM488,122L485,128L487,131L484,132L482,139L473,124L479,120L481,124L481,120L484,117L488,118ZM462,138L452,137L452,129L448,126L448,110L453,112L455,108L457,108L457,103L454,108L451,109L449,106L452,102L459,101L464,94L470,92L467,110L473,112L471,116L468,116L466,122L464,122L465,123L461,128L460,135ZM470,126L472,133L469,135L464,133L463,127ZM477,137L481,140L474,139L474,136ZM556,218L550,223L546,229L540,231L539,235L534,232L529,233L517,230L515,237L509,237L493,225L486,211L488,213L491,209L495,209L509,200L508,198L513,201L515,198L526,203L529,203L528,206L533,211L536,208L535,205L543,207L543,210L553,212ZM766,407L783,405L779,406L771,416L764,415L761,412L761,410ZM506,287L515,287L517,284L519,286L525,286L524,282L528,279L527,275L535,268L552,279L559,278L564,275L566,283L571,286L568,286L567,292L563,289L554,290L543,288L537,293L531,290L531,297L538,307L550,317L555,324L546,318L535,317L525,307L524,306L528,305L522,300L520,293L517,290L514,289L509,297ZM565,329L567,331L548,324L557,325ZM679,318L674,320L669,318L663,322L660,327L658,327L659,333L657,334L649,337L639,334L621,341L621,334L612,327L613,324L612,318L617,312L610,307L608,300L611,295L615,297L614,301L644,298L651,291L660,286L678,289L679,295L675,296L674,306L671,312ZM572,313L570,313L571,317L569,316L565,322L566,329L556,325L531,297L531,290L537,293L543,288L571,291L570,300L576,304L572,306L576,310ZM407,192L416,191L423,197L421,201L427,206L428,210L421,216L422,222L419,223L412,218L412,212L409,215L405,214L406,210L401,209L396,201L393,202L391,199L390,195L397,192L404,195ZM675,151L669,153L667,157L668,167L663,165L656,168L652,165L649,169L643,168L639,171L633,168L614,169L606,172L599,179L598,170L593,167L599,158L591,141L599,140L608,132L611,133L609,131L609,122L617,114L614,113L614,108L617,104L622,104L625,97L636,97L639,101L645,97L652,99L654,112L667,121L667,124L674,124L678,128L674,134L667,135L666,138ZM460,260L460,256L463,255L467,260L470,255L477,258L489,252L498,256L495,245L501,241L502,238L505,238L505,234L508,237L515,237L517,230L538,233L541,244L541,249L534,250L537,252L535,254L536,261L531,266L519,268L516,272L493,269L489,262L479,264L476,268L469,264L467,266L461,263ZM448,426L443,432L445,435L444,456L308,456L309,450L304,443L311,443L329,434L334,436L339,431L352,427L370,427L386,424L398,424L405,429L421,423L427,425L431,425L430,423L439,427ZM577,339L576,334L580,326L581,329L584,327L591,332L592,347L600,356L597,365L593,367L594,370L593,373L580,362L582,362L580,358L580,340Z"}};
     let DEFAULT_TERRITOIRES = {"monde":{"id":"monde","label":"Monde","description":"Foyers H5N1 documentés (OMS, FAO, CDC, EFSA) et grands couloirs migratoires ou commerciaux.","distance_echelle_km":1800.0,"exposant_gravite":1.8,"poids_gravite":0.25,"couplage_defaut":0.055,"foyers":[{"id":"us_ca","nom":"Californie (USA)","lat":36.7,"lon":-119.8,"type_hote":"bovin","N":2600.0,"I0":8.0,"poids_local":1.05,"quarantaine":false,"contexte":"Principal bassin laitier américain touché par le génotype B3.13."},{"id":"us_tx","nom":"Texas / Plaines (USA)","lat":33.8,"lon":-101.5,"type_hote":"bovin","N":2000.0,"I0":5.0,"poids_local":1.02,"quarantaine":false,"contexte":"Zone d'émergence initiale de l'épizootie bovine B3.13 en 2024."},{"id":"us_nw","nom":"Nord-Ouest (USA)","lat":46.6,"lon":-120.5,"type_hote":"aviaire","N":1500.0,"I0":0.0,"poids_local":1.0,"quarantaine":false,"contexte":"Couloir Pacifique, détections aviaires D1.1 et cas humains sévères."},{"id":"pe_cl","nom":"Côte Pacifique (Pérou)","lat":-12.0,"lon":-77.0,"type_hote":"faune","N":1700.0,"I0":0.0,"poids_local":0.96,"quarantaine":false,"contexte":"Couloir migratoire Pacifique, faune aviaire et mammifères marins."},{"id":"fr_sw","nom":"France (Sud-Ouest)","lat":44.2,"lon":-0.6,"type_hote":"aviaire","N":2200.0,"I0":4.0,"poids_local":1.03,"quarantaine":false,"contexte":"Bassin avicole à haute densité, veille active SpF SAGA et ANSES."},{"id":"eu_nl","nom":"Mer du Nord (NL / DE)","lat":52.6,"lon":6.2,"type_hote":"aviaire","N":2100.0,"I0":0.0,"poids_local":1.02,"quarantaine":false,"contexte":"Nœud européen de détections EFSA (avifaune et élevages)."},{"id":"uk_gb","nom":"Royaume-Uni","lat":53.5,"lon":-1.5,"type_hote":"faune","N":1500.0,"I0":0.0,"poids_local":0.98,"quarantaine":false,"contexte":"Couloir Atlantique Est, oiseaux marins et élevages côtiers."},{"id":"eg_nile","nom":"Delta du Nil (Égypte)","lat":30.6,"lon":31.2,"type_hote":"aviaire","N":1900.0,"I0":0.0,"poids_local":1.0,"quarantaine":false,"contexte":"Foyer historique OMS (359 cas, 120 décès cumulés), axe Mer Noire-Méditerranée."},{"id":"kh_vn","nom":"Mékong (Cambodge / VN)","lat":11.6,"lon":105.0,"type_hote":"aviaire","N":2400.0,"I0":5.0,"poids_local":1.04,"quarantaine":false,"contexte":"Clade 2.3.2.1e endémique en volailles (90 cas, 52 décès cumulés au Cambodge)."},{"id":"id_jv","nom":"Java (Indonésie)","lat":-6.9,"lon":109.0,"type_hote":"aviaire","N":2200.0,"I0":0.0,"poids_local":0.98,"quarantaine":false,"contexte":"Foyer historique OMS (200 cas, 168 décès cumulés), couloir Asie-Australasie."},{"id":"cn_ea","nom":"Est Chine / Corée","lat":32.5,"lon":118.8,"type_hote":"aviaire","N":2900.0,"I0":0.0,"poids_local":1.03,"quarantaine":false,"contexte":"Forte densité avicole, marchés vivants et couloir Est-Asiatique."},{"id":"za_af","nom":"Afrique australe","lat":-29.5,"lon":25.5,"type_hote":"faune","N":1300.0,"I0":0.0,"poids_local":0.95,"quarantaine":false,"contexte":"Oiseaux côtiers et élevages, extrémité sud du couloir Est-Africain."}],"couloirs":[{"source":"us_ca","cible":"us_tx","poids":0.55,"type_couloir":"transport","bidirectionnel":true},{"source":"us_ca","cible":"us_nw","poids":0.5,"type_couloir":"migratoire","bidirectionnel":true},{"source":"us_ca","cible":"pe_cl","poids":0.25,"type_couloir":"migratoire","bidirectionnel":true},{"source":"us_tx","cible":"pe_cl","poids":0.18,"type_couloir":"migratoire","bidirectionnel":true},{"source":"us_nw","cible":"uk_gb","poids":0.16,"type_couloir":"migratoire","bidirectionnel":true},{"source":"us_tx","cible":"eu_nl","poids":0.14,"type_couloir":"aerien","bidirectionnel":true},{"source":"uk_gb","cible":"eu_nl","poids":0.6,"type_couloir":"migratoire","bidirectionnel":true},{"source":"uk_gb","cible":"fr_sw","poids":0.45,"type_couloir":"migratoire","bidirectionnel":true},{"source":"eu_nl","cible":"fr_sw","poids":0.65,"type_couloir":"migratoire","bidirectionnel":true},{"source":"fr_sw","cible":"eg_nile","poids":0.28,"type_couloir":"migratoire","bidirectionnel":true},{"source":"eu_nl","cible":"eg_nile","poids":0.3,"type_couloir":"migratoire","bidirectionnel":true},{"source":"eg_nile","cible":"za_af","poids":0.22,"type_couloir":"migratoire","bidirectionnel":true},{"source":"eu_nl","cible":"cn_ea","poids":0.2,"type_couloir":"migratoire","bidirectionnel":true},{"source":"eg_nile","cible":"cn_ea","poids":0.22,"type_couloir":"migratoire","bidirectionnel":true},{"source":"cn_ea","cible":"kh_vn","poids":0.6,"type_couloir":"migratoire","bidirectionnel":true},{"source":"kh_vn","cible":"id_jv","poids":0.45,"type_couloir":"migratoire","bidirectionnel":true},{"source":"cn_ea","cible":"us_nw","poids":0.2,"type_couloir":"migratoire","bidirectionnel":true}]},"usa":{"id":"usa","label":"États-Unis","description":"Épizootie 2024-2026: réseau laitier inter-États (certificats ICVI, B3.13) et quatre couloirs migratoires aviaires (D1.1).","distance_echelle_km":550.0,"exposant_gravite":1.75,"poids_gravite":0.3,"couplage_defaut":0.065,"foyers":[{"id":"tx","nom":"Texas (Panhandle)","lat":34.8,"lon":-101.8,"type_hote":"bovin","N":2200.0,"I0":10.0,"poids_local":1.04,"quarantaine":false,"contexte":"Épicentre initial du spillover bovin B3.13 détecté en mars 2024."},{"id":"ca","nom":"Californie (Vallée centr.)","lat":36.6,"lon":-119.7,"type_hote":"bovin","N":3200.0,"I0":6.0,"poids_local":1.06,"quarantaine":false,"contexte":"Plus forte concentration d'élevages laitiers touchés (plusieurs centaines de fermes)."},{"id":"id","nom":"Idaho","lat":43.2,"lon":-114.6,"type_hote":"bovin","N":1600.0,"I0":0.0,"poids_local":1.01,"quarantaine":false,"contexte":"Bassin laitier relié par transferts routiers inter-États (ICVI)."},{"id":"co","nom":"Colorado","lat":39.8,"lon":-104.5,"type_hote":"mixte","N":1500.0,"I0":0.0,"poids_local":1.02,"quarantaine":false,"contexte":"Foyers bovins et avicoles, séroprévalence documentée chez travailleurs laitiers."},{"id":"ks","nom":"Kansas / N.-Mexique","lat":37.8,"lon":-100.2,"type_hote":"bovin","N":1400.0,"I0":0.0,"poids_local":1.0,"quarantaine":false,"contexte":"Corridor laitier des Grandes Plaines contigu au Texas."},{"id":"mi","nom":"Michigan","lat":43.2,"lon":-84.6,"type_hote":"bovin","N":1700.0,"I0":0.0,"poids_local":1.01,"quarantaine":false,"contexte":"Foyer laitier précoce semé par transfert de bétail depuis le Texas."},{"id":"ia_mn","nom":"Iowa / Minnesota","lat":43.1,"lon":-93.8,"type_hote":"aviaire","N":2400.0,"I0":0.0,"poids_local":1.03,"quarantaine":false,"contexte":"Premier bassin avicole américain sur le couloir du Mississippi."},{"id":"wa_or","nom":"Washington / Oregon","lat":46.6,"lon":-120.5,"type_hote":"aviaire","N":1400.0,"I0":3.0,"poids_local":1.0,"quarantaine":false,"contexte":"Foyers avicoles D1.1 sur le couloir Pacifique et cas humains graves."},{"id":"la","nom":"Louisiane","lat":30.9,"lon":-91.9,"type_hote":"aviaire","N":1200.0,"I0":0.0,"poids_local":0.97,"quarantaine":false,"contexte":"Delta du Mississippi, premier décès américain documenté (génotype D1.1)."},{"id":"oh_pa","nom":"Ohio / Pennsylvanie","lat":40.5,"lon":-80.4,"type_hote":"aviaire","N":1800.0,"I0":0.0,"poids_local":1.0,"quarantaine":false,"contexte":"Bassin avicole et laitier de l'Est américain."},{"id":"nc_ga","nom":"Carolines / Géorgie","lat":34.4,"lon":-81.8,"type_hote":"aviaire","N":2000.0,"I0":0.0,"poids_local":1.01,"quarantaine":false,"contexte":"Élevages de volailles du Sud-Est sur le couloir Atlantique."}],"couloirs":[{"source":"tx","cible":"ks","poids":0.75,"type_couloir":"transport","bidirectionnel":true},{"source":"tx","cible":"mi","poids":0.55,"type_couloir":"transport","bidirectionnel":true},{"source":"tx","cible":"id","poids":0.5,"type_couloir":"transport","bidirectionnel":true},{"source":"tx","cible":"co","poids":0.65,"type_couloir":"transport","bidirectionnel":true},{"source":"id","cible":"ca","poids":0.65,"type_couloir":"transport","bidirectionnel":true},{"source":"co","cible":"ca","poids":0.45,"type_couloir":"transport","bidirectionnel":true},{"source":"ks","cible":"ia_mn","poids":0.5,"type_couloir":"transport","bidirectionnel":true},{"source":"mi","cible":"oh_pa","poids":0.6,"type_couloir":"transport","bidirectionnel":true},{"source":"wa_or","cible":"ca","poids":0.55,"type_couloir":"migratoire","bidirectionnel":true},{"source":"wa_or","cible":"id","poids":0.45,"type_couloir":"migratoire","bidirectionnel":true},{"source":"ia_mn","cible":"mi","poids":0.5,"type_couloir":"migratoire","bidirectionnel":true},{"source":"ia_mn","cible":"la","poids":0.55,"type_couloir":"migratoire","bidirectionnel":true},{"source":"ks","cible":"la","poids":0.35,"type_couloir":"migratoire","bidirectionnel":true},{"source":"oh_pa","cible":"nc_ga","poids":0.55,"type_couloir":"migratoire","bidirectionnel":true},{"source":"la","cible":"nc_ga","poids":0.4,"type_couloir":"migratoire","bidirectionnel":true}]},"europe":{"id":"europe","label":"Europe / France","description":"Bassins avicoles européens (EFSA / SpF) et axes migratoires Atlantique Est, Baltique et Méditerranée.","distance_echelle_km":320.0,"exposant_gravite":1.8,"poids_gravite":0.35,"couplage_defaut":0.065,"foyers":[{"id":"fr_landes","nom":"Sud-Ouest / Landes (FR)","lat":43.8,"lon":-0.6,"type_hote":"aviaire","N":2400.0,"I0":8.0,"poids_local":1.05,"quarantaine":false,"contexte":"Bassin palmipèdes à très forte densité, zone sentinelle nationale."},{"id":"fr_bretagne","nom":"Bretagne / Loire (FR)","lat":48.1,"lon":-2.2,"type_hote":"aviaire","N":2600.0,"I0":0.0,"poids_local":1.04,"quarantaine":false,"contexte":"Premier bassin avicole français sur la façade Atlantique."},{"id":"fr_camargue","nom":"Camargue / Rhône (FR)","lat":43.6,"lon":4.6,"type_hote":"faune","N":1300.0,"I0":0.0,"poids_local":0.98,"quarantaine":false,"contexte":"Zone humide clé sur la voie migratoire méditerranéenne."},{"id":"nl_be","nom":"Pays-Bas / Flandre","lat":52.2,"lon":5.3,"type_hote":"aviaire","N":2300.0,"I0":5.0,"poids_local":1.04,"quarantaine":false,"contexte":"Carrefour avicole et littoral Mer du Nord à forte incidence EFSA."},{"id":"de_nord","nom":"Allemagne du Nord","lat":53.1,"lon":9.2,"type_hote":"aviaire","N":2200.0,"I0":0.0,"poids_local":1.02,"quarantaine":false,"contexte":"Basse-Saxe et côtes Mer du Nord / Baltique."},{"id":"uk_east","nom":"Angleterre Est (UK)","lat":52.8,"lon":0.2,"type_hote":"faune","N":1700.0,"I0":0.0,"poids_local":1.0,"quarantaine":false,"contexte":"Estuaires côtiers et élevages avicoles de l'Est anglais."},{"id":"it_po","nom":"Plaine du Pô (Italie)","lat":45.2,"lon":10.9,"type_hote":"aviaire","N":2100.0,"I0":0.0,"poids_local":1.03,"quarantaine":false,"contexte":"Principal bassin avicole italien, historique d'épizooties HPAI."},{"id":"pl_maz","nom":"Pologne (Mazovie)","lat":52.2,"lon":18.8,"type_hote":"aviaire","N":2300.0,"I0":0.0,"poids_local":1.02,"quarantaine":false,"contexte":"Premier producteur avicole de l'Union européenne."},{"id":"hu_danube","nom":"Bassin du Danube (HU)","lat":46.8,"lon":19.6,"type_hote":"aviaire","N":1600.0,"I0":0.0,"poids_local":1.0,"quarantaine":false,"contexte":"Axe Mer Noire-Méditerranée, élevages de palmipèdes."},{"id":"es_gal","nom":"Espagne (Castille / Galice)","lat":41.7,"lon":-4.7,"type_hote":"faune","N":1500.0,"I0":0.0,"poids_local":0.96,"quarantaine":false,"contexte":"Prolongement sud du couloir migratoire franco-ibérique."}],"couloirs":[{"source":"de_nord","cible":"nl_be","poids":0.7,"type_couloir":"migratoire","bidirectionnel":true},{"source":"nl_be","cible":"uk_east","poids":0.55,"type_couloir":"migratoire","bidirectionnel":true},{"source":"nl_be","cible":"fr_bretagne","poids":0.6,"type_couloir":"migratoire","bidirectionnel":true},{"source":"uk_east","cible":"fr_bretagne","poids":0.45,"type_couloir":"migratoire","bidirectionnel":true},{"source":"fr_bretagne","cible":"fr_landes","poids":0.65,"type_couloir":"transport","bidirectionnel":true},{"source":"fr_landes","cible":"es_gal","poids":0.5,"type_couloir":"migratoire","bidirectionnel":true},{"source":"fr_landes","cible":"fr_camargue","poids":0.45,"type_couloir":"migratoire","bidirectionnel":true},{"source":"fr_camargue","cible":"es_gal","poids":0.35,"type_couloir":"migratoire","bidirectionnel":true},{"source":"fr_camargue","cible":"it_po","poids":0.55,"type_couloir":"migratoire","bidirectionnel":true},{"source":"de_nord","cible":"pl_maz","poids":0.6,"type_couloir":"migratoire","bidirectionnel":true},{"source":"pl_maz","cible":"hu_danube","poids":0.5,"type_couloir":"migratoire","bidirectionnel":true},{"source":"hu_danube","cible":"it_po","poids":0.45,"type_couloir":"migratoire","bidirectionnel":true}]}};
+
+    let DEFAULT_SURVEILLANCE_SAISONS = [{"label":"2015-2016","taux_hebdo":[16.16,17.0,17.84,18.68,19.48,20.26,20.99,21.7,22.45,23.5,25.47,29.8,39.06,57.0,87.59,132.59,188.73,246.25,291.13,310.94,300.89,265.89,217.11,166.02,120.27,83.3,55.82,37.12,25.61,19.21,15.9,14.17,13.14,12.38,11.77,11.24,10.8,10.45,10.2,10.05,10.0,10.05,10.2,10.45,10.8,11.24,11.76,12.36,13.02,13.75,14.52,15.32],"perturbee_covid":false,"sous_type":"A(H1N1)pdm09 + B"},{"label":"2016-2017","taux_hebdo":[17.6,18.5,19.41,20.3,21.22,22.27,23.97,27.83,37.46,59.53,102.72,172.63,263.54,353.37,410.24,410.18,353.21,263.27,172.26,102.25,58.97,36.82,27.12,23.2,21.45,20.35,19.41,18.5,17.6,16.71,15.84,15.01,14.24,13.53,12.89,12.33,11.86,11.49,11.22,11.05,11.0,11.05,11.22,11.49,11.86,12.33,12.89,13.53,14.24,15.01,15.84,16.71],"perturbee_covid":false,"sous_type":"A(H3N2)"},{"label":"2017-2018","taux_hebdo":[16.6,17.52,18.48,19.58,21.19,24.25,30.81,44.57,70.62,113.6,174.05,244.74,310.36,352.83,360.22,333.08,282.92,224.58,169.02,121.53,83.85,56.37,38.42,28.07,22.74,20.09,18.61,17.55,16.6,15.71,14.84,14.01,13.24,12.53,11.89,11.33,10.86,10.49,10.22,10.05,10.0,10.05,10.22,10.49,10.86,11.33,11.89,12.53,13.24,14.01,14.84,15.71],"perturbee_covid":false,"sous_type":"A(H1N1)pdm09 + B/Yamagata"},{"label":"2018-2019","taux_hebdo":[15.72,16.5,17.28,18.06,18.8,19.52,20.19,20.82,21.42,22.15,23.59,27.48,37.97,62.34,109.03,180.91,266.6,338.89,367.26,338.16,265.16,178.76,106.22,58.91,33.96,22.96,18.62,16.8,15.78,14.95,14.2,13.48,12.81,12.19,11.63,11.15,10.74,10.42,10.19,10.05,10.0,10.05,10.19,10.42,10.74,11.15,11.63,12.19,12.81,13.48,14.2,14.94],"perturbee_covid":false,"sous_type":"A(H3N2) + A(H1N1)pdm09"},{"label":"2019-2020","taux_hebdo":[15.6,16.5,17.4,18.29,19.16,19.99,20.77,21.54,22.43,23.86,27.01,34.41,50.25,79.4,124.22,180.15,233.76,266.97,266.6,232.65,178.32,121.69,76.22,46.46,30.06,22.16,18.59,16.81,15.67,14.72,13.84,13.01,12.24,11.53,10.89,10.33,9.86,9.49,9.22,9.05,9.0,9.05,9.22,9.49,9.86,10.33,10.89,11.53,12.24,13.01,13.84,14.71],"perturbee_covid":false,"sous_type":"A(H1N1)pdm09 + B/Victoria"},{"label":"2020-2021","taux_hebdo":[11.52,12.0,12.48,12.97,13.44,13.92,14.41,14.95,15.58,16.37,17.38,18.62,20.05,21.51,22.79,23.65,23.88,23.42,22.34,20.83,19.16,17.54,16.11,14.94,14.01,13.25,12.62,12.06,11.54,11.05,10.58,10.14,9.73,9.35,9.01,8.71,8.46,8.26,8.12,8.03,8.0,8.03,8.12,8.26,8.46,8.71,9.01,9.35,9.73,10.14,10.58,11.04],"perturbee_covid":true,"sous_type":"Compression INP COVID-19 (-92 à -99 %)"},{"label":"2021-2022","taux_hebdo":[14.84,15.5,16.16,16.82,17.45,18.06,18.62,19.15,19.62,20.03,20.37,20.64,20.84,20.96,21.02,21.04,21.14,21.68,23.47,28.13,38.08,55.8,82.07,113.81,143.43,161.32,160.66,141.48,110.59,77.63,50.2,31.41,20.48,14.96,12.42,11.27,10.71,10.37,10.16,10.04,10.0,10.04,10.16,10.36,10.63,10.97,11.38,11.85,12.38,12.94,13.55,14.18],"perturbee_covid":true,"sous_type":"Vague tardive atypique post-INP"},{"label":"2022-2023","taux_hebdo":[17.16,18.01,18.89,19.9,21.44,24.69,32.5,50.12,84.4,139.77,211.83,283.54,330.69,335.99,300.82,243.19,183.74,133.7,94.64,65.11,44.39,31.76,25.22,22.19,20.7,19.72,18.85,18.0,17.16,16.32,15.52,14.75,14.02,13.36,12.76,12.24,11.8,11.45,11.2,11.05,11.0,11.05,11.2,11.45,11.8,12.24,12.76,13.36,14.02,14.75,15.52,16.32],"perturbee_covid":false,"sous_type":"Rebond A(H3N2) + B/Victoria"}];
 
     // === Jeux d'hypothèses pré-calibrés et indicateurs de repli ===
     const DEFAULT_STATS_PAYLOAD = {
@@ -3409,6 +4599,7 @@
     let SCENARIOS = [
       {
         id: "h1_reference",
+        categorie: "zoonose_h5n1",
         label: "H1. Référence pseudo_code.py (2 hôtes)",
         description:
           "Système exact de pseudo_code.py (Bovins, Chats). Matrice triangulaire inférieure sans rétro-transmission chat vers bovin: R0 = 3,50 est intégralement piloté par la boucle bovine.",
@@ -3428,6 +4619,7 @@
       },
       {
         id: "h2_h5n1_actuel",
+        categorie: "zoonose_h5n1",
         label: "H2. Zoonose H5N1 actuelle (3 hôtes)",
         description:
           "Paramétrisation illustrative calée sur les ordres de grandeur du rapport H5N1 2024-2026: R0 aviaire élevé (~3,25), circulation bovine soutenue (~2,10), R0 interhumain très sous-critique (~0,046).",
@@ -3448,6 +4640,7 @@
       },
       {
         id: "h3_retro_mammifere",
+        categorie: "zoonose_h5n1",
         label: "H3. Rétro-transmission mammifère",
         description:
           "Hypothèse d'une boucle bidirectionnelle Bovins <-> Chats dans les exploitations laitières (beta[Bovin <- Chat] = 0,18). La matrice devient irréductible et les chats acquièrent une valeur reproductive non nulle.",
@@ -3468,6 +4661,7 @@
       },
       {
         id: "h4_verrou_ha",
+        categorie: "zoonose_h5n1",
         label: "H4. Adaptation respiratoire HA Q226L",
         description:
           "Hypothèse de franchissement du verrou biologique (affinité récepteurs alpha-2,6): beta interhumain passe à 0,38 (R0 humain = 2,28 > 1). Une valeur propre humaine sort du cercle unité.",
@@ -3488,6 +4682,7 @@
       },
       {
         id: "h5_controle",
+        categorie: "zoonose_h5n1",
         label: "H5. Contrôle combiné (R_eff < 1)",
         description:
           "Hypothèse d'intervention sur H2: immunité/abattage préventif abaissant les susceptibles aviaires de 75 % et bovins de 60 %, complété par une bio-sécurité (-50 % sur beta au jour 10). Le système passe sous le seuil critique.",
@@ -3506,6 +4701,90 @@
         immunity: [0.75, 0.60, 0.0],
         intervention: { active: true, day: 10, reduction: 0.50 },
       },
+      {
+        id: "h6_saisonniere_h3n2",
+        categorie: "grippe_humaine",
+        label: "H6. Grippe saisonnière A(H3N2) (3 âges)",
+        description:
+          "Grippe humaine saisonnière A(H3N2) structurée par âge (matrice de contacts assortative POLYMOD/Prem). R0 intrinsèque = 1,60 (Yang 2020), immunité résiduelle [16 %, 25 %, 30 %] abaissant Re initial à 1,28 (Biggerstaff 2014), incubation 1,4 j (Lessler 2009) et durée infectieuse 2,8 j (Vink 2014).",
+        horizon: 180,
+        noms: ["Enfants (0-17 ans)", "Adultes (18-64 ans)", "Seniors (65+ ans)"],
+        N: [21000, 58000, 21000],
+        beta: [
+          [0.4326, 0.239, 0.036],
+          [0.0865, 0.3811, 0.0577],
+          [0.036, 0.1593, 0.1339],
+        ],
+        incubation: [1.4, 1.4, 1.4],
+        infectieuse: [2.8, 2.8, 2.8],
+        mu: [0.0, 0.0, 0.0],
+        I0: [15.0, 10.0, 2.0],
+        immunity: [0.16, 0.25, 0.30],
+        intervention: { active: false, day: 28, reduction: 0.25 },
+      },
+      {
+        id: "h7_pandemie_2009",
+        categorie: "grippe_humaine",
+        label: "H7. Pandémie 2009 A(H1N1)pdm09",
+        description:
+          "Grippe pandémique 2009 A(H1N1)pdm09 (Fraser 2009, Biggerstaff 2014, Van Kerkhove 2013): R0 intrinsèque = 1,54, immunité croisée concentrée chez les seniors (32 % contre 2 % chez les enfants) portant Re à 1,47 avec fort taux d'attaque pédiatrique et pic syndromique supérieur aux seuils saisonniers.",
+        horizon: 180,
+        noms: ["Enfants (0-17 ans)", "Adultes (18-64 ans)", "Seniors (65+ ans)"],
+        N: [21000, 58000, 21000],
+        beta: [
+          [0.4509, 0.2491, 0.0376],
+          [0.0739, 0.3256, 0.0493],
+          [0.0308, 0.1361, 0.1144],
+        ],
+        incubation: [1.4, 1.4, 1.4],
+        infectieuse: [2.8, 2.8, 2.8],
+        mu: [0.0, 0.0, 0.0],
+        I0: [15.0, 10.0, 2.0],
+        immunity: [0.02, 0.08, 0.32],
+        intervention: { active: false, day: 21, reduction: 0.30 },
+      },
+      {
+        id: "h8_pandemie_1918",
+        categorie: "grippe_humaine",
+        label: "H8. Pandémie sévère 1918 A(H1N1)",
+        description:
+          "Référence pandémique sévère de 1918 (Mills 2004, Biggerstaff 2014): incubation 1,9 j, durée infectieuse 4,1 j, R0 intrinsèque = 2,39 et Re initial = 1,97 en population largement susceptible. Activez l'intervention précoce (jour 21, -30 % selon Bin Nafisah 2018) pour mesurer le recul du pic.",
+        horizon: 180,
+        noms: ["Enfants (0-17 ans)", "Adultes (18-64 ans)", "Seniors (65+ ans)"],
+        N: [21000, 58000, 21000],
+        beta: [
+          [0.441, 0.2436, 0.0368],
+          [0.0882, 0.3885, 0.0588],
+          [0.0368, 0.1624, 0.1365],
+        ],
+        incubation: [1.9, 1.9, 1.9],
+        infectieuse: [4.1, 4.1, 4.1],
+        mu: [0.0, 0.0, 0.0],
+        I0: [15.0, 10.0, 2.0],
+        immunity: [0.15, 0.20, 0.25],
+        intervention: { active: false, day: 21, reduction: 0.30 },
+      },
+      {
+        id: "h9_vaccin_pediatrique",
+        categorie: "grippe_humaine",
+        label: "H9. Vaccination pédiatrique (effet indirect)",
+        description:
+          "Variante d'intervention sur H6 A(H3N2): la couverture vaccinale pédiatrique élevée (immunité enfants portée à 60 %, Loeb 2010 JAMA / Charu 2011) abaisse Re sous 1 (0,97) et protège indirectement adultes et seniors non vaccinés, maintenant la courbe sous les seuils MEM et MASS.",
+        horizon: 180,
+        noms: ["Enfants (0-17 ans)", "Adultes (18-64 ans)", "Seniors (65+ ans)"],
+        N: [21000, 58000, 21000],
+        beta: [
+          [0.4326, 0.239, 0.036],
+          [0.0865, 0.3811, 0.0577],
+          [0.036, 0.1593, 0.1339],
+        ],
+        incubation: [1.4, 1.4, 1.4],
+        infectieuse: [2.8, 2.8, 2.8],
+        mu: [0.0, 0.0, 0.0],
+        I0: [15.0, 10.0, 2.0],
+        immunity: [0.60, 0.25, 0.30],
+        intervention: { active: false, day: 28, reduction: 0.25 },
+      },
     ];
 
     const SPECIES_COLORS = ["#1e5a8a", "#b82e24", "#1f7053", "#7c3aed"];
@@ -3518,6 +4797,7 @@
 
     const appState = {
       scenarioId: "h1_reference",
+      categorie: "zoonose_h5n1",
       horizon: 100,
       betaScale: 1.0,
       noms: [],
@@ -3539,6 +4819,16 @@
       sweepAxis: "vaccination", // vaccination | beta_cell | intervention_delay
       sweepBetaPair: "0-0",
 
+      // Paramètres du panneau surveillance MEM corrigé / MASS
+      surveillance: {
+        memMode: "comparatif", // comparatif | corrige | defaut
+        exclureCovid: true,
+        filtreViroEcdc: false,
+        fractionConsultation: 0.12,
+        fondNonGrippal: 22.0,
+        lastResult: null,
+      },
+
       // Référence figée A
       baseline: null,
 
@@ -3553,6 +4843,7 @@
     function deepCopyScenario(sc) {
       return {
         scenarioId: sc.id,
+        categorie: sc.categorie || (sc.id && /^(h6_|h7_|h8_|h9_)/.test(sc.id) ? "grippe_humaine" : "zoonose_h5n1"),
         horizon: sc.horizon,
         betaScale: 1.0,
         noms: sc.noms.slice(),
@@ -3661,20 +4952,82 @@
         .replace(/"/g, "&quot;");
     }
 
-    // === Construction des contrôles dynamiques ===
-    function initStaticUI() {
-      // Onglets scénarios
+    function renderScenarioTabs() {
       const strip = document.getElementById("scenarioTabs");
       strip.innerHTML = "";
-      for (const sc of SCENARIOS) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "scenario-btn";
-        btn.dataset.scenarioId = sc.id;
-        btn.textContent = sc.label;
-        btn.addEventListener("click", () => loadScenario(sc.id));
-        strip.appendChild(btn);
-      }
+      const zoonose = SCENARIOS.filter((s) => (s.categorie || "zoonose_h5n1") !== "grippe_humaine");
+      const humaine = SCENARIOS.filter((s) => s.categorie === "grippe_humaine");
+
+      const appendGroup = (labelText, items, isHuman) => {
+        if (!items.length) return;
+        const grp = document.createElement("div");
+        grp.className = "scenario-group";
+        const tag = document.createElement("span");
+        tag.className = `scenario-group-tag${isHuman ? " human" : ""}`;
+        tag.textContent = labelText;
+        grp.appendChild(tag);
+        for (const sc of items) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `scenario-btn${isHuman ? " human-btn" : ""}`;
+          btn.dataset.scenarioId = sc.id;
+          btn.setAttribute("aria-pressed", String(sc.id === appState.scenarioId));
+          btn.textContent = sc.label;
+          btn.addEventListener("click", () => loadScenario(sc.id));
+          grp.appendChild(btn);
+        }
+        strip.appendChild(grp);
+      };
+
+      appendGroup("Zoonose H5N1", zoonose, false);
+      appendGroup("Grippe humaine", humaine, true);
+    }
+
+    // === Construction des contrôles dynamiques ===
+    function initStaticUI() {
+      // Onglets scénarios groupés
+      renderScenarioTabs();
+
+      // Contrôles du panneau surveillance MEM corrigé / MASS
+      document.querySelectorAll("[data-mem-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.surveillance.memMode = btn.dataset.memMode;
+          document.querySelectorAll("[data-mem-mode]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderSurveillanceMemMass();
+        });
+      });
+
+      const btnExclCovid = document.getElementById("btnToggleExclCovid");
+      btnExclCovid.addEventListener("click", () => {
+        appState.surveillance.exclureCovid = !appState.surveillance.exclureCovid;
+        btnExclCovid.setAttribute("aria-pressed", String(appState.surveillance.exclureCovid));
+        renderSurveillanceMemMass();
+      });
+
+      const btnViro = document.getElementById("btnToggleViroEcdc");
+      btnViro.addEventListener("click", () => {
+        appState.surveillance.filtreViroEcdc = !appState.surveillance.filtreViroEcdc;
+        btnViro.setAttribute("aria-pressed", String(appState.surveillance.filtreViroEcdc));
+        renderSurveillanceMemMass();
+      });
+
+      const slConsult = document.getElementById("sliderConsultFrac");
+      slConsult.addEventListener("input", () => {
+        const pct = Number(slConsult.value);
+        appState.surveillance.fractionConsultation = pct / 100.0;
+        document.getElementById("valConsultFrac").textContent = `${pct} %`;
+        renderSurveillanceMemMass();
+      });
+
+      const slBg = document.getElementById("sliderBgNonFlu");
+      slBg.addEventListener("input", () => {
+        const val = Number(slBg.value);
+        appState.surveillance.fondNonGrippal = val;
+        document.getElementById("valBgNonFlu").textContent = `${val} /100k`;
+        renderSurveillanceMemMass();
+      });
 
       // Onglets panneau gauche
       document.querySelectorAll(".control-tab").forEach((tabBtn) => {
@@ -3941,9 +5294,13 @@
         b.setAttribute("aria-pressed", String(b.dataset.scenarioId === appState.scenarioId));
       });
       const sc = SCENARIOS.find((s) => s.id === appState.scenarioId);
+      const isHum = appState.categorie === "grippe_humaine";
+      const catBadge = isHum
+        ? `<span class="badge badge-human" style="margin-right:6px;">Grippe humaine</span>`
+        : `<span class="badge badge-neutral" style="margin-right:6px;">Zoonose H5N1</span>`;
       document.getElementById("hypothesisDescription").innerHTML = sc
-        ? `<strong>${escapeHtml(sc.label)}:</strong> ${escapeHtml(sc.description)}`
-        : "<strong>Hypothèse personnalisée:</strong> paramètres modifiés manuellement.";
+        ? `${catBadge}<strong>${escapeHtml(sc.label)}:</strong> ${escapeHtml(sc.description)}`
+        : `${catBadge}<strong>Hypothèse personnalisée:</strong> paramètres modifiés manuellement.`;
 
       document.getElementById("sliderHorizon").value = String(appState.horizon);
       document.getElementById("valHorizon").textContent = `${appState.horizon} j`;
@@ -4152,11 +5509,354 @@
 
       renderKPIs();
       renderTrajectories();
+      renderSurveillanceMemMass();
       renderComplexPlane();
       renderEigenvectors();
       renderMatrixHeatmap();
       renderBifurcation();
       recomputeSpatialModel();
+    }
+
+    // === Panneau de surveillance MEM corrigé (Bracher-Littek) et MASS (SpF) ===
+    const MEM_LEVEL_META = {
+      ligne_base: { label: "Ligne de base", badge: "badge-safe", color: "#1f7053" },
+      faible: { label: "Faible", badge: "badge-human", color: "#1e5a8a" },
+      moyen: { label: "Moyen (40 %)", badge: "badge-warn", color: "#c47a12" },
+      eleve: { label: "Élevé (90 %)", badge: "badge-danger", color: "#d1492c" },
+      tres_eleve: { label: "Très élevé (97,5 %)", badge: "badge-danger", color: "#8f1912" },
+    };
+
+    const MASS_PHASE_META = {
+      inter_epidemique: { label: "Inter-épidémique", badge: "badge-safe", color: "#64748b" },
+      pre_epidemique: { label: "Pré-épidémique", badge: "badge-warn", color: "#c47a12" },
+      post_epidemique: { label: "Post-épidémique", badge: "badge-warn", color: "#d97706" },
+      epidemique: { label: "Épidémique (100 %)", badge: "badge-danger", color: "#b82e24" },
+    };
+
+    function renderSurveillanceMemMass() {
+      if (!appState.lastSim || !appState.lastParams) return;
+      const cfg = appState.surveillance;
+      const res = SurveillanceEngine.evaluerSurveillanceSimulation(
+        appState.lastSim,
+        appState.lastParams,
+        DEFAULT_SURVEILLANCE_SAISONS,
+        {
+          categorie: appState.categorie,
+          fractionConsultation: cfg.fractionConsultation,
+          fondNonGrippal: cfg.fondNonGrippal,
+          exclureCovid: cfg.exclureCovid,
+          filtreVirologiqueEcdc: cfg.filtreViroEcdc,
+        }
+      );
+      cfg.lastResult = res;
+
+      const { indicesHumains, incidenceHebdo, mem, mass } = res;
+      const sCor = mem.seuilsCorrige;
+      const sDef = mem.seuilsDefaut;
+      const hasHumans = indicesHumains.length > 0;
+
+      // Badge population humaine suivie
+      const popBadge = document.getElementById("survPopulationBadge");
+      const noHumanNote = document.getElementById("survNoHumanNote");
+      if (hasHumans) {
+        const nHum = indicesHumains.reduce((acc, idx) => acc + appState.lastParams.N[idx], 0);
+        const nomsHum = indicesHumains.map((idx) => appState.lastParams.noms[idx]).join(", ");
+        popBadge.className = "badge badge-human mono";
+        popBadge.textContent = `Pop. humaine: N = ${fmtNum(nHum, 0)} (${nomsHum})`;
+        noHumanNote.hidden = true;
+      } else {
+        popBadge.className = "badge badge-neutral mono";
+        popBadge.textContent = "Pop. humaine: aucun hôte humain (H1)";
+        noHumanNote.hidden = false;
+      }
+
+      // KPI 1: MEM corrigé
+      const corMeta = MEM_LEVEL_META[mem.niveauMaxCorrige] || MEM_LEVEL_META.ligne_base;
+      const corBadge = document.getElementById("survKpiMemCorBadge");
+      corBadge.className = `badge ${corMeta.badge}`;
+      corBadge.textContent = corMeta.label;
+      document.getElementById("survKpiPeak").textContent = `${fmtNum(mem.picIncidence, 1)} /100k`;
+      document.getElementById("survKpiMemCorSub").textContent =
+        mem.semaineDebutCorrige !== null
+          ? `Pic sem. S${mem.semainePic} | Début épidémique: S${mem.semaineDebutCorrige} (m=${sCor.nbSaisons})`
+          : `Pic sem. S${mem.semainePic} | Sous le seuil épidémique (${fmtNum(sCor.seuilEpidemique, 1)})`;
+
+      // KPI 2: MEM défaut et alerte de surclassification
+      const defMeta = MEM_LEVEL_META[mem.niveauMaxDefaut] || MEM_LEVEL_META.ligne_base;
+      const defBadge = document.getElementById("survKpiMemDefBadge");
+      if (mem.surclassificationDefaut) {
+        defBadge.className = "badge badge-warn";
+        defBadge.textContent = "Surclassification";
+      } else {
+        defBadge.className = `badge ${defMeta.badge}`;
+        defBadge.textContent = "Concordant";
+      }
+      document.getElementById("survKpiMemDefLevel").textContent = defMeta.label;
+      const gapPct =
+        sCor.seuilTresEleve > 0
+          ? ((sDef.seuilTresEleve - sCor.seuilTresEleve) / sCor.seuilTresEleve) * 100
+          : 0;
+      document.getElementById("survKpiMemDefSub").textContent =
+        `Seuil très élevé: ${fmtNum(sDef.seuilTresEleve, 1)} vs ${fmtNum(sCor.seuilTresEleve, 1)} (${fmtNum(gapPct, 1)} %)`;
+
+      // KPI 3: MASS consensus
+      const massMeta = MASS_PHASE_META[mass.phaseMax] || MASS_PHASE_META.inter_epidemique;
+      const massBadge = document.getElementById("survKpiMassBadge");
+      massBadge.className = `badge ${massMeta.badge}`;
+      massBadge.textContent = massMeta.label;
+      const maxAlarms = Math.max(...mass.alarmesParSemaine);
+      document.getElementById("survKpiMassAlarms").textContent = `${maxAlarms} / 9 alarmes`;
+      const preTxt = mass.semainePreEpidemique !== null ? `Pré: S${mass.semainePreEpidemique}` : "Pré: aucune";
+      const epiTxt = mass.semaineEpidemique !== null ? `Épi: S${mass.semaineEpidemique} (${mass.nbSemainesEpidemiques} sem.)` : "Épi: aucune";
+      document.getElementById("survKpiMassSub").textContent = `${preTxt} | ${epiTxt}`;
+
+      // KPI 4: Positivité virologique ECDC
+      const maxViro = Math.max(...mass.positiviteVirologique);
+      const firstViroIdx = mass.positiviteVirologique.findIndex((p) => p >= 0.10);
+      const viroBadge = document.getElementById("survKpiViroBadge");
+      if (maxViro >= 0.10) {
+        viroBadge.className = "badge badge-danger";
+        viroBadge.textContent = "Seuil >= 10 % franchi";
+      } else {
+        viroBadge.className = "badge badge-safe";
+        viroBadge.textContent = "Sous 10 %";
+      }
+      document.getElementById("survKpiViroPeak").textContent = fmtPct(maxViro, 1);
+      document.getElementById("survKpiViroSub").textContent =
+        firstViroIdx >= 0
+          ? `Franchissement 10 % à S${firstViroIdx + 1} | Filtre ${cfg.filtreViroEcdc ? "actif" : "inactif"}`
+          : `Bruit de fond non grippal dominant | Filtre ${cfg.filtreViroEcdc ? "bloquant" : "inactif"}`;
+
+      // Tableau comparatif des 4 seuils MEM
+      const rows = [
+        ["Épidémique (IC 95 % pré)", sCor.seuilEpidemique, sDef.seuilEpidemique],
+        ["Moyen (quantile 40 %)", sCor.seuilMoyen, sDef.seuilMoyen],
+        ["Élevé (quantile 90 %)", sCor.seuilEleve, sDef.seuilEleve],
+        ["Très élevé (quantile 97,5 %)", sCor.seuilTresEleve, sDef.seuilTresEleve],
+      ];
+      document.getElementById("survThresholdsBody").innerHTML = rows
+        .map(([lbl, cVal, dVal]) => {
+          const diffPct = cVal > 0 ? ((dVal - cVal) / cVal) * 100 : 0;
+          const sign = diffPct > 0 ? "+" : "";
+          return `<tr>
+            <td>${escapeHtml(lbl)}</td>
+            <td class="num"><strong>${fmtNum(cVal, 1)}</strong></td>
+            <td class="num">${fmtNum(dVal, 1)}</td>
+            <td class="num">${sign}${fmtNum(diffPct, 1)} %</td>
+          </tr>`;
+        })
+        .join("");
+
+      // Diagnostic dynamique
+      const diagEl = document.getElementById("survDiagnosticInsight");
+      if (!hasHumans) {
+        diagEl.textContent =
+          "H1 ne modélise que des hôtes animaux (Bovins et Chats): l'incidence ILI humaine reste au bruit de fond inter-épidémique. Basculez sur H6 à H9 pour explorer les seuils MEM/MASS en grippe humaine.";
+      } else if (!cfg.exclureCovid) {
+        diagEl.textContent =
+          `Attention: l'inclusion des saisons COVID-19 (2020-2021 et 2021-2022, m=${sCor.nbSaisons}) gonfle l'écart-type logarithmique des pics et propulse le seuil Très élevé corrigé à ${fmtNum(sCor.seuilTresEleve, 0)} / 100 000, masquant même des vagues sévères. Réactivez l'exclusion COVID (recommandation ECDC / SpF).`;
+      } else if (mem.surclassificationDefaut) {
+        diagEl.textContent =
+          `Biais de surclassification confirmé (Bracher et Littek 2024): le pic simulé (${fmtNum(mem.picIncidence, 1)} / 100 000 à S${mem.semainePic}) est classé "${defMeta.label}" par MEM défaut (n=${sDef.nParSaison} sem./saison, loi normale z=1,96), alors que MEM corrigé (n=1 pic/saison, Student prédictif q=${fmtNum(sCor.facteurQuantileTresEleve, 2)}) le classe "${corMeta.label}".`;
+      } else if (mass.phaseMax === "inter_epidemique") {
+        diagEl.textContent =
+          cfg.filtreViroEcdc && maxViro < 0.10
+            ? "La porte virologique ECDC (>= 10 %) neutralise les alarmes purement syndromiques liées au fond non grippal (co-circulation VRS / SARS-CoV-2)."
+            : `La trajectoire reste sous les seuils d'alerte: aucun palier épidémique MEM ni consensus MASS >= 40 % n'est franchi (pic ${fmtNum(mem.picIncidence, 1)} / 100 000).`;
+      } else {
+        diagEl.textContent =
+          `Sous MEM corrigé (m=${sCor.nbSaisons} saisons hors COVID, n=1, Student-t prédictif), la vague atteint le palier "${corMeta.label}" (pic ${fmtNum(mem.picIncidence, 1)} / 100 000 à S${mem.semainePic}) et déclenche un consensus MASS maximal de ${maxAlarms}/9 (${massMeta.label}). Ajustez le curseur de recours aux soins ILI pour tester la zone de surclassification entre ${fmtNum(sDef.seuilTresEleve, 0)} et ${fmtNum(sCor.seuilTresEleve, 0)}.`;
+      }
+
+      // Construction du graphique SVG synchronisé 2 étages (MEM + MASS)
+      const W = 920;
+      const H = 356;
+      const padL = 56;
+      const padR = 138;
+      const topY0 = 18;
+      const topY1 = 218;
+      const botY0 = 248;
+      const botY1 = 332;
+      const plotW = W - padL - padR;
+      const topH = topY1 - topY0;
+      const botH = botY1 - botY0;
+      const nWeeks = incidenceHebdo.length;
+
+      const mode = cfg.memMode;
+      const activeThresholds = mode === "defaut" ? sDef : sCor;
+      const maxCurve = Math.max(...incidenceHebdo, ...mass.seuilsSerflingSentinelles);
+      const refCap =
+        !cfg.exclureCovid
+          ? Math.max(maxCurve * 1.15, sDef.seuilTresEleve * 1.05, 450)
+          : Math.max(maxCurve * 1.12, sCor.seuilTresEleve * 1.12, 420);
+      const yMax = Math.max(120, refCap);
+
+      const xWeek = (wIdx) =>
+        nWeeks <= 1 ? padL + plotW / 2 : padL + ((wIdx + 0.5) / nWeeks) * plotW;
+      const yTop = (val) => topY0 + topH * (1 - Math.min(yMax, Math.max(0, val)) / yMax);
+      const yBot = (alarms) => botY0 + botH * (1 - alarms / 9.0);
+
+      let svg = `<svg class="svg-chart" id="surveillanceSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe hebdomadaire ILI, seuils MEM corrigés et alarmes MASS">`;
+
+      // Bandes colorées des 5 paliers MEM actifs
+      const bands = [
+        { from: activeThresholds.seuilEpidemique, to: activeThresholds.seuilMoyen, fill: "rgba(30, 90, 138, 0.05)" },
+        { from: activeThresholds.seuilMoyen, to: activeThresholds.seuilEleve, fill: "rgba(196, 122, 18, 0.07)" },
+        { from: activeThresholds.seuilEleve, to: activeThresholds.seuilTresEleve, fill: "rgba(209, 73, 44, 0.09)" },
+        { from: activeThresholds.seuilTresEleve, to: yMax, fill: "rgba(143, 25, 18, 0.12)" },
+      ];
+      for (const b of bands) {
+        if (b.from < yMax) {
+          const yA = yTop(Math.min(yMax, b.to));
+          const yB = yTop(Math.max(0, b.from));
+          if (yB > yA) {
+            svg += `<rect x="${padL}" y="${yA.toFixed(1)}" width="${plotW}" height="${(yB - yA).toFixed(1)}" fill="${b.fill}" />`;
+          }
+        }
+      }
+
+      // Grille Y étage supérieur
+      for (let k = 0; k <= 4; k++) {
+        const yv = (yMax * k) / 4;
+        const yp = yTop(yv);
+        svg += `<line x1="${padL}" y1="${yp.toFixed(1)}" x2="${W - padR}" y2="${yp.toFixed(1)}" stroke="#e3e1d8" stroke-width="0.9" />`;
+        svg += `<text x="${padL - 7}" y="${(yp + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#5e6775" font-family="var(--font-mono)">${Math.round(yv)}</text>`;
+      }
+
+      // Lignes horizontales des seuils MEM principaux (corrigé ou défaut selon le mode)
+      const mainLines = [
+        { val: activeThresholds.seuilEpidemique, label: `Épid. ${Math.round(activeThresholds.seuilEpidemique)}`, color: "#1e5a8a" },
+        { val: activeThresholds.seuilMoyen, label: `Moyen ${Math.round(activeThresholds.seuilMoyen)}`, color: "#c47a12" },
+        { val: activeThresholds.seuilEleve, label: `Élevé ${Math.round(activeThresholds.seuilEleve)}`, color: "#d1492c" },
+        { val: activeThresholds.seuilTresEleve, label: `Très él. ${Math.round(activeThresholds.seuilTresEleve)}`, color: "#8f1912" },
+      ].filter((ln) => ln.val <= yMax * 1.001);
+
+      // Placement anti-chevauchement des étiquettes de droite
+      const placedYs = [];
+      for (const ln of mainLines) {
+        const yp = yTop(ln.val);
+        svg += `<line x1="${padL}" y1="${yp.toFixed(1)}" x2="${W - padR}" y2="${yp.toFixed(1)}" stroke="${ln.color}" stroke-width="1.35" opacity="0.9" />`;
+        let lblY = yp + 3.5;
+        for (const prev of placedYs) {
+          if (Math.abs(lblY - prev) < 12.5) lblY = prev - 12.5;
+        }
+        lblY = Math.max(topY0 + 8, Math.min(topY1 - 2, lblY));
+        placedYs.push(lblY);
+        svg += `<text x="${W - padR + 6}" y="${lblY.toFixed(1)}" font-size="9.5" font-weight="700" fill="${ln.color}" font-family="var(--font-mono)">${ln.label}</text>`;
+      }
+
+      // Superposition pointillée de MEM défaut en mode comparatif
+      if (mode === "comparatif") {
+        const defLines = [
+          { val: sDef.seuilMoyen, tag: "Déf. M" },
+          { val: sDef.seuilEleve, tag: "Déf. E" },
+          { val: sDef.seuilTresEleve, tag: `Déf. TE ${Math.round(sDef.seuilTresEleve)}` },
+        ].filter((ln) => ln.val <= yMax);
+        for (const dl of defLines) {
+          const yp = yTop(dl.val);
+          svg += `<line x1="${padL}" y1="${yp.toFixed(1)}" x2="${W - padR}" y2="${yp.toFixed(1)}" stroke="#6d28d9" stroke-width="1.15" stroke-dasharray="5 3" opacity="0.78" />`;
+        }
+        if (sDef.seuilTresEleve <= yMax) {
+          const ypTe = yTop(sDef.seuilTresEleve);
+          svg += `<text x="${padL + 6}" y="${Math.max(topY0 + 11, ypTe - 4).toFixed(1)}" font-size="9" font-weight="700" fill="#6d28d9" font-family="var(--font-mono)">MEM défaut Très él. (${Math.round(sDef.seuilTresEleve)})</text>`;
+        }
+      }
+
+      // Courbe de référence Serfling Sentinelles (IP 95 %)
+      const xsW = incidenceHebdo.map((_, w) => xWeek(w));
+      const ysSerf = mass.seuilsSerflingSentinelles.map((v) => yTop(v));
+      svg += `<path d="${buildPath(xsW, ysSerf)}" fill="none" stroke="#64748b" stroke-width="1.1" stroke-dasharray="2 3" opacity="0.85" />`;
+
+      // Aire + courbe d'incidence ILI simulée
+      const ysInc = incidenceHebdo.map((v) => yTop(v));
+      const areaD = `${buildPath(xsW, ysInc)} L ${xsW[nWeeks - 1].toFixed(1)} ${topY1.toFixed(1)} L ${xsW[0].toFixed(1)} ${topY1.toFixed(1)} Z`;
+      svg += `<path d="${areaD}" fill="rgba(30, 90, 138, 0.10)" />`;
+      svg += `<path d="${buildPath(xsW, ysInc)}" fill="none" stroke="#151921" stroke-width="2.3" stroke-linejoin="round" />`;
+
+      // Points hebdomadaires colorés par palier MEM corrigé
+      const nivUse = mode === "defaut" ? mem.niveauxHebdoDefaut : mem.niveauxHebdoCorrige;
+      for (let w = 0; w < nWeeks; w++) {
+        const col = (MEM_LEVEL_META[nivUse[w]] || MEM_LEVEL_META.ligne_base).color;
+        const isPeak = w + 1 === mem.semainePic && hasHumans;
+        svg += `<circle cx="${xsW[w].toFixed(1)}" cy="${ysInc[w].toFixed(1)}" r="${isPeak ? 5.2 : 3.1}" fill="${col}" stroke="#ffffff" stroke-width="${isPeak ? 1.6 : 1.0}" />`;
+      }
+
+      // Titres axes haut et bas
+      svg += `<text x="${padL}" y="12" font-size="10" font-weight="700" fill="#151921">Incidence ILI hebdomadaire (/100 000 hab.) et paliers MEM ${mode === "comparatif" ? "(traits pleins: corrigé | pointillés violets: défaut)" : mode === "corrige" ? "(corrigé Bracher-Littek)" : "(défaut Vega)"}</text>`;
+      svg += `<text x="${padL}" y="${botY0 - 8}" font-size="10" font-weight="700" fill="#151921">Consensus MASS hebdomadaire (0 à 9 alarmes: Sentinelles, SOS Médecins, OSCOUR x Serfling, Robuste, HMM)</text>`;
+
+      // Fond étage MASS + seuils 40 % (4/9) et 100 % (9/9)
+      svg += `<rect x="${padL}" y="${botY0}" width="${plotW}" height="${botH}" fill="#f6f5f0" stroke="#e3e1d8" stroke-width="0.9" />`;
+      const y40 = yBot(3.6);
+      const y100 = yBot(9.0);
+      svg += `<line x1="${padL}" y1="${y40.toFixed(1)}" x2="${W - padR}" y2="${y40.toFixed(1)}" stroke="#c47a12" stroke-width="1.1" stroke-dasharray="4 3" />`;
+      svg += `<text x="${W - padR + 6}" y="${(y40 + 3.5).toFixed(1)}" font-size="9" font-weight="700" fill="#c47a12" font-family="var(--font-mono)">40 % (4/9 Pré)</text>`;
+      svg += `<text x="${W - padR + 6}" y="${(y100 + 8).toFixed(1)}" font-size="9" font-weight="700" fill="#b82e24" font-family="var(--font-mono)">100 % (9/9 Épi)</text>`;
+      svg += `<text x="${padL - 7}" y="${(y100 + 8).toFixed(1)}" text-anchor="end" font-size="9" fill="#5e6775" font-family="var(--font-mono)">9/9</text>`;
+      svg += `<text x="${padL - 7}" y="${(y40 + 3.5).toFixed(1)}" text-anchor="end" font-size="9" fill="#c47a12" font-family="var(--font-mono)">4/9</text>`;
+      svg += `<text x="${padL - 7}" y="${botY1}" text-anchor="end" font-size="9" fill="#5e6775" font-family="var(--font-mono)">0</text>`;
+
+      // Barres MASS hebdomadaires
+      const slotW = plotW / Math.max(1, nWeeks);
+      const barW = Math.max(4, Math.min(22, slotW * 0.66));
+      for (let w = 0; w < nWeeks; w++) {
+        const na = mass.alarmesParSemaine[w];
+        const ph = mass.phasesHebdo[w];
+        const col = (MASS_PHASE_META[ph] || MASS_PHASE_META.inter_epidemique).color;
+        const bx = xsW[w] - barW / 2;
+        const by = yBot(na);
+        const bh = Math.max(na > 0 ? 2 : 0, botY1 - by);
+        if (bh > 0) {
+          svg += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${col}" opacity="0.88" />`;
+        }
+        // Graduations semaines S1, S5, S10...
+        if (w === 0 || (w + 1) % 5 === 0 || w === nWeeks - 1) {
+          svg += `<text x="${xsW[w].toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#5e6775" font-family="var(--font-mono)">S${w + 1}</text>`;
+        }
+      }
+
+      // Ligne verticale de survol synchronisée
+      svg += `<line id="survHoverLine" x1="${padL}" y1="${topY0}" x2="${padL}" y2="${botY1}" stroke="#151921" stroke-width="1" stroke-dasharray="3 3" opacity="0" pointer-events="none" />`;
+
+      // Zones transparentes de survol par semaine
+      for (let w = 0; w < nWeeks; w++) {
+        const zx = padL + w * slotW;
+        svg += `<rect class="surv-hover-zone" data-surv-week="${w}" x="${zx.toFixed(1)}" y="${topY0}" width="${slotW.toFixed(1)}" height="${botY1 - topY0}" fill="transparent" />`;
+      }
+
+      svg += `</svg>`;
+      const wrap = document.getElementById("surveillanceChartWrap");
+      wrap.innerHTML = svg;
+
+      // Câblage du survol synchronisé semaine par semaine
+      const hoverLine = wrap.querySelector("#survHoverLine");
+      const readout = document.getElementById("survHoverReadout");
+      wrap.querySelectorAll(".surv-hover-zone").forEach((zone) => {
+        zone.addEventListener("mouseenter", () => {
+          const w = Number(zone.dataset.survWeek);
+          const cx = xsW[w];
+          if (hoverLine) {
+            hoverLine.setAttribute("x1", cx.toFixed(1));
+            hoverLine.setAttribute("x2", cx.toFixed(1));
+            hoverLine.setAttribute("opacity", "0.75");
+          }
+          const cLbl = (MEM_LEVEL_META[mem.niveauxHebdoCorrige[w]] || MEM_LEVEL_META.ligne_base).label;
+          const dLbl = (MEM_LEVEL_META[mem.niveauxHebdoDefaut[w]] || MEM_LEVEL_META.ligne_base).label;
+          const pLbl = (MASS_PHASE_META[mass.phasesHebdo[w]] || MASS_PHASE_META.inter_epidemique).label;
+          const na = mass.alarmesParSemaine[w];
+          const sCnt = mass.detailModeles.serfling[w];
+          const rCnt = mass.detailModeles.robuste[w];
+          const hCnt = mass.detailModeles.hmm[w];
+          readout.textContent =
+            `Semaine S${w + 1} (j${w * 7}-j${(w + 1) * 7}) | ILI: ${fmtNum(incidenceHebdo[w], 1)} /100k | MEM corrigé: ${cLbl} (défaut: ${dLbl}) | MASS: ${na}/9 (${pLbl}; Serfling ${sCnt}/3, Robuste ${rCnt}/3, HMM ${hCnt}/3) | Positivité viro.: ${fmtPct(mass.positiviteVirologique[w], 1)}`;
+        });
+      });
+      const svgNode = wrap.querySelector("#surveillanceSvg");
+      if (svgNode) {
+        svgNode.addEventListener("mouseleave", () => {
+          if (hoverLine) hoverLine.setAttribute("opacity", "0");
+        });
+      }
     }
 
     function setDeltaPill(elId, diff, suffix = "", lowerIsBetter = true, digits = 2) {
@@ -4948,6 +6648,7 @@ from seir_multihote import (
     formater_rapport_analyse,
     resoudre_seir,
 )
+from seuils_surveillance import evaluer_surveillance_simulation
 
 parametres = ParametresSEIR(
     N=np.array(${fmtVec(p.N)}),
@@ -4982,6 +6683,21 @@ simulation = resoudre_seir(
 )
 
 print(formater_rapport_analyse(parametres, analyse, simulation))
+
+surveillance = evaluer_surveillance_simulation(
+    simulation,
+    parametres,
+    categorie=${JSON.stringify(appState.categorie)},
+    fraction_consultation=${appState.surveillance.fractionConsultation.toFixed(2)},
+    fond_non_grippal=${appState.surveillance.fondNonGrippal.toFixed(1)},
+    exclure_covid=${appState.surveillance.exclureCovid ? "True" : "False"},
+    filtre_virologique_ecdc=${appState.surveillance.filtreViroEcdc ? "True" : "False"},
+)
+print(
+    f"Surveillance MEM corrigé: {surveillance['mem'].niveau_max_corrige} "
+    f"(défaut: {surveillance['mem'].niveau_max_defaut}, surclassification={surveillance['mem'].surclassification_defaut}) | "
+    f"MASS max: {surveillance['mass'].phase_max} ({max(surveillance['mass'].alarmes_par_semaine)}/9)"
+)
 `;
     }
 
@@ -5049,20 +6765,18 @@ print(formater_rapport_analyse(parametres, analyse, simulation))
           immunity: s.immunity.slice(),
           intervention: { ...s.intervention },
         }));
-        // Reconstruit les boutons d'hypothèses sans casser la sélection active
-        const strip = document.getElementById("scenarioTabs");
-        strip.innerHTML = "";
-        for (const sc of SCENARIOS) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "scenario-btn";
-          btn.dataset.scenarioId = sc.id;
-          btn.textContent = sc.label;
-          btn.addEventListener("click", () => loadScenario(sc.id));
-          strip.appendChild(btn);
-        }
+        // Reconstruit les boutons d'hypothèses groupés sans casser la sélection active
+        renderScenarioTabs();
         const exists = SCENARIOS.some((s) => s.id === appState.scenarioId);
         loadScenario(exists ? appState.scenarioId : SCENARIOS[0].id, true);
+      }
+      if (
+        valid.surveillance_mem_mass &&
+        Array.isArray(valid.surveillance_mem_mass.saisons_historiques) &&
+        valid.surveillance_mem_mass.saisons_historiques.length >= 3
+      ) {
+        DEFAULT_SURVEILLANCE_SAISONS = deepCloneObj(valid.surveillance_mem_mass.saisons_historiques);
+        renderSurveillanceMemMass();
       }
       if (valid.carte_foyers && typeof valid.carte_foyers === "object") {
         const keys = Object.keys(valid.carte_foyers);
