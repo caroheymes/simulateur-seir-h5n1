@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08T17:09:14Z",
+  "updated_at": "2026-12-08T18:36:39Z",
   "date_coupure": "2026-12-08",
   "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
   "indicateurs": {
@@ -18,37 +18,112 @@
   "sources": [
     {
       "id": "oms",
-      "label": "OMS bilan cumulé H5N1 (2003-2026)",
+      "label": "OMS: bilan humain mondial A(H5N1)",
       "url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
-      "date_verif": "2026-12-07",
+      "periode": "2003-2026",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Données officielles observées",
+      "utilite": "Mesure le nombre cumulé de cas humains confirmés et la gravité historique (létalité) de la grippe aviaire H5N1.",
       "statut": "reference"
     },
     {
       "id": "cdc",
-      "label": "CDC Bird Flu Situation Summary",
+      "label": "CDC et USDA: épizootie bovine et cas humains aux États-Unis",
       "url": "https://www.cdc.gov/bird-flu/situation-summary/index.html",
-      "date_verif": "2026-12-07",
+      "periode": "2024-2026",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Données officielles observées",
+      "utilite": "Suit la propagation active du virus H5N1 dans les élevages laitiers américains et les infections humaines liées à l'exposition animale.",
       "statut": "reference"
     },
     {
       "id": "ecdc",
-      "label": "ECDC Avian Influenza Events",
-      "url": "https://www.ecdc.europa.eu/en/public-health-events/2024-irv-00003/2026-12-01",
-      "date_verif": "2026-12-07",
+      "label": "ECDC: veille européenne grippe aviaire et seuil virologique 10 %",
+      "url": "https://www.ecdc.europa.eu/sites/default/files/documents/Operational-considerations-respiratory-virus-surveillance-in-Europe-July-2022.pdf",
+      "periode": "2022-2026",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Protocole et surveillance officiels",
+      "utilite": "Confirme l'absence de contagion soutenue entre humains pour H5N1 et fixe la positivité virologique (>= 10 %) pour éviter les fausses alertes syndromiques.",
       "statut": "reference"
     },
     {
       "id": "fao",
-      "label": "FAO Global AIV Situation Update",
+      "label": "FAO: foyers animaux mondiaux et couloirs migratoires",
       "url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
-      "date_verif": "2026-12-07",
+      "periode": "2024-2026",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Veille vétérinaire officielle",
+      "utilite": "Documente les grands bassins avicoles et axes migratoires qui structurent la carte exploratoire de diffusion.",
+      "statut": "reference"
+    },
+    {
+      "id": "biggerstaff2014",
+      "label": "Biggerstaff et al. (2014), BMC Infectious Diseases (111 études)",
+      "url": "https://doi.org/10.1186/1471-2334-14-480",
+      "periode": "1918-2014",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Revue systématique (comité de lecture)",
+      "utilite": "Fixe les valeurs de référence mondiales de contagiosité (R) pour la grippe saisonnière (1,27-1,28) et les pandémies de 2009 (1,46) et 1918 (1,80).",
+      "statut": "reference"
+    },
+    {
+      "id": "yang2020_mills2004",
+      "label": "Yang et al. (2020), PLoS Comput Biol; Mills et al. (2004), Nature; Fraser et al. (2009), Science",
+      "url": "https://doi.org/10.1371/journal.pcbi.1007989",
+      "periode": "1918, 2009, 1998-2018",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Études primaires (comité de lecture)",
+      "utilite": "Calibrent la contagiosité intrinsèque par sous-type (H3N2, H1N1), l'incubation (1,4 à 1,9 j) et la durée contagieuse (2,8 à 4,1 j) des scénarios H6 à H8.",
+      "statut": "reference"
+    },
+    {
+      "id": "loeb2010_polymod",
+      "label": "Loeb et al. (2010), JAMA; Mossong et al. (2008), PLoS Medicine (POLYMOD)",
+      "url": "https://doi.org/10.1001/jama.2010.250",
+      "periode": "2005-2010",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Essai randomisé et enquête de contacts",
+      "utilite": "Fournissent les contacts par âge entre enfants, adultes et seniors ainsi que la preuve de protection indirecte de la vaccination pédiatrique (H9).",
+      "statut": "reference"
+    },
+    {
+      "id": "bracher2024_vega2015",
+      "label": "Bracher et Littek (2024/2025), JRSS-A; Vega et al. (2015), IORV (méthode MEM)",
+      "url": "https://doi.org/10.1093/jrsssa/qnae116",
+      "periode": "1986-2025",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Audit statistique (comité de lecture)",
+      "utilite": "Démontre le biais de surclassification de MEM par défaut (15 à 24 % classés très élevés au lieu de 2,5 %) et fonde la correction (n=1, log, Student).",
+      "statut": "reference"
+    },
+    {
+      "id": "pelat2017_spf",
+      "label": "Pelat et al. (2017), Eurosurveillance; Santé publique France (dispositif MASS)",
+      "url": "https://doi.org/10.2807/1560-7917.ES.2017.22.32.30593",
+      "periode": "2015-2025",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Dispositif opérationnel français",
+      "utilite": "Définit le feu tricolore officiel de Santé publique France croisant 3 réseaux (Sentinelles, SOS Médecins, OSCOUR) et 3 modèles statistiques (9 alarmes).",
+      "statut": "reference"
+    },
+    {
+      "id": "furuya2016",
+      "label": "Furuya-Kanamori et al. (2016), Emerg Infect Dis (55 études)",
+      "url": "https://doi.org/10.3201/eid2206.151080",
+      "periode": "Jusqu'à 2016",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Méta-analyse (comité de lecture)",
+      "utilite": "Explique pourquoi les médecins ne voient qu'une fraction des infections (19,1 % sans symptômes, 43,4 % formes bénignes non déclarées).",
       "statut": "reference"
     },
     {
       "id": "europepmc",
-      "label": "Europe PMC REST API (publications H5N1 2024-2026)",
+      "label": "Europe PMC: veille bibliographique H5N1",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
-      "date_verif": "2026-12-07",
+      "periode": "2024-2026",
+      "date_verif": "2026-12-08",
+      "type_donnee": "API bibliographique publique",
+      "utilite": "Suit le volume des publications scientifiques récentes sur la grippe aviaire lors des actualisations hebdomadaires.",
       "statut": "reference"
     }
   ],
@@ -105,7 +180,13 @@
         "rayon_spectral": 3.5,
         "abscisse_spectrale_fv": 0.181115
       },
-      "categorie": "zoonose_h5n1"
+      "categorie": "zoonose_h5n1",
+      "label_clair": "Cas école (bovins et chats)",
+      "type_donnee": "Cas test pédagogique (modèle théorique)",
+      "source_courte": "Modèle compartimental de référence (bovins -> chats)",
+      "source_url": "https://doi.org/10.1098/rsif.2009.0386",
+      "periode": "Modèle théorique",
+      "utilite": "Vérifier mathématiquement qu'une espèce contaminée sans retour vers le réservoir ne pilote pas l'épidémie globale."
     },
     {
       "id": "h2_h5n1_actuel",
@@ -173,7 +254,13 @@
         "rayon_spectral": 3.273853,
         "abscisse_spectrale_fv": 0.240434
       },
-      "categorie": "zoonose_h5n1"
+      "categorie": "zoonose_h5n1",
+      "label_clair": "Situation H5N1 actuelle (animaux -> humains)",
+      "type_donnee": "Simulation calibrée sur bilans officiels",
+      "source_courte": "OMS, CDC, USDA, EFSA et Santé publique France (2024-2026)",
+      "source_url": "https://www.cdc.gov/bird-flu/situation-summary/index.html",
+      "periode": "2024-2026 (vérifié le 8 déc. 2026)",
+      "utilite": "Montrer pourquoi une flambée massive chez les animaux reste bloquée chez l'humain tant que la contagion entre humains reste proche de zéro (R ~ 0,05)."
     },
     {
       "id": "h3_retro_mammifere",
@@ -241,7 +328,13 @@
         "rayon_spectral": 2.897972,
         "abscisse_spectrale_fv": 0.15786
       },
-      "categorie": "zoonose_h5n1"
+      "categorie": "zoonose_h5n1",
+      "label_clair": "Contagion croisée vaches et chats (H5N1)",
+      "type_donnee": "Scénario exploratoire (simulation)",
+      "source_courte": "Hypothèse vétérinaire sur exploitations laitières (2024-2026)",
+      "source_url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+      "periode": "2024-2026",
+      "utilite": "Tester l'effet d'une boucle animale à double sens en ferme, où un second mammifère entretient l'épidémie au lieu d'être une impasse."
     },
     {
       "id": "h4_verrou_ha",
@@ -309,7 +402,13 @@
         "rayon_spectral": 2.770577,
         "abscisse_spectrale_fv": 0.196386
       },
-      "categorie": "zoonose_h5n1"
+      "categorie": "zoonose_h5n1",
+      "label_clair": "Si H5N1 s'adaptait à l'humain (risque pandémique)",
+      "type_donnee": "Scénario de risque hypothétique (non observé)",
+      "source_courte": "Hypothèse de franchissement du verrou biologique (récepteurs respiratoires)",
+      "source_url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
+      "periode": "Scénario prospectif (non observé à ce jour)",
+      "utilite": "Visualiser ce qui bascule immédiatement si le virus devenait transmissible d'humain à humain (passage de R humain au-dessus de 1)."
     },
     {
       "id": "h5_controle",
@@ -377,7 +476,13 @@
         "rayon_spectral": 0.880922,
         "abscisse_spectrale_fv": -0.013439
       },
-      "categorie": "zoonose_h5n1"
+      "categorie": "zoonose_h5n1",
+      "label_clair": "Mesures de contrôle H5N1 (épidémie stoppée)",
+      "type_donnee": "Simulation d'intervention sanitaire",
+      "source_courte": "Vaccination/protection animale + biosécurité dès le jour 10",
+      "source_url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+      "periode": "Scénario d'intervention",
+      "utilite": "Montrer qu'en combinant immunité animale et mesures barrières rapides, le taux de reproduction passe sous 1 et l'épizootie s'éteint."
     },
     {
       "id": "h6_saisonniere_h3n2",
@@ -445,7 +550,13 @@
       "verification_scipy": {
         "rayon_spectral": 1.277493,
         "abscisse_spectrale_fv": 0.062432
-      }
+      },
+      "label_clair": "Grippe hivernale habituelle (A/H3N2)",
+      "type_donnee": "Simulation calibrée sur études publiées",
+      "source_courte": "Biggerstaff 2014, Yang 2020, Lessler 2009, POLYMOD 2008",
+      "source_url": "https://doi.org/10.1186/1471-2334-14-480",
+      "periode": "Données 2008-2022 (vérifiées le 8 déc. 2026)",
+      "utilite": "Servir de référence d'un hiver normal pour comprendre les alertes Santé publique France et voir comment l'ancienne méthode MEM surclasse une saison ordinaire."
     },
     {
       "id": "h7_pandemie_2009",
@@ -513,7 +624,13 @@
       "verification_scipy": {
         "rayon_spectral": 1.470597,
         "abscisse_spectrale_fv": 0.102283
-      }
+      },
+      "label_clair": "Pandémie modérée (grippe 2009 H1N1)",
+      "type_donnee": "Simulation calibrée sur études publiées",
+      "source_courte": "Fraser 2009 (Science), Biggerstaff 2014, Van Kerkhove 2013",
+      "source_url": "https://doi.org/10.1126/science.1176062",
+      "periode": "Pandémie 2009-2010",
+      "utilite": "Comparer une pandémie modérée à une grippe hivernale: les enfants sont très touchés tandis que les seniors gardent une immunité croisée partielle."
     },
     {
       "id": "h8_pandemie_1918",
@@ -581,7 +698,13 @@
       "verification_scipy": {
         "rayon_spectral": 1.971454,
         "abscisse_spectrale_fv": 0.137399
-      }
+      },
+      "label_clair": "Pandémie sévère (référence 1918)",
+      "type_donnee": "Simulation calibrée sur études publiées",
+      "source_courte": "Mills et al. 2004 (Nature), Biggerstaff 2014, Bin Nafisah 2018",
+      "source_url": "https://doi.org/10.1038/nature03063",
+      "periode": "Pandémie 1918-1919",
+      "utilite": "Mesurer l'ampleur d'une vague pandémique majeure sans immunité préalable et tester l'effet d'un freinage précoce des contacts (-30 %)."
     },
     {
       "id": "h9_vaccin_pediatrique",
@@ -649,7 +772,13 @@
       "verification_scipy": {
         "rayon_spectral": 0.968989,
         "abscisse_spectrale_fv": -0.007435
-      }
+      },
+      "label_clair": "Vaccination des enfants (protection indirecte)",
+      "type_donnee": "Simulation d'intervention vaccinale",
+      "source_courte": "Loeb et al. 2010 (JAMA), Charu et al. 2011 (PLoS ONE)",
+      "source_url": "https://doi.org/10.1001/jama.2010.250",
+      "periode": "Essais cliniques et suivi populationnel",
+      "utilite": "Montrer qu'en vaccinant largement les enfants (principaux relais de transmission), on évite la vague hivernale et on protège indirectement adultes et seniors."
     }
   ],
   "carte_foyers": {

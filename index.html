@@ -1838,10 +1838,464 @@
       margin-bottom: 10px;
     }
 
+    /* Mode Lecture claire (grand public) et transparence des sources */
+    body.mode-simple .expert-only {
+      display: none !important;
+    }
+
+    body:not(.mode-simple) .simple-only {
+      display: none !important;
+    }
+
+    body.mode-simple .topbar-inner,
+    body.mode-simple .scenario-strip-inner,
+    body.mode-simple .workspace {
+      max-width: 1180px;
+    }
+
+    body.mode-simple .main-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.mode-simple #surveillanceMemMassPanel {
+      order: 1;
+    }
+
+    body.mode-simple #trajectoriesPanel {
+      order: 2;
+    }
+
+    body.mode-simple #spatialMapPanel {
+      order: 3;
+    }
+
+    body.mode-simple #sourcesTransparencyPanel {
+      order: 4;
+    }
+
+    body.mode-simple .surv-bottom-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      gap: 3px;
+    }
+
+    .mode-btn {
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: none;
+      background-color: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition-property: background-color, color, box-shadow;
+      transition-duration: 150ms;
+      transition-timing-function: ease-out;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 2px rgba(21, 25, 33, 0.10);
+    }
+
+    .verdict-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 5px solid var(--accent-primary);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .verdict-card.tone-safe {
+      border-left-color: var(--color-r);
+    }
+
+    .verdict-card.tone-warn {
+      border-left-color: var(--color-e);
+    }
+
+    .verdict-card.tone-danger {
+      border-left-color: var(--color-i);
+    }
+
+    .verdict-card.tone-human {
+      border-left-color: var(--accent-primary);
+    }
+
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .verdict-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .verdict-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+
+    .verdict-text {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .provenance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .provenance-item {
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .provenance-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .provenance-value {
+      font-size: 0.81rem;
+      color: var(--ink-primary);
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+
+    .source-link {
+      color: var(--accent-primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .source-link:hover {
+      color: var(--accent-primary-hover);
+    }
+
+    .simple-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .simple-kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .simple-kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .simple-kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .simple-kpi-help {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+
+    .simple-controls-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .simple-controls-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      white-space: nowrap;
+    }
+
+    .simple-slider-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 390px;
+    }
+
+    .simple-slider-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .simple-slider-group input[type="range"] {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .simple-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-inset);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .simple-toggle-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .panel-explainer {
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid #e5e1d4;
+      border-left: 3px solid var(--accent-primary);
+      background-color: #faf9f4;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    .panel-explainer strong {
+      color: var(--ink-primary);
+    }
+
+    .panel-source-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .panel-source-foot strong {
+      color: var(--ink-secondary);
+    }
+
+    .nature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .nature-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--accent-primary);
+      background-color: var(--bg-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nature-card.nature-obs {
+      border-top-color: var(--color-r);
+    }
+
+    .nature-card.nature-sim {
+      border-top-color: var(--accent-primary);
+    }
+
+    .nature-card.nature-ref {
+      border-top-color: var(--color-e);
+    }
+
+    .nature-card h3 {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .nature-card p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+      text-wrap: pretty;
+    }
+
+    .sources-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .sources-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      background-color: var(--bg-surface);
+    }
+
+    .sources-table th,
+    .sources-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.42;
+    }
+
+    .sources-table th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      background-color: var(--bg-inset);
+      white-space: nowrap;
+    }
+
+    .sources-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sources-table tbody tr:hover {
+      background-color: #fbfaf6;
+    }
+
+    .glossary-heading {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .glossary-card {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-inset);
+    }
+
+    .glossary-term {
+      margin: 0 0 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .glossary-def {
+      margin: 0;
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
     /* Responsive */
     @media (max-width: 1240px) {
       .kpi-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .simple-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .provenance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .nature-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
       .surv-kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1870,8 +2324,10 @@
         padding-left: 14px;
         padding-right: 14px;
       }
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .kpi-grid,
+      .simple-kpi-grid,
+      .provenance-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
       .bar-row {
         grid-template-columns: 88px minmax(0, 1fr) 52px;
@@ -1886,22 +2342,32 @@
     }
   </style>
 </head>
-<body>
+<body class="mode-simple">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-block">
-        <p class="brand-eyebrow">Dynamique compartimentale et nouvelle génération</p>
-        <h1 class="brand-title">Simulateur SEIR multi-populations, grippe humaine et analyse spectrale K = F V<sup>-1</sup></h1>
-        <p class="brand-sub">Scénarios zoonotiques H5N1 et grippe humaine (saisonnière et pandémique), rayon spectral exact, propagation spatiale et seuils opérationnels MEM corrigés / MASS</p>
+        <p class="brand-eyebrow simple-only">Observatoire pédagogique de la grippe</p>
+        <p class="brand-eyebrow expert-only">Dynamique compartimentale et nouvelle génération</p>
+        <h1 class="brand-title simple-only">Comprendre la propagation de la grippe et les seuils d'alerte</h1>
+        <h1 class="brand-title expert-only">Simulateur SEIR multi-populations, grippe humaine et analyse spectrale K = F V<sup>-1</sup></h1>
+        <p class="brand-sub simple-only">Scénarios calibrés sur des études scientifiques publiées pour voir quand une épidémie démarre, d'où viennent les chiffres et comment agir</p>
+        <p class="brand-sub expert-only">Scénarios zoonotiques H5N1 et grippe humaine (saisonnière et pandémique), rayon spectral exact, propagation spatiale et seuils opérationnels MEM corrigés / MASS</p>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn" id="btnFreezeRef" title="Figer le scénario courant comme référence A pour visualiser les écarts">
+        <div class="mode-switcher" role="group" aria-label="Niveau de lecture de l'interface">
+          <button type="button" class="mode-btn" data-ui-mode="simple" aria-pressed="true">Lecture claire</button>
+          <button type="button" class="mode-btn" data-ui-mode="expert" aria-pressed="false">Mode expert (maths)</button>
+        </div>
+        <button type="button" class="btn" id="btnJumpSources" title="Aller au tableau complet des sources, dates et définitions">
+          Sources et dates
+        </button>
+        <button type="button" class="btn expert-only" id="btnFreezeRef" title="Figer le scénario courant comme référence A pour visualiser les écarts">
           Figer référence (A)
         </button>
-        <button type="button" class="btn" id="btnClearRef" hidden>
+        <button type="button" class="btn expert-only" id="btnClearRef" hidden>
           Effacer réf. (A)
         </button>
-        <button type="button" class="btn" id="btnExportPy">
+        <button type="button" class="btn expert-only" id="btnExportPy">
           Exporter script Python
         </button>
         <button type="button" class="btn btn-primary" id="btnResetScenario">
@@ -1911,31 +2377,119 @@
     </div>
   </header>
 
-  <nav class="scenario-strip" aria-label="Jeux d'hypothèses pré-calibrés">
+  <nav class="scenario-strip" aria-label="Scénarios épidémiologiques pré-calibrés">
     <div class="scenario-strip-inner">
-      <span class="strip-label">Hypothèses</span>
+      <span class="strip-label simple-only">Scénarios</span>
+      <span class="strip-label expert-only">Hypothèses</span>
       <div class="scenario-tabs" id="scenarioTabs"></div>
     </div>
   </nav>
 
   <main class="workspace">
-    <section class="surveillance-strip" aria-label="Indicateurs épidémiologiques H5N1 en vigueur">
+    <section class="surveillance-strip" aria-label="Chiffres officiels observés sur la grippe aviaire H5N1">
       <div class="surveillance-metrics" id="surveillanceMetrics">
+        <span class="badge badge-safe">Données officielles observées (H5N1)</span>
         <span>OMS (2003-2026): <strong id="statOms">-</strong></span>
         <span>États-Unis (2024-2026): <strong id="statUs">-</strong></span>
-        <span>Fermes laitières US: <strong id="statFarms">-</strong></span>
-        <span>R<sub>0</sub> humain médian: <strong id="statR0Human">-</strong></span>
+        <span>Élevages laitiers US: <strong id="statFarms">-</strong></span>
+        <span>Contagion entre humains (R<sub>0</sub> médian): <strong id="statR0Human">-</strong></span>
         <span id="statInterhuman"></span>
       </div>
       <div class="surveillance-actions">
         <span class="badge badge-neutral mono" id="statsSourceBadge">Source: repli embarqué</span>
-        <button type="button" class="btn btn-sm" id="btnReloadStats">Recharger stats</button>
-        <button type="button" class="btn btn-sm" id="btnImportStats">Importer JSON</button>
+        <button type="button" class="btn btn-sm simple-only" id="btnJumpSourcesStrip">Voir toutes les sources</button>
+        <button type="button" class="btn btn-sm expert-only" id="btnReloadStats">Recharger stats</button>
+        <button type="button" class="btn btn-sm expert-only" id="btnImportStats">Importer JSON</button>
         <input type="file" id="inputImportStats" accept=".json,application/json" hidden>
       </div>
     </section>
 
-    <section class="hypothesis-banner" aria-live="polite">
+    <!-- Synthèse grand public en 10 secondes + provenance explicite -->
+    <section class="verdict-card tone-human simple-only" id="simpleVerdictCard" aria-live="polite">
+      <div class="verdict-top">
+        <div class="verdict-badges">
+          <span class="badge badge-human" id="verdictNatureBadge">Simulation calibrée</span>
+          <span class="badge badge-neutral" id="verdictStatusBadge">-</span>
+        </div>
+        <span class="badge badge-neutral mono" id="verdictDateTag">Vérifié le 8 déc. 2026</span>
+      </div>
+      <h2 class="verdict-title" id="verdictHeadline">-</h2>
+      <p class="verdict-text" id="verdictNarrative">-</p>
+      <div class="provenance-grid">
+        <div class="provenance-item">
+          <span class="provenance-label">Nature des chiffres</span>
+          <span class="provenance-value" id="provType">-</span>
+        </div>
+        <div class="provenance-item">
+          <span class="provenance-label">Source scientifique</span>
+          <span class="provenance-value" id="provSource">-</span>
+        </div>
+        <div class="provenance-item">
+          <span class="provenance-label">Période et date</span>
+          <span class="provenance-value" id="provPeriod">-</span>
+        </div>
+        <div class="provenance-item">
+          <span class="provenance-label">Pourquoi c'est utile</span>
+          <span class="provenance-value" id="provUtility">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 indicateurs en français courant (mode Lecture claire) -->
+    <section class="simple-kpi-grid simple-only" id="simpleKpiGrid" aria-label="Indicateurs clés expliqués simplement">
+      <article class="simple-kpi-card">
+        <div class="simple-kpi-head">
+          <span>Contagiosité (R<sub>e</sub>)</span>
+          <span class="badge badge-neutral" id="simpleKpiReBadge">-</span>
+        </div>
+        <div class="simple-kpi-value tabular" id="simpleKpiReVal">-</div>
+        <div class="simple-kpi-help" id="simpleKpiReHelp">-</div>
+      </article>
+
+      <article class="simple-kpi-card">
+        <div class="simple-kpi-head">
+          <span>Part touchée par la vague</span>
+          <span class="badge badge-neutral" id="simpleKpiAttackBadge">-</span>
+        </div>
+        <div class="simple-kpi-value tabular" id="simpleKpiAttackVal">-</div>
+        <div class="simple-kpi-help" id="simpleKpiAttackHelp">-</div>
+      </article>
+
+      <article class="simple-kpi-card">
+        <div class="simple-kpi-head">
+          <span>Alerte Santé publique France</span>
+          <span class="badge badge-neutral" id="simpleKpiMassBadge">-</span>
+        </div>
+        <div class="simple-kpi-value tabular" id="simpleKpiMassVal">-</div>
+        <div class="simple-kpi-help" id="simpleKpiMassHelp">-</div>
+      </article>
+
+      <article class="simple-kpi-card">
+        <div class="simple-kpi-head">
+          <span>Intensité européenne corrigée</span>
+          <span class="badge badge-neutral" id="simpleKpiMemBadge">-</span>
+        </div>
+        <div class="simple-kpi-value tabular" id="simpleKpiMemVal">-</div>
+        <div class="simple-kpi-help" id="simpleKpiMemHelp">-</div>
+      </article>
+    </section>
+
+    <!-- 3 leviers simples pour tester une décision (mode Lecture claire) -->
+    <section class="simple-controls-bar simple-only" id="simpleControlsBar" aria-label="Tester l'effet d'une vaccination ou de mesures barrières">
+      <span class="simple-controls-title">Tester une action</span>
+      <div class="simple-slider-group">
+        <label for="simpleImmunitySlider">Protection / vaccination moyenne</label>
+        <input type="range" id="simpleImmunitySlider" min="0" max="90" step="1" value="24">
+        <span class="slider-readout tabular" id="valSimpleImmunity">24 %</span>
+      </div>
+      <label class="simple-toggle-label" for="simpleIntToggle">
+        <input type="checkbox" id="simpleIntToggle">
+        <span id="simpleIntLabel">Freiner les contacts (-25 % dès le jour 28)</span>
+      </label>
+      <button type="button" class="btn btn-sm" id="btnSwitchToExpert">Réglages avancés (mode expert)</button>
+    </section>
+
+    <section class="hypothesis-banner expert-only" aria-live="polite">
       <p id="hypothesisDescription"></p>
       <span class="badge badge-neutral mono" id="numericHealthBadge"></span>
     </section>
@@ -1945,8 +2499,8 @@
       <button type="button" class="btn btn-sm" id="btnRecoverAlert">Rétablir valeurs valides</button>
     </div>
 
-    <!-- Bandeau de diagnostic mathématique -->
-    <section class="kpi-grid" aria-label="Indicateurs spectraux et épidémiologiques">
+    <!-- Bandeau de diagnostic mathématique (mode expert) -->
+    <section class="kpi-grid expert-only" aria-label="Indicateurs spectraux et épidémiologiques">
       <article class="kpi-tile">
         <div class="kpi-label">
           <span>Rayon spectral &rho;(K)</span>
@@ -2008,8 +2562,8 @@
     </section>
 
     <div class="main-grid">
-      <!-- Panneau gauche: paramétrage d'hypothèses -->
-      <aside class="panel" aria-label="Paramètres et leviers d'hypothèses">
+      <!-- Panneau gauche: paramétrage d'hypothèses (mode expert) -->
+      <aside class="panel expert-only" aria-label="Paramètres et leviers d'hypothèses">
         <div class="control-tabs" role="tablist">
           <button type="button" class="control-tab" role="tab" aria-selected="true" data-tab="hypotheses">Hypothèses</button>
           <button type="button" class="control-tab" role="tab" aria-selected="false" data-tab="matrice">Matrice &beta;</button>
@@ -2120,8 +2674,10 @@
         <section class="panel" id="spatialMapPanel" aria-label="Carte dynamique de propagation par foyers">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Carte dynamique de propagation par foyers</h2>
-              <p class="panel-subtitle" id="mapTerritoryDesc">Métapopulation SEIR couplée à l'hypothèse active (distance de Haversine, couloirs et cordons sanitaires)</p>
+              <h2 class="panel-title simple-only">3. Comment une épidémie peut se diffuser entre régions (modèle exploratoire)</h2>
+              <h2 class="panel-title expert-only">Carte dynamique de propagation par foyers</h2>
+              <p class="panel-subtitle simple-only">Simulation géographique théorique entre grands bassins (ce n'est pas une carte des cas déclarés en temps réel)</p>
+              <p class="panel-subtitle expert-only" id="mapTerritoryDesc">Métapopulation SEIR couplée à l'hypothèse active (distance de Haversine, couloirs et cordons sanitaires)</p>
             </div>
             <div class="chart-toolbar">
               <div class="segmented" role="group" aria-label="Territoire cartographique">
@@ -2130,12 +2686,12 @@
                 <button type="button" class="seg-btn" data-territory="europe" aria-pressed="false">Europe / France</button>
               </div>
 
-              <div class="segmented" role="group" aria-label="Mode d'interaction sur la carte">
+              <div class="segmented expert-only" role="group" aria-label="Mode d'interaction sur la carte">
                 <button type="button" class="seg-btn" data-mapmode="inspect" aria-pressed="true">Inspecter</button>
                 <button type="button" class="seg-btn" data-mapmode="plant" aria-pressed="false">+ Planter foyer</button>
               </div>
 
-              <div class="comp-toggles" role="group" aria-label="Couches cartographiques">
+              <div class="comp-toggles expert-only" role="group" aria-label="Couches cartographiques">
                 <button type="button" class="comp-pill" data-maplayer="corridors" aria-pressed="true">Couloirs</button>
                 <button type="button" class="comp-pill" data-maplayer="flux" aria-pressed="true">Flux</button>
                 <button type="button" class="comp-pill" data-maplayer="labels" aria-pressed="true">Noms</button>
@@ -2144,6 +2700,9 @@
           </div>
 
           <div class="panel-body">
+            <div class="panel-explainer simple-only">
+              <strong>Comment lire et à quoi ça sert:</strong> cette carte illustre comment un foyer local peut en contaminer d'autres via les échanges (routes commerciales ou oiseaux migrateurs). Cliquez sur <strong>Lecture</strong> pour voir l'onde avancer, ou sélectionnez une région pour activer un <strong>cordon sanitaire</strong> et observer son effet.
+            </div>
             <div class="map-layout">
               <div class="map-stage-col">
                 <div class="map-canvas-frame" id="mapCanvasFrame">
@@ -2196,7 +2755,7 @@
                     <span class="badge badge-neutral mono" id="mapIntStatusBadge" hidden>Intervention active</span>
                   </div>
 
-                  <div class="map-coupling-row">
+                  <div class="map-coupling-row expert-only">
                     <div class="map-coupling-slider-group">
                       <label for="sliderMapCoupling">Couplage spatial</label>
                       <input type="range" id="sliderMapCoupling" min="0" max="2.5" step="0.05" value="1.00">
@@ -2239,18 +2798,24 @@
                 </div>
               </div>
             </div>
+            <div class="panel-source-foot">
+              <span><strong>Nature:</strong> Simulation spatiale exploratoire (ne représente pas les cas en direct). <strong>Sources:</strong> grands bassins documentés par la <a class="source-link" href="https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en" target="_blank" rel="noopener noreferrer">FAO</a>, l'EFSA et l'USDA (2024-2026); fonds de carte Natural Earth / US Census.</span>
+              <span>Vérifié le 8 déc. 2026</span>
+            </div>
           </div>
         </section>
 
         <!-- Bloc 1: Trajectoires SEIR -->
-        <section class="panel" aria-label="Trajectoires dynamiques S, E, I, R">
+        <section class="panel" id="trajectoriesPanel" aria-label="Trajectoires dynamiques S, E, I, R">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Trajectoires compartimentales S(t), E(t), I(t), R(t)</h2>
-              <p class="panel-subtitle">Survolez un graphique pour synchroniser la lecture temporelle sur toutes les sous-populations</p>
+              <h2 class="panel-title simple-only">2. Combien de personnes sont malades en même temps?</h2>
+              <h2 class="panel-title expert-only">Trajectoires compartimentales S(t), E(t), I(t), R(t)</h2>
+              <p class="panel-subtitle simple-only">Évolution jour après jour du nombre de malades contagieux, par tranche d'âge ou par espèce</p>
+              <p class="panel-subtitle expert-only">Survolez un graphique pour synchroniser la lecture temporelle sur toutes les sous-populations</p>
             </div>
             <div class="chart-toolbar">
-              <div class="comp-toggles" role="group" aria-label="Compartiments affichés">
+              <div class="comp-toggles expert-only" role="group" aria-label="Compartiments affichés">
                 <button type="button" class="comp-pill" data-comp="S" aria-pressed="true"><span class="dot" style="background:var(--color-s)"></span>S</button>
                 <button type="button" class="comp-pill" data-comp="E" aria-pressed="true"><span class="dot" style="background:var(--color-e)"></span>E</button>
                 <button type="button" class="comp-pill" data-comp="I" aria-pressed="true"><span class="dot" style="background:var(--color-i)"></span>I</button>
@@ -2258,26 +2823,33 @@
               </div>
 
               <div class="segmented" role="group" aria-label="Unité verticale">
-                <button type="button" class="seg-btn" data-unit="abs" aria-pressed="true">Effectifs</button>
-                <button type="button" class="seg-btn" data-unit="pct" aria-pressed="false">% pop.</button>
+                <button type="button" class="seg-btn" data-unit="abs" aria-pressed="true">Nombre</button>
+                <button type="button" class="seg-btn" data-unit="pct" aria-pressed="false">% du groupe</button>
               </div>
 
-              <div class="segmented" role="group" aria-label="Échelle verticale">
+              <div class="segmented expert-only" role="group" aria-label="Échelle verticale">
                 <button type="button" class="seg-btn" data-scale="linear" aria-pressed="true">Linéaire</button>
                 <button type="button" class="seg-btn" data-scale="log" aria-pressed="false">Log</button>
               </div>
 
-              <div class="segmented" role="group" aria-label="Disposition des courbes">
-                <button type="button" class="seg-btn" data-view="multiples" aria-pressed="true">Par hôte</button>
-                <button type="button" class="seg-btn" data-view="compareI" aria-pressed="false">Infectieux I comparés</button>
+              <div class="segmented expert-only" role="group" aria-label="Disposition des courbes">
+                <button type="button" class="seg-btn" data-view="multiples" aria-pressed="false">Par hôte</button>
+                <button type="button" class="seg-btn" data-view="compareI" aria-pressed="true">Infectieux I comparés</button>
               </div>
             </div>
           </div>
 
           <div class="panel-body">
+            <div class="panel-explainer simple-only">
+              <strong>Comment lire et à quoi ça sert:</strong> chaque courbe suit le nombre de personnes (ou d'animaux) contagieux au même moment. Plus le sommet est haut et précoce, plus la pression sur les médecins et les hôpitaux est forte. Passez votre souris sur le graphique pour lire les chiffres jour par jour.
+            </div>
             <div id="trajectoriesContainer"></div>
             <div class="hover-readout tabular" id="hoverReadout">
-              Déplacez le curseur sur une courbe pour inspecter l'état instantané (S, E, I, R) et l'écart par rapport à la référence A.
+              Déplacez le curseur sur une courbe pour inspecter le nombre de personnes concernées à chaque jour.
+            </div>
+            <div class="panel-source-foot" id="trajectoriesSourceFoot">
+              <span><strong>Nature:</strong> Simulation mathématique compartimentale (modèle SEIR). <strong>Sources:</strong> études publiées à comité de lecture (voir fiche de provenance ci-dessus).</span>
+              <span>Vérifié le 8 déc. 2026</span>
             </div>
           </div>
         </section>
@@ -2286,10 +2858,12 @@
         <section class="panel" id="surveillanceMemMassPanel" aria-label="Seuils d'alerte MEM corrigés et consensus MASS">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Surveillance opérationnelle: seuils MEM corrigés (Bracher-Littek) et consensus MASS (SpF)</h2>
-              <p class="panel-subtitle">Incidence ILI hebdomadaire pour 100 000 humains, détection de surclassification MEM (n=1 + Student-t vs n=30/m + normale) et synthèse 3 flux x 3 modèles</p>
+              <h2 class="panel-title simple-only">1. Quand les alertes sanitaires se déclenchent-elles?</h2>
+              <h2 class="panel-title expert-only">Surveillance opérationnelle: seuils MEM corrigés (Bracher-Littek) et consensus MASS (SpF)</h2>
+              <p class="panel-subtitle simple-only">Consultations hebdomadaires estimées pour 100 000 habitants face au feu tricolore Santé publique France (en bas) et aux paliers européens (lignes horizontales)</p>
+              <p class="panel-subtitle expert-only">Incidence ILI hebdomadaire pour 100 000 humains, détection de surclassification MEM (n=1 + Student-t vs n=30/m + normale) et synthèse 3 flux x 3 modèles</p>
             </div>
-            <div class="chart-toolbar">
+            <div class="chart-toolbar expert-only">
               <div class="segmented" role="group" aria-label="Mode d'affichage des seuils MEM">
                 <button type="button" class="seg-btn" data-mem-mode="comparatif" aria-pressed="true">Comparatif</button>
                 <button type="button" class="seg-btn" data-mem-mode="corrige" aria-pressed="false">MEM corrigé</button>
@@ -2303,7 +2877,10 @@
           </div>
 
           <div class="panel-body">
-            <div class="surv-controls-row">
+            <div class="panel-explainer simple-only">
+              <strong>Comment lire et à quoi ça sert:</strong> la courbe bleue estime les consultations pour grippe chaque semaine. Les <strong>lignes continues</strong> sont les seuils européens corrigés (méthode Bracher et Littek 2024); les <strong>lignes pointillées</strong> montrent l'ancien calcul qui surestimait souvent la gravité d'un hiver normal. En bas, les barres indiquent le <strong>feu tricolore de Santé publique France</strong> (vert: calme, orange: pré-épidémie, rouge: épidémie confirmée sur 9 alarmes).
+            </div>
+            <div class="surv-controls-row expert-only">
               <div class="surv-slider-group">
                 <label for="sliderConsultFrac" title="Part des infections grippales aboutissant à une consultation ILI en médecine de ville (19,1 % asymptomatiques et 43,4 % subcliniques selon Furuya-Kanamori 2016)">Recours soins ILI</label>
                 <input type="range" id="sliderConsultFrac" min="2" max="30" step="1" value="12">
@@ -2318,10 +2895,10 @@
             </div>
 
             <div class="surv-empty-note" id="survNoHumanNote" hidden>
-              Ce scénario ne comporte aucune sous-population humaine (hôtes animaux uniquement). Sélectionnez H2 à H5 (zoonose avec humains) ou H6 à H9 (grippe humaine) pour projeter les alertes MEM/MASS.
+              Ce scénario ne comporte aucune sous-population humaine (hôtes animaux uniquement). Sélectionnez un scénario de grippe humaine ou de zoonose avec humains exposés pour projeter les alertes sanitaires.
             </div>
 
-            <div class="surv-kpi-grid">
+            <div class="surv-kpi-grid expert-only">
               <div class="surv-kpi-card">
                 <div class="surv-kpi-top">
                   <span>MEM corrigé (n=1, Student-t)</span>
@@ -2365,7 +2942,7 @@
             </div>
 
             <div class="surv-bottom-grid">
-              <table class="surv-table" aria-label="Comparaison numérique des seuils MEM corrigés et MEM par défaut">
+              <table class="surv-table expert-only" aria-label="Comparaison numérique des seuils MEM corrigés et MEM par défaut">
                 <thead>
                   <tr>
                     <th>Palier MEM (ILI / 100 000)</th>
@@ -2378,11 +2955,15 @@
               </table>
               <div class="insight-callout" id="survDiagnosticInsight"></div>
             </div>
+            <div class="panel-source-foot">
+              <span><strong>Nature:</strong> Simulation couplée à 8 saisons de référence calibrées (2015-2023, hors hivers COVID 2020-2022). <strong>Sources:</strong> <a class="source-link" href="https://doi.org/10.1093/jrsssa/qnae116" target="_blank" rel="noopener noreferrer">Bracher et Littek (2024/2025, JRSS-A)</a>, <a class="source-link" href="https://doi.org/10.2807/1560-7917.ES.2017.22.32.30593" target="_blank" rel="noopener noreferrer">Pelat et al. (2017, Eurosurveillance / SpF)</a>, ECDC.</span>
+              <span>Vérifié le 8 déc. 2026</span>
+            </div>
           </div>
         </section>
 
-        <!-- Bloc 2: Plan complexe + Vecteurs propres -->
-        <div class="viz-row-2">
+        <!-- Bloc 2: Plan complexe + Vecteurs propres (mode expert) -->
+        <div class="viz-row-2 expert-only">
           <section class="panel" aria-label="Plan complexe des valeurs propres de K">
             <div class="panel-header">
               <div>
@@ -2431,8 +3012,8 @@
           </section>
         </div>
 
-        <!-- Bloc 3: Matrices structurelles + Courbe de bifurcation -->
-        <div class="viz-row-2">
+        <!-- Bloc 3: Matrices structurelles + Courbe de bifurcation (mode expert) -->
+        <div class="viz-row-2 expert-only">
           <section class="panel" aria-label="Matrices de nouvelle génération, sensibilités et élasticités">
             <div class="panel-header">
               <div>
@@ -2476,6 +3057,72 @@
             </div>
           </section>
         </div>
+
+        <!-- Bloc 4: Transparence complète des sources, dates et glossaire (visible dans tous les modes) -->
+        <section class="panel" id="sourcesTransparencyPanel" aria-label="Origine des données, dates, sources scientifiques et glossaire">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">D'où viennent les données, de quand datent-elles et à quoi servent-elles?</h2>
+              <p class="panel-subtitle">Distinction explicite entre chiffres officiels observés, simulations calibrées et références historiques, avec liens vérifiables</p>
+            </div>
+            <span class="badge badge-safe mono" id="sourcesLastCheckedBadge">Dernière vérification: 2026-12-08</span>
+          </div>
+          <div class="panel-body">
+            <div class="nature-grid">
+              <article class="nature-card nature-obs">
+                <h3>1. Données officielles observées</h3>
+                <p>Le bandeau supérieur sur la grippe aviaire H5N1 reprend les comptages officiels publiés par l'OMS (depuis 2003), le CDC, l'USDA et l'ECDC (2024-2026). Ce sont des cas et des élevages réellement recensés, pas des projections.</p>
+              </article>
+              <article class="nature-card nature-sim">
+                <h3>2. Simulations mathématiques calibrées</h3>
+                <p>Toutes les courbes de vagues (grippe hivernale, pandémies 2009 et 1918, vaccination pédiatrique, scénarios H5N1) sont calculées par un modèle SEIR calibré sur des études à comité de lecture. Elles permettent de comparer des décisions et des ordres de grandeur, pas de prédire le nombre exact de malades demain.</p>
+              </article>
+              <article class="nature-card nature-ref">
+                <h3>3. Saisons de référence et seuils d'alerte</h3>
+                <p>Les paliers d'intensité européens (MEM corrigé) et le feu tricolore français (MASS) s'appuient sur 8 saisons hivernales de référence calibrées (2015-2023, hors hivers COVID 2020-2022) sur les ordres de grandeur du réseau Sentinelles.</p>
+              </article>
+            </div>
+
+            <div class="sources-table-wrap">
+              <table class="sources-table" aria-label="Liste complète des sources scientifiques et officielles avec périodes et dates de vérification">
+                <thead>
+                  <tr>
+                    <th>Source (lien cliquable)</th>
+                    <th>Période couverte</th>
+                    <th>Vérifié le</th>
+                    <th>Nature</th>
+                    <th>Pourquoi cette source est utile ici</th>
+                  </tr>
+                </thead>
+                <tbody id="sourcesTableBody"></tbody>
+              </table>
+            </div>
+
+            <h3 class="glossary-heading">Glossaire express (5 notions utiles sans jargon médical)</h3>
+            <div class="glossary-grid">
+              <article class="glossary-card">
+                <h4 class="glossary-term">R<sub>0</sub> et R<sub>e</sub> (contagiosité)</h4>
+                <p class="glossary-def">Nombre moyen de personnes contaminées par un seul malade. Au-dessus de 1, la vague grandit; en dessous de 1, l'épidémie s'éteint naturellement. R<sub>e</sub> tient compte des personnes déjà immunisées ou vaccinées.</p>
+              </article>
+              <article class="glossary-card">
+                <h4 class="glossary-term">Taux d'attaque</h4>
+                <p class="glossary-def">Pourcentage de la population qui attrape l'infection sur l'ensemble de la vague. Un taux d'attaque de 35 % signifie que 35 personnes sur 100 ont été infectées (avec ou sans symptômes visibles).</p>
+              </article>
+              <article class="glossary-card">
+                <h4 class="glossary-term">Létalité (CFR)</h4>
+                <p class="glossary-def">Part des malades confirmés qui décèdent. Sur H5N1, elle atteint 48 % dans le bilan historique mondial OMS (centré sur des cas hospitalisés graves), mais 2,6 % sur les cas récents détectés tôt aux États-Unis.</p>
+              </article>
+              <article class="glossary-card">
+                <h4 class="glossary-term">Seuil MEM corrigé (Europe)</h4>
+                <p class="glossary-def">Calcul statistique qui classe l'intensité d'un hiver (faible, moyen, élevé, très élevé). La correction de Bracher et Littek (2024) supprime un biais qui faisait passer trop souvent une grippe habituelle pour "très élevée".</p>
+              </article>
+              <article class="glossary-card">
+                <h4 class="glossary-term">Consensus MASS (Santé publique France)</h4>
+                <p class="glossary-def">Feu tricolore officiel français croisant 3 réseaux médicaux (Sentinelles, SOS Médecins, urgences OSCOUR) et 3 modèles statistiques (9 alarmes au total) avant de déclarer le passage en pré-épidémie ou en épidémie.</p>
+              </article>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </main>
@@ -4579,8 +5226,8 @@
     // === Jeux d'hypothèses pré-calibrés et indicateurs de repli ===
     const DEFAULT_STATS_PAYLOAD = {
       schema_version: "1.0",
-      updated_at: "2026-12-07T21:00:00Z",
-      date_coupure: "2026-12-07",
+      updated_at: "2026-12-08T18:36:39Z",
+      date_coupure: "2026-12-08",
       statut_interhumain: "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
       indicateurs: {
         cas_oms_cumules: 993,
@@ -4594,6 +5241,118 @@
         r0_humain_median: 0.046,
         publications_europepmc_2024_2026: null,
       },
+      sources: [
+        {
+          id: "oms",
+          label: "OMS: bilan humain mondial A(H5N1)",
+          url: "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
+          periode: "2003-2026",
+          date_verif: "2026-12-08",
+          type_donnee: "Données officielles observées",
+          utilite: "Mesure le nombre cumulé de cas humains confirmés et la gravité historique (létalité) de la grippe aviaire H5N1.",
+          statut: "reference",
+        },
+        {
+          id: "cdc",
+          label: "CDC et USDA: épizootie bovine et cas humains aux États-Unis",
+          url: "https://www.cdc.gov/bird-flu/situation-summary/index.html",
+          periode: "2024-2026",
+          date_verif: "2026-12-08",
+          type_donnee: "Données officielles observées",
+          utilite: "Suit la propagation active du virus H5N1 dans les élevages laitiers américains et les infections humaines liées à l'exposition animale.",
+          statut: "reference",
+        },
+        {
+          id: "ecdc",
+          label: "ECDC: veille européenne grippe aviaire et seuil virologique 10 %",
+          url: "https://www.ecdc.europa.eu/sites/default/files/documents/Operational-considerations-respiratory-virus-surveillance-in-Europe-July-2022.pdf",
+          periode: "2022-2026",
+          date_verif: "2026-12-08",
+          type_donnee: "Protocole et surveillance officiels",
+          utilite: "Confirme l'absence de contagion soutenue entre humains pour H5N1 et fixe la positivité virologique (>= 10 %) pour éviter les fausses alertes syndromiques.",
+          statut: "reference",
+        },
+        {
+          id: "fao",
+          label: "FAO: foyers animaux mondiaux et couloirs migratoires",
+          url: "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+          periode: "2024-2026",
+          date_verif: "2026-12-08",
+          type_donnee: "Veille vétérinaire officielle",
+          utilite: "Documente les grands bassins avicoles et axes migratoires qui structurent la carte exploratoire de diffusion.",
+          statut: "reference",
+        },
+        {
+          id: "biggerstaff2014",
+          label: "Biggerstaff et al. (2014), BMC Infectious Diseases (111 études)",
+          url: "https://doi.org/10.1186/1471-2334-14-480",
+          periode: "1918-2014",
+          date_verif: "2026-12-08",
+          type_donnee: "Revue systématique (comité de lecture)",
+          utilite: "Fixe les valeurs de référence mondiales de contagiosité (R) pour la grippe saisonnière (1,27-1,28) et les pandémies de 2009 (1,46) et 1918 (1,80).",
+          statut: "reference",
+        },
+        {
+          id: "yang2020_mills2004",
+          label: "Yang et al. (2020), PLoS Comput Biol; Mills et al. (2004), Nature; Fraser et al. (2009), Science",
+          url: "https://doi.org/10.1371/journal.pcbi.1007989",
+          periode: "1918, 2009, 1998-2018",
+          date_verif: "2026-12-08",
+          type_donnee: "Études primaires (comité de lecture)",
+          utilite: "Calibrent la contagiosité intrinsèque par sous-type (H3N2, H1N1), l'incubation (1,4 à 1,9 j) et la durée contagieuse (2,8 à 4,1 j) des scénarios H6 à H8.",
+          statut: "reference",
+        },
+        {
+          id: "loeb2010_polymod",
+          label: "Loeb et al. (2010), JAMA; Mossong et al. (2008), PLoS Medicine (POLYMOD)",
+          url: "https://doi.org/10.1001/jama.2010.250",
+          periode: "2005-2010",
+          date_verif: "2026-12-08",
+          type_donnee: "Essai randomisé et enquête de contacts",
+          utilite: "Fournissent les contacts par âge entre enfants, adultes et seniors ainsi que la preuve de protection indirecte de la vaccination pédiatrique (H9).",
+          statut: "reference",
+        },
+        {
+          id: "bracher2024_vega2015",
+          label: "Bracher et Littek (2024/2025), JRSS-A; Vega et al. (2015), IORV (méthode MEM)",
+          url: "https://doi.org/10.1093/jrsssa/qnae116",
+          periode: "1986-2025",
+          date_verif: "2026-12-08",
+          type_donnee: "Audit statistique (comité de lecture)",
+          utilite: "Démontre le biais de surclassification de MEM par défaut (15 à 24 % classés très élevés au lieu de 2,5 %) et fonde la correction (n=1, log, Student).",
+          statut: "reference",
+        },
+        {
+          id: "pelat2017_spf",
+          label: "Pelat et al. (2017), Eurosurveillance; Santé publique France (dispositif MASS)",
+          url: "https://doi.org/10.2807/1560-7917.ES.2017.22.32.30593",
+          periode: "2015-2025",
+          date_verif: "2026-12-08",
+          type_donnee: "Dispositif opérationnel français",
+          utilite: "Définit le feu tricolore officiel de Santé publique France croisant 3 réseaux (Sentinelles, SOS Médecins, OSCOUR) et 3 modèles statistiques (9 alarmes).",
+          statut: "reference",
+        },
+        {
+          id: "furuya2016",
+          label: "Furuya-Kanamori et al. (2016), Emerg Infect Dis (55 études)",
+          url: "https://doi.org/10.3201/eid2206.151080",
+          periode: "Jusqu'à 2016",
+          date_verif: "2026-12-08",
+          type_donnee: "Méta-analyse (comité de lecture)",
+          utilite: "Explique pourquoi les médecins ne voient qu'une fraction des infections (19,1 % sans symptômes, 43,4 % formes bénignes non déclarées).",
+          statut: "reference",
+        },
+        {
+          id: "europepmc",
+          label: "Europe PMC: veille bibliographique H5N1",
+          url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          periode: "2024-2026",
+          date_verif: "2026-12-08",
+          type_donnee: "API bibliographique publique",
+          utilite: "Suit le volume des publications scientifiques récentes sur la grippe aviaire lors des actualisations hebdomadaires.",
+          statut: "reference",
+        },
+      ],
     };
 
     let SCENARIOS = [
@@ -4601,6 +5360,12 @@
         id: "h1_reference",
         categorie: "zoonose_h5n1",
         label: "H1. Référence pseudo_code.py (2 hôtes)",
+        label_clair: "Cas école (bovins et chats)",
+        type_donnee: "Cas test pédagogique (modèle théorique)",
+        source_courte: "Modèle compartimental de référence (Diekmann et al. 2010)",
+        source_url: "https://doi.org/10.1098/rsif.2009.0386",
+        periode: "Modèle théorique",
+        utilite: "Vérifier mathématiquement qu'une espèce contaminée sans retour vers le réservoir ne pilote pas l'épidémie globale.",
         description:
           "Système exact de pseudo_code.py (Bovins, Chats). Matrice triangulaire inférieure sans rétro-transmission chat vers bovin: R0 = 3,50 est intégralement piloté par la boucle bovine.",
         horizon: 100,
@@ -4621,6 +5386,12 @@
         id: "h2_h5n1_actuel",
         categorie: "zoonose_h5n1",
         label: "H2. Zoonose H5N1 actuelle (3 hôtes)",
+        label_clair: "Situation H5N1 actuelle (animaux -> humains)",
+        type_donnee: "Simulation calibrée sur bilans officiels",
+        source_courte: "OMS, CDC, USDA, EFSA et Santé publique France (2024-2026)",
+        source_url: "https://www.cdc.gov/bird-flu/situation-summary/index.html",
+        periode: "2024-2026 (vérifié le 8 déc. 2026)",
+        utilite: "Montrer pourquoi une flambée massive chez les animaux reste bloquée chez l'humain tant que la contagion entre humains reste proche de zéro (R ~ 0,05).",
         description:
           "Paramétrisation illustrative calée sur les ordres de grandeur du rapport H5N1 2024-2026: R0 aviaire élevé (~3,25), circulation bovine soutenue (~2,10), R0 interhumain très sous-critique (~0,046).",
         horizon: 120,
@@ -4629,7 +5400,7 @@
         beta: [
           [0.65, 0.01, 0.00],
           [0.08, 0.30, 0.00],
-          [0.02, 0.04, 0.0077],
+          [0.02, 0.04, 0.007667],
         ],
         incubation: [2.0, 3.0, 4.0],
         infectieuse: [5.0, 7.0, 6.0],
@@ -4642,6 +5413,12 @@
         id: "h3_retro_mammifere",
         categorie: "zoonose_h5n1",
         label: "H3. Rétro-transmission mammifère",
+        label_clair: "Contagion croisée vaches et chats (H5N1)",
+        type_donnee: "Scénario exploratoire (simulation)",
+        source_courte: "Hypothèse vétérinaire sur exploitations laitières (FAO / USDA)",
+        source_url: "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+        periode: "2024-2026",
+        utilite: "Tester l'effet d'une boucle animale à double sens en ferme, où un second mammifère entretient l'épidémie au lieu d'être une impasse.",
         description:
           "Hypothèse d'une boucle bidirectionnelle Bovins <-> Chats dans les exploitations laitières (beta[Bovin <- Chat] = 0,18). La matrice devient irréductible et les chats acquièrent une valeur reproductive non nulle.",
         horizon: 120,
@@ -4663,6 +5440,12 @@
         id: "h4_verrou_ha",
         categorie: "zoonose_h5n1",
         label: "H4. Adaptation respiratoire HA Q226L",
+        label_clair: "Si H5N1 s'adaptait à l'humain (risque pandémique)",
+        type_donnee: "Scénario de risque hypothétique (non observé)",
+        source_courte: "Hypothèse de franchissement du verrou biologique (OMS H5N1)",
+        source_url: "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
+        periode: "Scénario prospectif (non observé à ce jour)",
+        utilite: "Visualiser ce qui bascule immédiatement si le virus devenait transmissible d'humain à humain (passage de R humain au-dessus de 1).",
         description:
           "Hypothèse de franchissement du verrou biologique (affinité récepteurs alpha-2,6): beta interhumain passe à 0,38 (R0 humain = 2,28 > 1). Une valeur propre humaine sort du cercle unité.",
         horizon: 150,
@@ -4684,6 +5467,12 @@
         id: "h5_controle",
         categorie: "zoonose_h5n1",
         label: "H5. Contrôle combiné (R_eff < 1)",
+        label_clair: "Mesures de contrôle H5N1 (épidémie stoppée)",
+        type_donnee: "Simulation d'intervention sanitaire",
+        source_courte: "Vaccination animale + biosécurité dès le jour 10 (FAO)",
+        source_url: "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+        periode: "Scénario d'intervention",
+        utilite: "Montrer qu'en combinant immunité animale et mesures barrières rapides, le taux de reproduction passe sous 1 et l'épizootie s'éteint.",
         description:
           "Hypothèse d'intervention sur H2: immunité/abattage préventif abaissant les susceptibles aviaires de 75 % et bovins de 60 %, complété par une bio-sécurité (-50 % sur beta au jour 10). Le système passe sous le seuil critique.",
         horizon: 120,
@@ -4692,7 +5481,7 @@
         beta: [
           [0.65, 0.01, 0.00],
           [0.08, 0.30, 0.00],
-          [0.02, 0.04, 0.0077],
+          [0.02, 0.04, 0.007667],
         ],
         incubation: [2.0, 3.0, 4.0],
         infectieuse: [5.0, 7.0, 6.0],
@@ -4705,6 +5494,12 @@
         id: "h6_saisonniere_h3n2",
         categorie: "grippe_humaine",
         label: "H6. Grippe saisonnière A(H3N2) (3 âges)",
+        label_clair: "Grippe hivernale habituelle (A/H3N2)",
+        type_donnee: "Simulation calibrée sur études publiées",
+        source_courte: "Biggerstaff 2014, Yang 2020, Lessler 2009, POLYMOD 2008",
+        source_url: "https://doi.org/10.1186/1471-2334-14-480",
+        periode: "Données 2008-2022 (vérifiées le 8 déc. 2026)",
+        utilite: "Servir de référence d'un hiver normal pour comprendre les alertes Santé publique France et voir comment l'ancienne méthode MEM surclasse une saison ordinaire.",
         description:
           "Grippe humaine saisonnière A(H3N2) structurée par âge (matrice de contacts assortative POLYMOD/Prem). R0 intrinsèque = 1,60 (Yang 2020), immunité résiduelle [16 %, 25 %, 30 %] abaissant Re initial à 1,28 (Biggerstaff 2014), incubation 1,4 j (Lessler 2009) et durée infectieuse 2,8 j (Vink 2014).",
         horizon: 180,
@@ -4726,6 +5521,12 @@
         id: "h7_pandemie_2009",
         categorie: "grippe_humaine",
         label: "H7. Pandémie 2009 A(H1N1)pdm09",
+        label_clair: "Pandémie modérée (grippe 2009 H1N1)",
+        type_donnee: "Simulation calibrée sur études publiées",
+        source_courte: "Fraser 2009 (Science), Biggerstaff 2014, Van Kerkhove 2013",
+        source_url: "https://doi.org/10.1126/science.1176062",
+        periode: "Pandémie 2009-2010",
+        utilite: "Comparer une pandémie modérée à une grippe hivernale: les enfants sont très touchés tandis que les seniors gardent une immunité croisée partielle.",
         description:
           "Grippe pandémique 2009 A(H1N1)pdm09 (Fraser 2009, Biggerstaff 2014, Van Kerkhove 2013): R0 intrinsèque = 1,54, immunité croisée concentrée chez les seniors (32 % contre 2 % chez les enfants) portant Re à 1,47 avec fort taux d'attaque pédiatrique et pic syndromique supérieur aux seuils saisonniers.",
         horizon: 180,
@@ -4747,6 +5548,12 @@
         id: "h8_pandemie_1918",
         categorie: "grippe_humaine",
         label: "H8. Pandémie sévère 1918 A(H1N1)",
+        label_clair: "Pandémie sévère (référence 1918)",
+        type_donnee: "Simulation calibrée sur études publiées",
+        source_courte: "Mills et al. 2004 (Nature), Biggerstaff 2014, Bin Nafisah 2018",
+        source_url: "https://doi.org/10.1038/nature03063",
+        periode: "Pandémie 1918-1919",
+        utilite: "Mesurer l'ampleur d'une vague pandémique majeure sans immunité préalable et tester l'effet d'un freinage précoce des contacts (-30 %).",
         description:
           "Référence pandémique sévère de 1918 (Mills 2004, Biggerstaff 2014): incubation 1,9 j, durée infectieuse 4,1 j, R0 intrinsèque = 2,39 et Re initial = 1,97 en population largement susceptible. Activez l'intervention précoce (jour 21, -30 % selon Bin Nafisah 2018) pour mesurer le recul du pic.",
         horizon: 180,
@@ -4768,6 +5575,12 @@
         id: "h9_vaccin_pediatrique",
         categorie: "grippe_humaine",
         label: "H9. Vaccination pédiatrique (effet indirect)",
+        label_clair: "Vaccination des enfants (protection indirecte)",
+        type_donnee: "Simulation d'intervention vaccinale",
+        source_courte: "Loeb et al. 2010 (JAMA), Charu et al. 2011 (PLoS ONE)",
+        source_url: "https://doi.org/10.1001/jama.2010.250",
+        periode: "Essais cliniques et suivi populationnel",
+        utilite: "Montrer qu'en vaccinant largement les enfants (principaux relais de transmission), on évite la vague hivernale et on protège indirectement adultes et seniors.",
         description:
           "Variante d'intervention sur H6 A(H3N2): la couverture vaccinale pédiatrique élevée (immunité enfants portée à 60 %, Loeb 2010 JAMA / Charu 2011) abaisse Re sous 1 (0,97) et protège indirectement adultes et seniors non vaccinés, maintenant la courbe sous les seuils MEM et MASS.",
         horizon: 180,
@@ -4796,9 +5609,12 @@
     };
 
     const appState = {
-      scenarioId: "h1_reference",
-      categorie: "zoonose_h5n1",
-      horizon: 100,
+      uiMode: "simple", // simple | expert
+      activeSources: DEFAULT_STATS_PAYLOAD.sources,
+      lastDateCoupure: DEFAULT_STATS_PAYLOAD.date_coupure,
+      scenarioId: "h6_saisonniere_h3n2",
+      categorie: "grippe_humaine",
+      horizon: 180,
       betaScale: 1.0,
       noms: [],
       N: [],
@@ -4808,13 +5624,13 @@
       mu: [],
       I0: [],
       immunity: [],
-      intervention: { active: false, day: 15, reduction: 0.50 },
+      intervention: { active: false, day: 28, reduction: 0.25 },
 
       // Options d'affichage
       visibleComps: { S: true, E: true, I: true, R: true },
       unitMode: "abs", // abs | pct
       scaleMode: "linear", // linear | log
-      viewMode: "multiples", // multiples | compareI
+      viewMode: "compareI", // multiples | compareI
       matrixView: "K_reduite", // K_reduite | elasticites | sensibilites | K_complete | FV
       sweepAxis: "vaccination", // vaccination | beta_cell | intervention_delay
       sweepBetaPair: "0-0",
@@ -4952,11 +5768,44 @@
         .replace(/"/g, "&quot;");
     }
 
+    function safeHttpUrl(url) {
+      if (typeof url !== "string") return null;
+      const trimmed = url.trim();
+      return /^https:\/\/[^\s"'<>]+$/i.test(trimmed) ? trimmed : null;
+    }
+
     function renderScenarioTabs() {
       const strip = document.getElementById("scenarioTabs");
       strip.innerHTML = "";
-      const zoonose = SCENARIOS.filter((s) => (s.categorie || "zoonose_h5n1") !== "grippe_humaine");
-      const humaine = SCENARIOS.filter((s) => s.categorie === "grippe_humaine");
+      const isSimple = appState.uiMode === "simple";
+      const humanOrder = [
+        "h6_saisonniere_h3n2",
+        "h9_vaccin_pediatrique",
+        "h7_pandemie_2009",
+        "h8_pandemie_1918",
+      ];
+      const zooOrder = [
+        "h2_h5n1_actuel",
+        "h4_verrou_ha",
+        "h5_controle",
+        "h3_retro_mammifere",
+        "h1_reference",
+      ];
+      const sortByOrder = (list, order) =>
+        list.slice().sort((a, b) => {
+          const ia = order.indexOf(a.id);
+          const ib = order.indexOf(b.id);
+          return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        });
+
+      const humaine = sortByOrder(
+        SCENARIOS.filter((s) => s.categorie === "grippe_humaine"),
+        humanOrder
+      );
+      const zoonose = sortByOrder(
+        SCENARIOS.filter((s) => (s.categorie || "zoonose_h5n1") !== "grippe_humaine"),
+        zooOrder
+      );
 
       const appendGroup = (labelText, items, isHuman) => {
         if (!items.length) return;
@@ -4969,22 +5818,96 @@
         for (const sc of items) {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `scenario-btn${isHuman ? " human-btn" : ""}`;
+          const expertOnlyCls = sc.id === "h1_reference" ? " expert-only" : "";
+          btn.className = `scenario-btn${isHuman ? " human-btn" : ""}${expertOnlyCls}`;
           btn.dataset.scenarioId = sc.id;
           btn.setAttribute("aria-pressed", String(sc.id === appState.scenarioId));
-          btn.textContent = sc.label;
+          btn.textContent = isSimple ? (sc.label_clair || sc.label) : sc.label;
+          if (sc.utilite || sc.description) {
+            btn.title = sc.utilite || sc.description;
+          }
           btn.addEventListener("click", () => loadScenario(sc.id));
           grp.appendChild(btn);
         }
         strip.appendChild(grp);
       };
 
-      appendGroup("Zoonose H5N1", zoonose, false);
       appendGroup("Grippe humaine", humaine, true);
+      appendGroup(isSimple ? "Grippe aviaire H5N1" : "Zoonose H5N1", zoonose, false);
+    }
+
+    function setUiMode(mode) {
+      const isSimple = mode === "simple";
+      appState.uiMode = isSimple ? "simple" : "expert";
+      document.body.classList.toggle("mode-simple", isSimple);
+      document.querySelectorAll("[data-ui-mode]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.uiMode === appState.uiMode));
+      });
+      appState.viewMode = isSimple ? "compareI" : "multiples";
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.view === appState.viewMode));
+      });
+      renderScenarioTabs();
+      if (isSimple && appState.scenarioId === "h1_reference") {
+        loadScenario("h6_saisonniere_h3n2");
+        return;
+      }
+      if (appState.lastAnalyse && appState.lastSim) {
+        recomputeAndRender();
+      }
+    }
+
+    function scrollToSourcesPanel() {
+      const panel = document.getElementById("sourcesTransparencyPanel");
+      if (panel && typeof panel.scrollIntoView === "function") {
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     // === Construction des contrôles dynamiques ===
     function initStaticUI() {
+      // Sélecteur Lecture claire / Mode expert
+      document.querySelectorAll("[data-ui-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setUiMode(btn.dataset.uiMode);
+        });
+      });
+
+      document.getElementById("btnSwitchToExpert").addEventListener("click", () => {
+        setUiMode("expert");
+      });
+
+      document.getElementById("btnJumpSources").addEventListener("click", scrollToSourcesPanel);
+      document.getElementById("btnJumpSourcesStrip").addEventListener("click", scrollToSourcesPanel);
+
+      // Leviers simplifiés (mode Lecture claire)
+      const simpleImmSlider = document.getElementById("simpleImmunitySlider");
+      simpleImmSlider.addEventListener("input", () => {
+        const target = Number(simpleImmSlider.value) / 100.0;
+        const n = appState.immunity.length;
+        if (n > 0) {
+          if (target <= 0.001) {
+            appState.immunity = appState.immunity.map(() => 0);
+          } else {
+            const curAvg = appState.immunity.reduce((a, b) => a + b, 0) / n;
+            const delta = target - curAvg;
+            appState.immunity = appState.immunity.map((v) =>
+              Math.max(0, Math.min(0.95, Number((v + delta).toFixed(3))))
+            );
+          }
+          document.getElementById("valSimpleImmunity").textContent = `${Math.round(target * 100)} %`;
+          rebuildImmunitySliders();
+          recomputeAndRender();
+        }
+      });
+
+      const simpleIntToggle = document.getElementById("simpleIntToggle");
+      simpleIntToggle.addEventListener("change", () => {
+        appState.intervention.active = simpleIntToggle.checked;
+        document.getElementById("chkIntervention").checked = simpleIntToggle.checked;
+        recomputeAndRender();
+      });
+
       // Onglets scénarios groupés
       renderScenarioTabs();
 
@@ -5647,25 +6570,50 @@
         })
         .join("");
 
-      // Diagnostic dynamique
+      // Diagnostic dynamique (adapté au niveau de lecture)
       const diagEl = document.getElementById("survDiagnosticInsight");
+      const isSimpleUi = appState.uiMode === "simple";
+      const corSimpleLbl = corMeta.label.replace(/\s*\([^)]*\)/, "");
+      const defSimpleLbl = defMeta.label.replace(/\s*\([^)]*\)/, "");
+      const isHumCatSurv = appState.categorie === "grippe_humaine";
+      const rEffSurv = appState.lastAnalyse ? appState.lastAnalyse.rayonSpectral : 0;
+      const humPopSurv = hasHumans
+        ? indicesHumains.reduce((acc, idx) => acc + appState.lastParams.N[idx], 0)
+        : 0;
+      let rHumanSurv = 0;
+      if (!isHumCatSurv && hasHumans && appState.lastSEq) {
+        for (const idx of indicesHumains) {
+          const ri =
+            (appState.lastParams.beta[idx][idx] / appState.lastParams.gamma[idx]) *
+            (appState.lastSEq[idx] / appState.lastParams.N[idx]);
+          if (ri > rHumanSurv) rHumanSurv = ri;
+        }
+      }
+      const isZoonoseBlocked = !isHumCatSurv && hasHumans && rEffSurv > 1.0 && rHumanSurv < 0.8;
       if (!hasHumans) {
         diagEl.textContent =
-          "H1 ne modélise que des hôtes animaux (Bovins et Chats): l'incidence ILI humaine reste au bruit de fond inter-épidémique. Basculez sur H6 à H9 pour explorer les seuils MEM/MASS en grippe humaine.";
+          "Ce scénario ne modélise que des hôtes animaux (Bovins et Chats): les consultations humaines restent au niveau de fond. Choisissez un scénario de grippe humaine pour observer les seuils d'alerte.";
+      } else if (isSimpleUi && isZoonoseBlocked) {
+        diagEl.textContent =
+          `Point d'attention sur la lecture: dans ce scénario H5N1, les ${fmtNum(humPopSurv, 0)} humains simulés sont tous directement exposés aux animaux infectés en élevage (et non la population générale). La contagion entre humains restant bloquée (R = ${fmtNum(rHumanSurv, 2)}), les seuils populationnels pour 100 000 habitants ne traduisent pas une épidémie grand public.`;
       } else if (!cfg.exclureCovid) {
         diagEl.textContent =
           `Attention: l'inclusion des saisons COVID-19 (2020-2021 et 2021-2022, m=${sCor.nbSaisons}) gonfle l'écart-type logarithmique des pics et propulse le seuil Très élevé corrigé à ${fmtNum(sCor.seuilTresEleve, 0)} / 100 000, masquant même des vagues sévères. Réactivez l'exclusion COVID (recommandation ECDC / SpF).`;
       } else if (mem.surclassificationDefaut) {
-        diagEl.textContent =
-          `Biais de surclassification confirmé (Bracher et Littek 2024): le pic simulé (${fmtNum(mem.picIncidence, 1)} / 100 000 à S${mem.semainePic}) est classé "${defMeta.label}" par MEM défaut (n=${sDef.nParSaison} sem./saison, loi normale z=1,96), alors que MEM corrigé (n=1 pic/saison, Student prédictif q=${fmtNum(sCor.facteurQuantileTresEleve, 2)}) le classe "${corMeta.label}".`;
+        diagEl.textContent = isSimpleUi
+          ? `Biais de l'ancienne méthode européenne mis en évidence: au pic (semaine S${mem.semainePic}, ${fmtNum(mem.picIncidence, 0)} consultations pour 100 000 hab.), l'ancien calcul surclasserait cette vague en "${defSimpleLbl}" alors que le calcul corrigé (Bracher et Littek 2024) la classe "${corSimpleLbl}". Côté France, Santé publique France déclenche ${maxAlarms}/9 alarmes.`
+          : `Biais de surclassification confirmé (Bracher et Littek 2024): le pic simulé (${fmtNum(mem.picIncidence, 1)} / 100 000 à S${mem.semainePic}) est classé "${defMeta.label}" par MEM défaut (n=${sDef.nParSaison} sem./saison, loi normale z=1,96), alors que MEM corrigé (n=1 pic/saison, Student prédictif q=${fmtNum(sCor.facteurQuantileTresEleve, 2)}) le classe "${corMeta.label}".`;
       } else if (mass.phaseMax === "inter_epidemique") {
         diagEl.textContent =
           cfg.filtreViroEcdc && maxViro < 0.10
             ? "La porte virologique ECDC (>= 10 %) neutralise les alarmes purement syndromiques liées au fond non grippal (co-circulation VRS / SARS-CoV-2)."
-            : `La trajectoire reste sous les seuils d'alerte: aucun palier épidémique MEM ni consensus MASS >= 40 % n'est franchi (pic ${fmtNum(mem.picIncidence, 1)} / 100 000).`;
+            : isSimpleUi
+              ? `La courbe reste sous tous les seuils d'alerte: aucun palier européen ni alerte Santé publique France (orange ou rouge) n'est déclenché (pic à ${fmtNum(mem.picIncidence, 0)} consultations pour 100 000 hab.).`
+              : `La trajectoire reste sous les seuils d'alerte: aucun palier épidémique MEM ni consensus MASS >= 40 % n'est franchi (pic ${fmtNum(mem.picIncidence, 1)} / 100 000).`;
       } else {
-        diagEl.textContent =
-          `Sous MEM corrigé (m=${sCor.nbSaisons} saisons hors COVID, n=1, Student-t prédictif), la vague atteint le palier "${corMeta.label}" (pic ${fmtNum(mem.picIncidence, 1)} / 100 000 à S${mem.semainePic}) et déclenche un consensus MASS maximal de ${maxAlarms}/9 (${massMeta.label}). Ajustez le curseur de recours aux soins ILI pour tester la zone de surclassification entre ${fmtNum(sDef.seuilTresEleve, 0)} et ${fmtNum(sCor.seuilTresEleve, 0)}.`;
+        diagEl.textContent = isSimpleUi
+          ? `Avec les seuils européens corrigés, cette vague atteint le niveau "${corSimpleLbl}" (pic à la semaine S${mem.semainePic}: ${fmtNum(mem.picIncidence, 0)} consultations pour 100 000 hab.) et déclenche ${maxAlarms}/9 alarmes Santé publique France. Passez la souris sur les barres ou la courbe pour lire chaque semaine.`
+          : `Sous MEM corrigé (m=${sCor.nbSaisons} saisons hors COVID, n=1, Student-t prédictif), la vague atteint le palier "${corMeta.label}" (pic ${fmtNum(mem.picIncidence, 1)} / 100 000 à S${mem.semainePic}) et déclenche un consensus MASS maximal de ${maxAlarms}/9 (${massMeta.label}). Ajustez le curseur de recours aux soins ILI pour tester la zone de surclassification entre ${fmtNum(sDef.seuilTresEleve, 0)} et ${fmtNum(sCor.seuilTresEleve, 0)}.`;
       }
 
       // Construction du graphique SVG synchronisé 2 étages (MEM + MASS)
@@ -5857,6 +6805,306 @@
           if (hoverLine) hoverLine.setAttribute("opacity", "0");
         });
       }
+      renderSimpleVerdictAndKpis();
+    }
+
+    // === Synthèse grand public, KPIs clairs et transparence des sources ===
+    function renderSimpleVerdictAndKpis() {
+      if (!appState.lastAnalyse || !appState.lastSim || !appState.lastParams) return;
+      const a = appState.lastAnalyse;
+      const sim = appState.lastSim;
+      const params = appState.lastParams;
+      const sEq = appState.lastSEq;
+      const surv = appState.surveillance.lastResult;
+      const sc = SCENARIOS.find((s) => s.id === appState.scenarioId) || {};
+      const isHumCat = appState.categorie === "grippe_humaine";
+      const rEff = a.rayonSpectral;
+      const totalPop = params.N.reduce((acc, v) => acc + v, 0);
+
+      // Détection d'une sous-population humaine éventuelle (en zoonose H5N1)
+      const humIndices = SurveillanceEngine.detecterIndicesHumains(params, appState.categorie);
+      const hasHumans = humIndices.length > 0;
+      let rHumanMax = 0;
+      let humAttack = sim.tauxAttaqueGlobal;
+      let humPop = totalPop;
+      if (!isHumCat && hasHumans) {
+        humPop = humIndices.reduce((acc, idx) => acc + params.N[idx], 0);
+        let humInfected = 0;
+        for (const idx of humIndices) {
+          const ri = (params.beta[idx][idx] / params.gamma[idx]) * (sEq[idx] / params.N[idx]);
+          if (ri > rHumanMax) rHumanMax = ri;
+          const rInit = params.N[idx] * appState.immunity[idx];
+          const rEnd = sim.R[idx][sim.R[idx].length - 1];
+          humInfected += Math.max(0, rEnd - rInit);
+        }
+        humAttack = humPop > 0 ? Math.min(1, humInfected / humPop) : 0;
+      }
+
+      // 1. Verdict narratif (ton, titre, 2 phrases en français courant)
+      const card = document.getElementById("simpleVerdictCard");
+      const natureBadge = document.getElementById("verdictNatureBadge");
+      const statusBadge = document.getElementById("verdictStatusBadge");
+      const headlineEl = document.getElementById("verdictHeadline");
+      const narrativeEl = document.getElementById("verdictNarrative");
+
+      const dataType = sc.type_donnee || "Simulation mathématique calibrée";
+      natureBadge.textContent = dataType;
+      natureBadge.className = dataType.toLowerCase().includes("hypothétique")
+        ? "badge badge-danger"
+        : "badge badge-human";
+
+      let tone = "tone-human";
+      let statusCls = "badge-human";
+      let statusTxt = "Épidémie hivernale classique";
+      let headline = "";
+      let narrative = "";
+
+      const mass = surv ? surv.mass : null;
+      const mem = surv ? surv.mem : null;
+      const corMeta = mem ? (MEM_LEVEL_META[mem.niveauMaxCorrige] || MEM_LEVEL_META.ligne_base) : MEM_LEVEL_META.ligne_base;
+      const defMeta = mem ? (MEM_LEVEL_META[mem.niveauMaxDefaut] || MEM_LEVEL_META.ligne_base) : MEM_LEVEL_META.ligne_base;
+
+      if (!isHumCat && !hasHumans) {
+        tone = "tone-warn";
+        statusCls = "badge-neutral";
+        statusTxt = "Cas école (animaux uniquement)";
+        headline = "Modèle théorique animal (bovins et chats): aucun humain inclus";
+        narrative =
+          `Ce scénario pédagogique vérifie le calcul mathématique entre deux espèces animales (R = ${fmtNum(rEff, 2)} piloté par les bovins). Sélectionnez un scénario de grippe humaine pour explorer les alertes sanitaires.`;
+      } else if (!isHumCat && hasHumans && rEff > 1.0 && rHumanMax < 0.8) {
+        tone = "tone-warn";
+        statusCls = "badge-warn";
+        statusTxt = "Contagion animale forte, humaine bloquée";
+        headline = "Épidémie active dans les élevages, mais transmission bloquée entre humains";
+        narrative =
+          `Le virus se propage vite chez les animaux (R animal = ${fmtNum(rEff, 2)}), mais chaque humain exposé en contamine en moyenne ${fmtNum(rHumanMax, 2)} autre (seuil épidémique humain: 1,0). Les cas humains restent des contaminations au contact direct d'animaux infectés, sans démarrage d'épidémie humaine autonome.`;
+      } else if (!isHumCat && hasHumans && rHumanMax >= 1.0) {
+        tone = "tone-danger";
+        statusCls = "badge-danger";
+        statusTxt = "Risque pandémique (non observé)";
+        headline = "Scénario hypothétique: si H5N1 devenait contagieux entre humains, une vague majeure démarrerait";
+        narrative =
+          `Dans cette hypothèse de mutation (non observée aujourd'hui), chaque malade humain contaminerait ${fmtNum(rHumanMax, 2)} autres personnes en moyenne. Sans vaccination ni mesures barrières, ${fmtPct(humAttack, 1)} de la population humaine simulée serait touchée, avec un pic autour du jour ${Math.round(sim.peakCum.t)}.`;
+      } else if (rEff < 1.0 - 1e-9) {
+        tone = "tone-safe";
+        statusCls = "badge-safe";
+        statusTxt = "Épidémie contenue (Re < 1)";
+        headline = isHumCat
+          ? "Vague hivernale évitée: la protection immunitaire bloque la propagation"
+          : "Épidémie stoppée: les mesures sanitaires ramènent la contagion sous 1";
+        narrative =
+          `Chaque malade contamine moins d'une personne en moyenne (Re = ${fmtNum(rEff, 2)}), ce qui empêche la vague de décoller. Au total, ${fmtPct(sim.tauxAttaqueGlobal, 1)} de la population est touchée et les seuils d'alerte sanitaires restent au calme.`;
+      } else if (isHumCat && rEff >= 1.7) {
+        tone = "tone-danger";
+        statusCls = "badge-danger";
+        statusTxt = "Vague pandémique sévère";
+        headline = "Vague pandémique majeure: progression rapide et forte pression sanitaire";
+        const intNote = appState.intervention.active
+          ? ` Le freinage des contacts actif dès le jour ${appState.intervention.day} atténue la hauteur de la vague.`
+          : " Cochez 'Freiner les contacts' ci-dessous pour mesurer la baisse du pic.";
+        narrative =
+          `Chaque malade en contamine ${fmtNum(rEff, 2)} autres en moyenne, touchant ${fmtPct(sim.tauxAttaqueGlobal, 1)} de la population avec un pic de ${fmtNum(sim.peakCum.value, 0)} malades simultanés autour du jour ${Math.round(sim.peakCum.t)}.${intNote}`;
+      } else if (isHumCat && rEff >= 1.38) {
+        tone = "tone-warn";
+        statusCls = "badge-warn";
+        statusTxt = "Vague pandémique modérée";
+        headline = "Pandémie modérée: forte circulation chez les enfants et alerte rapide";
+        narrative =
+          `La contagiosité initiale atteint ${fmtNum(rEff, 2)} (pic au jour ${Math.round(sim.peakCum.t)}, ${fmtPct(sim.tauxAttaqueGlobal, 1)} de la population touchée au total). Les enfants portent le début de la vague tandis que les seniors bénéficient d'une immunité partielle plus élevée.`;
+      } else {
+        tone = "tone-human";
+        statusCls = "badge-human";
+        statusTxt = "Épidémie hivernale classique";
+        headline = "Grippe hivernale habituelle: vague modérée et déclenchement des alertes officielles";
+        const biasNote = mem && mem.surclassificationDefaut
+          ? ` Attention: l'ancienne méthode européenne classerait à tort cet hiver en "${defMeta.label}" au lieu de "${corMeta.label}".`
+          : "";
+        narrative =
+          `Chaque malade en contamine en moyenne ${fmtNum(rEff, 2)} autre, avec un pic autour du jour ${Math.round(sim.peakCum.t)} et ${fmtPct(sim.tauxAttaqueGlobal, 1)} de la population infectée sur 6 mois.${biasNote}`;
+      }
+
+      card.className = `verdict-card ${tone} simple-only`;
+      statusBadge.className = `badge ${statusCls}`;
+      statusBadge.textContent = statusTxt;
+      headlineEl.textContent = headline;
+      narrativeEl.textContent = narrative;
+
+      // 2. Provenance explicite (4 cases)
+      const isSim = !dataType.toLowerCase().includes("observ");
+      document.getElementById("provType").textContent = isSim
+        ? `${dataType} (pas un relevé de cas en direct)`
+        : dataType;
+      const srcEl = document.getElementById("provSource");
+      const safeUrl = safeHttpUrl(sc.source_url);
+      const srcLabel = sc.source_courte || "Littérature scientifique publiée";
+      if (safeUrl) {
+        srcEl.innerHTML = `<a class="source-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(srcLabel)}</a>`;
+      } else {
+        srcEl.textContent = srcLabel;
+      }
+      document.getElementById("provPeriod").textContent =
+        sc.periode || `Vérifié le ${appState.lastDateCoupure}`;
+      document.getElementById("provUtility").textContent =
+        sc.utilite || sc.description || "Comparer l'évolution d'une vague selon les mesures de protection.";
+
+      // Pied de source dynamique sur le graphique des trajectoires
+      const trajFoot = document.getElementById("trajectoriesSourceFoot");
+      if (trajFoot) {
+        const linkHtml = safeUrl
+          ? `<a class="source-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(srcLabel)}</a>`
+          : escapeHtml(srcLabel);
+        trajFoot.innerHTML = `<span><strong>Nature:</strong> ${escapeHtml(dataType)}. <strong>Source du scénario:</strong> ${linkHtml} (${escapeHtml(sc.periode || "référence")}).</span><span>Vérifié le ${escapeHtml(appState.lastDateCoupure)}</span>`;
+      }
+
+      // 3. Les 4 KPIs grand public
+      const reBadge = document.getElementById("simpleKpiReBadge");
+      const reVal = document.getElementById("simpleKpiReVal");
+      const reHelp = document.getElementById("simpleKpiReHelp");
+      if (!isHumCat && hasHumans && rHumanMax < 1.0 && rEff > 1.0) {
+        reVal.textContent = `${fmtNum(rHumanMax, 2)} (humain)`;
+        reBadge.className = "badge badge-safe";
+        reBadge.textContent = "Humain < 1";
+        reHelp.textContent = `Bloqué entre humains (< 1). Contagion animale active: R = ${fmtNum(rEff, 2)}.`;
+      } else if (rEff > 1.0 + 1e-9) {
+        reVal.textContent = fmtNum(rEff, 2);
+        reBadge.className = rEff >= 1.7 ? "badge badge-danger" : "badge badge-warn";
+        reBadge.textContent = "En croissance";
+        reHelp.textContent = `1 malade contamine ${fmtNum(rEff, 2)} personne en moyenne (seuil d'alerte: 1,0).`;
+      } else {
+        reVal.textContent = fmtNum(rEff, 2);
+        reBadge.className = "badge badge-safe";
+        reBadge.textContent = "S'éteint (< 1)";
+        reHelp.textContent = "Sous le seuil de 1,0: la transmission diminue naturellement.";
+      }
+
+      const attVal = document.getElementById("simpleKpiAttackVal");
+      const attBadge = document.getElementById("simpleKpiAttackBadge");
+      const attHelp = document.getElementById("simpleKpiAttackHelp");
+      const shownAttack = !isHumCat && hasHumans ? humAttack : sim.tauxAttaqueGlobal;
+      attVal.textContent = fmtPct(shownAttack, 1);
+      attBadge.className =
+        shownAttack >= 0.45 ? "badge badge-danger" : shownAttack >= 0.15 ? "badge badge-warn" : "badge badge-safe";
+      attBadge.textContent = !isHumCat && hasHumans ? "Humains exposés" : `Sur ${appState.horizon} jours`;
+      attHelp.textContent = !isHumCat && hasHumans
+        ? `Chez les ${fmtNum(humPop, 0)} humains exposés simulés (toutes espèces confondues: ${fmtPct(sim.tauxAttaqueGlobal, 1)}).`
+        : `Pic de ${fmtNum(sim.peakCum.value, 0)} malades en même temps autour du jour ${Math.round(sim.peakCum.t)} (sur ${fmtNum(totalPop, 0)}).`;
+
+      const massVal = document.getElementById("simpleKpiMassVal");
+      const massBadge = document.getElementById("simpleKpiMassBadge");
+      const massHelp = document.getElementById("simpleKpiMassHelp");
+      const isZoonoseBlockedKpi = !isHumCat && hasHumans && rEff > 1.0 && rHumanMax < 0.8;
+      if (!hasHumans || !mass) {
+        massVal.textContent = "Non applicable";
+        massBadge.className = "badge badge-neutral";
+        massBadge.textContent = "Animaux seuls";
+        massHelp.textContent = "Aucun humain dans ce scénario.";
+      } else if (isZoonoseBlockedKpi) {
+        massVal.textContent = "Hors population générale";
+        massBadge.className = "badge badge-warn";
+        massBadge.textContent = "Exposition pro.";
+        massHelp.textContent = `Les ${fmtNum(humPop, 0)} humains simulés sont exposés en élevage: le feu tricolore national concerne la transmission entre humains.`;
+      } else {
+        const maxAlarms = Math.max(...mass.alarmesParSemaine);
+        if (mass.phaseMax === "epidemique") {
+          massVal.textContent = "Rouge: Épidémie";
+          massBadge.className = "badge badge-danger";
+          massBadge.textContent = `${maxAlarms} / 9 alarmes`;
+          massHelp.textContent = `Alerte épidémique déclenchée à la semaine S${mass.semaineEpidemique} (${mass.nbSemainesEpidemiques} sem. en rouge).`;
+        } else if (mass.phaseMax === "pre_epidemique" || mass.phaseMax === "post_epidemique") {
+          massVal.textContent = "Orange: Vigilance";
+          massBadge.className = "badge badge-warn";
+          massBadge.textContent = `${maxAlarms} / 9 alarmes`;
+          massHelp.textContent = `Pré-alerte déclenchée à la semaine S${mass.semainePreEpidemique || 1}, sans passage en rouge.`;
+        } else {
+          massVal.textContent = "Vert: Calme";
+          massBadge.className = "badge badge-safe";
+          massBadge.textContent = `${maxAlarms} / 9 alarmes`;
+          massHelp.textContent = "Aucune alerte épidémique française franchie sur la période.";
+        }
+      }
+
+      const memVal = document.getElementById("simpleKpiMemVal");
+      const memBadge = document.getElementById("simpleKpiMemBadge");
+      const memHelp = document.getElementById("simpleKpiMemHelp");
+      if (!hasHumans || !mem) {
+        memVal.textContent = "Non applicable";
+        memBadge.className = "badge badge-neutral";
+        memBadge.textContent = "-";
+        memHelp.textContent = "Les seuils européens s'appliquent aux consultations humaines.";
+      } else if (isZoonoseBlockedKpi) {
+        memVal.textContent = "Exposition animale";
+        memBadge.className = "badge badge-warn";
+        memBadge.textContent = "Zoonose ciblée";
+        memHelp.textContent = `Sans contagion entre humains (R = ${fmtNum(rHumanMax, 2)}), les cas restent liés au contact direct avec les animaux.`;
+      } else {
+        memVal.textContent = corMeta.label.replace(/\s*\([^)]*\)/, "");
+        memBadge.className = `badge ${corMeta.badge}`;
+        memBadge.textContent = `${fmtNum(mem.picIncidence, 0)} / 100k`;
+        memHelp.textContent = mem.surclassificationDefaut
+          ? `Pic de ${fmtNum(mem.picIncidence, 0)} consult./100k (sem. S${mem.semainePic}). L'ancien MEM surclassait en "${defMeta.label.replace(/\s*\([^)]*\)/, "")}".`
+          : `Pic de ${fmtNum(mem.picIncidence, 0)} consultations pour 100 000 hab. (semaine S${mem.semainePic}).`;
+      }
+
+      // 4. Synchronisation des 3 leviers simplifiés
+      const nPop = appState.immunity.length;
+      const avgImmPct = nPop > 0
+        ? Math.round((appState.immunity.reduce((acc, v) => acc + v, 0) / nPop) * 100)
+        : 0;
+      const simpleSlider = document.getElementById("simpleImmunitySlider");
+      if (simpleSlider) simpleSlider.value = String(Math.min(90, Math.max(0, avgImmPct)));
+      const simpleImmVal = document.getElementById("valSimpleImmunity");
+      if (simpleImmVal) simpleImmVal.textContent = `${avgImmPct} %`;
+      const simpleToggle = document.getElementById("simpleIntToggle");
+      if (simpleToggle) simpleToggle.checked = Boolean(appState.intervention.active);
+      const simpleIntLbl = document.getElementById("simpleIntLabel");
+      if (simpleIntLbl) {
+        const redPct = Math.round((appState.intervention.reduction || 0.25) * 100);
+        simpleIntLbl.textContent = `Freiner les contacts (-${redPct} % dès le jour ${appState.intervention.day})`;
+      }
+    }
+
+    function renderSourcesLedger(payload) {
+      const sources =
+        payload && Array.isArray(payload.sources) && payload.sources.length > 0
+          ? payload.sources
+          : DEFAULT_STATS_PAYLOAD.sources;
+      appState.activeSources = sources;
+      const dateStr =
+        (payload && (payload.date_coupure || (payload.updated_at || "").slice(0, 10))) ||
+        DEFAULT_STATS_PAYLOAD.date_coupure;
+      appState.lastDateCoupure = dateStr;
+
+      const badgeTop = document.getElementById("sourcesLastCheckedBadge");
+      if (badgeTop) badgeTop.textContent = `Dernière vérification: ${dateStr}`;
+      const verdictDate = document.getElementById("verdictDateTag");
+      if (verdictDate) verdictDate.textContent = `Vérifié le ${dateStr}`;
+
+      const tbody = document.getElementById("sourcesTableBody");
+      if (!tbody) return;
+
+      tbody.innerHTML = sources
+        .map((src) => {
+          const url = safeHttpUrl(src.url);
+          const lbl = escapeHtml(src.label || src.id || "Source");
+          const linkHtml = url
+            ? `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${lbl}</a>`
+            : lbl;
+          const typeStr = src.type_donnee || "Référence scientifique";
+          const lowType = typeStr.toLowerCase();
+          const badgeCls = lowType.includes("observ") || lowType.includes("officiel")
+            ? "badge-safe"
+            : lowType.includes("opérationnel") || lowType.includes("audit")
+              ? "badge-warn"
+              : "badge-human";
+          return `<tr>
+            <td>${linkHtml}</td>
+            <td class="mono">${escapeHtml(src.periode || "-")}</td>
+            <td class="mono">${escapeHtml(src.date_verif || dateStr)}</td>
+            <td><span class="badge ${badgeCls}">${escapeHtml(typeStr)}</span></td>
+            <td>${escapeHtml(src.utilite || "-")}</td>
+          </tr>`;
+        })
+        .join("");
     }
 
     function setDeltaPill(elId, diff, suffix = "", lowerIsBetter = true, digits = 2) {
@@ -6010,7 +7258,11 @@
           return pad.top + plotH2 * (1 - Math.max(0, val) / yMax);
         };
 
-        let svg = `<div class="chart-box"><div class="chart-box-head"><h3 class="chart-box-title">Comparaison des compartiments infectieux I(t) entre sous-populations</h3><span class="chart-box-meta">${appState.unitMode === "pct" ? "% de chaque population" : "Nombre d'individus"} (${appState.scaleMode === "log" ? "échelle log" : "linéaire"})</span></div>`;
+        const cmpTitle =
+          appState.uiMode === "simple"
+            ? "Malades contagieux au même moment, par groupe"
+            : "Comparaison des compartiments infectieux I(t) entre sous-populations";
+        let svg = `<div class="chart-box"><div class="chart-box-head"><h3 class="chart-box-title">${cmpTitle}</h3><span class="chart-box-meta">${appState.unitMode === "pct" ? "% de chaque groupe" : "Nombre de personnes / animaux"} (${appState.scaleMode === "log" ? "échelle log" : "linéaire"})</span></div>`;
         svg += `<svg class="svg-chart" viewBox="0 0 ${W2} ${H2}" data-chart="compareI">`;
         svg += buildGridSvg(W2, H2, pad, tMax, yMax, appState.scaleMode === "log" ? yMinLog : 0, appState.scaleMode === "log", appState.unitMode === "pct");
 
@@ -6715,6 +7967,7 @@ print(
         payload.statut_interhumain || DEFAULT_STATS_PAYLOAD.statut_interhumain;
       const dateStr = payload.date_coupure || (payload.updated_at || "").slice(0, 10) || "inconnue";
       document.getElementById("statsSourceBadge").textContent = `${sourceLabel} (${dateStr})`;
+      renderSourcesLedger(payload);
     }
 
     function validateStatsPayload(payload) {
@@ -7737,12 +8990,12 @@ for fid, jour in resultat.jours_arrivee.items():
       });
     }
 
-    // Initialisation au chargement
+    // Initialisation au chargement (mode Lecture claire sur grippe hivernale H6 par défaut)
     initStaticUI();
     initSpatialMapUI();
     initStatsControls();
     renderSurveillanceStrip(DEFAULT_STATS_PAYLOAD, "Repli embarqué");
-    loadScenario("h1_reference");
+    loadScenario("h6_saisonniere_h3n2");
     loadLiveStats(false);
   </script>
 </body>
