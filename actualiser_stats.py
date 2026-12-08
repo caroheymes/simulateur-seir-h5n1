@@ -11,13 +11,16 @@ revalider mathématiquement tous les scénarios avec seir_multihote.py:
 from __future__ import annotations
 
 import argparse
+import csv
+import html as html_lib
+import io
 import json
 import os
 import re
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -44,8 +47,9 @@ from seuils_surveillance import (
 RACINE = Path(__file__).resolve().parent
 FICHIER_STATS_DEFAUT = RACINE / "stats_h5n1.json"
 
-USER_AGENT = "SEIR-H5N1-Updater/1.0 (+https://cloud.google.com/run)"
+USER_AGENT = "SEIR-H5N1-Updater/1.2 (+https://github.com/caroheymes/simulateur-seir-h5n1)"
 TIMEOUT_HTTP_SEC = 12
+TIMEOUT_FAO_SEC = 25
 
 URL_CDC = "https://www.cdc.gov/bird-flu/situation-summary/index.html"
 URL_ECDC = "https://www.ecdc.europa.eu/en/avian-influenza"
@@ -53,42 +57,91 @@ URL_EUROPEPMC = (
     "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
     "?query=H5N1+AND+PUB_YEAR:[2024+TO+2026]&format=json&pageSize=1"
 )
+URL_CHP_PDF_TEMPLATE = (
+    "https://www.chp.gov.hk/files/pdf/"
+    "{annee}_avian_influenza_report_vol{volume}_wk{semaine:02d}.pdf"
+)
+URL_FAO_EMPRESI_BASE = (
+    "https://api.data.apps.fao.org/api/v2/bigquery"
+    "?sql_url=https://data.apps.fao.org/catalog/dataset/"
+    "96641600-b15c-493e-8e8d-6c22f145a960/resource/"
+    "2fc21534-05da-4c58-b773-93a0f28bd1f6/download/"
+    "avian-influenza-parameterized-query.sql"
+)
+URL_AGRICULTURE_FR = "https://agriculture.gouv.fr/influenza-aviaire-la-situation-en-france"
 URL_METADATA_TOKEN = (
     "http://metadata.google.internal/computeMetadata/v1/"
     "instance/service-accounts/default/token"
 )
 
+_MOTS_NOMBRES_FR = {
+    "aucun": 0,
+    "zéro": 0,
+    "zero": 0,
+    "un": 1,
+    "une": 1,
+    "deux": 2,
+    "trois": 3,
+    "quatre": 4,
+    "cinq": 5,
+    "six": 6,
+    "sept": 7,
+    "huit": 8,
+    "neuf": 9,
+    "dix": 10,
+    "onze": 11,
+    "douze": 12,
+    "treize": 13,
+    "quatorze": 14,
+    "quinze": 15,
+    "seize": 16,
+    "dix-sept": 17,
+    "dix-huit": 18,
+    "dix-neuf": 19,
+    "vingt": 20,
+}
 
-def _requete_http_texte(url: str, timeout: int = TIMEOUT_HTTP_SEC) -> str:
-    """Exécute une requête GET HTTPS avec timeout strict et User-Agent explicite."""
+
+def _requete_http_octets(url: str, timeout: int = TIMEOUT_HTTP_SEC) -> bytes:
+    """Exécute une requête GET HTTPS et renvoie les octets bruts."""
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "text/html,application/json;q=0.9,*/*;q=0.8",
+            "Accept": "text/html,application/json,text/csv,application/pdf;q=0.9,*/*;q=0.8",
         },
         method="GET",
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        return resp.read()
 
 
-def collecter_cdc() -> dict[str, Any]:
-    """Extrait prudemment les indicateurs publics depuis la page de synthèse CDC."""
-    html = _requete_http_texte(URL_CDC)
-    texte = re.sub(r"<[^>]+>", " ", html)
+def _requete_http_texte(url: str, timeout: int = TIMEOUT_HTTP_SEC) -> str:
+    """Exécute une requête GET HTTPS avec timeout strict et User-Agent explicite."""
+    return _requete_http_octets(url, timeout=timeout).decode("utf-8", errors="replace")
+
+
+def parser_html_cdc(html_brut: str) -> dict[str, Any]:
+    """Extrait prudemment les indicateurs publics depuis le HTML CDC."""
+    texte = html_lib.unescape(re.sub(r"<[^>]+>", " ", html_brut))
     texte = re.sub(r"\s+", " ", texte)
 
     resultat: dict[str, Any] = {"source": "cdc", "statut": "ok"}
 
-    # Recherche prudente du décompte cumulatif des cas humains américains
+    # Recherche du décompte cumulatif (deux formulations observées sur cdc.gov)
     motif_cas = re.search(
+        r"\b(\d{2,4})\s+total\s+(?:reported\s+)?human\s+cases\b",
+        texte,
+        flags=re.IGNORECASE,
+    ) or re.search(
         r"Total\s+(?:Reported\s+)?Human\s+Cases[^0-9]{0,40}(\d{2,4})",
         texte,
         flags=re.IGNORECASE,
     )
     if motif_cas:
-        resultat["cas_us_2024_2026"] = int(motif_cas.group(1))
+        cas_us = int(motif_cas.group(1))
+        if 50 <= cas_us <= 10000:
+            resultat["cas_us_2024_2026"] = cas_us
 
     if re.search(r"No\s+person-to-person\s+spread", texte, flags=re.IGNORECASE):
         resultat["statut_interhumain"] = (
@@ -96,6 +149,303 @@ def collecter_cdc() -> dict[str, Any]:
         )
 
     return resultat
+
+
+def collecter_cdc() -> dict[str, Any]:
+    """Extrait prudemment les indicateurs publics depuis la page de synthèse CDC."""
+    return parser_html_cdc(_requete_http_texte(URL_CDC))
+
+
+def candidats_urls_chp_hk(
+    date_ref: date | None = None,
+    nb_semaines: int = 5,
+) -> list[tuple[str, int, int, int]]:
+    """Construit les URL candidates décroissantes des derniers bulletins hebdomadaires CHP."""
+    ref = date_ref or datetime.now(timezone.utc).date()
+    vus: set[tuple[int, int]] = set()
+    candidats: list[tuple[str, int, int, int]] = []
+    for k in range(max(1, nb_semaines)):
+        d = ref - timedelta(days=7 * k)
+        iso_annee, iso_semaine, _ = d.isocalendar()
+        if (iso_annee, iso_semaine) in vus:
+            continue
+        vus.add((iso_annee, iso_semaine))
+        volume = iso_annee - 2004
+        url = URL_CHP_PDF_TEMPLATE.format(
+            annee=iso_annee,
+            volume=volume,
+            semaine=iso_semaine,
+        )
+        candidats.append((url, iso_annee, volume, iso_semaine))
+    return candidats
+
+
+def parser_texte_chp_hk(texte: str, url: str = "") -> dict[str, Any]:
+    """Parse le texte extrait du PDF CHP Hong Kong (Tableaux 3 et 4)."""
+    resultat: dict[str, Any] = {"source": "chp_hk", "statut": "ok", "url": url}
+
+    m_vol = re.search(r"VOLUME\s+(\d+)\s*,\s*NUMBER\s+(\d+)", texte, flags=re.IGNORECASE)
+    if m_vol:
+        resultat["volume"] = int(m_vol.group(1))
+        resultat["numero"] = int(m_vol.group(2))
+
+    m_pub = re.search(
+        r"Published\s+on\s+([A-Za-z]+\s+\d{1,2}\s*,\s*202\d)",
+        texte,
+        flags=re.IGNORECASE,
+    )
+    if m_pub:
+        resultat["date_publication"] = re.sub(r"\s+", " ", m_pub.group(1)).strip()
+
+    # Isolation du Tableau 3 (cumul annuel et total 2003-202x)
+    idx_t3 = texte.find("Table 3.")
+    idx_t4 = texte.find("Table 4.")
+    bloc_t3 = (
+        texte[idx_t3:idx_t4]
+        if idx_t3 != -1 and idx_t4 != -1 and idx_t4 > idx_t3
+        else (texte[idx_t3:] if idx_t3 != -1 else texte)
+    )
+
+    m_overall = re.search(
+        r"\bOverall\s+(\d{3,5})\s+(\d{2,5})\s+(\d+(?:\.\d+)?)\s*%",
+        bloc_t3,
+        flags=re.IGNORECASE,
+    )
+    if not m_overall:
+        raise ValueError("Ligne 'Overall' du Tableau 3 introuvable dans le PDF CHP.")
+
+    cas_total = int(m_overall.group(1))
+    deces_total = int(m_overall.group(2))
+    cfr_pct = float(m_overall.group(3))
+    if cas_total < 950 or deces_total < 450 or deces_total > cas_total:
+        raise ValueError(f"Totaux CHP hors bornes plausibles ({cas_total}/{deces_total}).")
+
+    resultat["cas_oms_cumules"] = cas_total
+    resultat["deces_oms_cumules"] = deces_total
+    resultat["cfr_oms_pct"] = round(cfr_pct, 1)
+
+    annees_recentes: dict[str, dict[str, Any]] = {}
+    for m_yr in re.finditer(
+        r"\b(202[4-9])\*?\s+(\d{1,4})\s+(\d{1,4})\s+(\d+(?:\.\d+)?)\s*%",
+        bloc_t3,
+    ):
+        yr = m_yr.group(1)
+        annees_recentes[f"annee_{yr}"] = {
+            "cas": int(m_yr.group(2)),
+            "deces": int(m_yr.group(3)),
+            "cfr_pct": round(float(m_yr.group(4)), 1),
+        }
+    if annees_recentes:
+        resultat["annees_recentes"] = annees_recentes
+
+    # Extraction optionnelle du décompte États-Unis depuis le Tableau 4
+    if idx_t4 != -1:
+        idx_t5 = texte.find("Table 5.", idx_t4)
+        bloc_t4 = texte[idx_t4:idx_t5] if idx_t5 != -1 else texte[idx_t4 : idx_t4 + 2500]
+        m_us = re.search(
+            r"United\s+States\s+of\s+America\s+(\d{2,4})\*?",
+            bloc_t4,
+            flags=re.IGNORECASE,
+        )
+        if m_us:
+            cas_us = int(m_us.group(1))
+            if 50 <= cas_us <= 10000:
+                resultat["cas_us_chp"] = cas_us
+
+    return resultat
+
+
+def collecter_chp_hk(date_ref: date | None = None) -> dict[str, Any]:
+    """Télécharge et parse le dernier PDF hebdomadaire Avian Influenza Report du CHP."""
+    try:
+        import pypdf  # type: ignore[import-not-found]
+    except ImportError as exc:
+        raise RuntimeError("Dépendance optionnelle 'pypdf' absente pour collecter CHP.") from exc
+
+    derniere_err: Exception | None = None
+    for url, _annee, volume, semaine in candidats_urls_chp_hk(date_ref=date_ref):
+        try:
+            octets = _requete_http_octets(url, timeout=TIMEOUT_HTTP_SEC)
+            if not octets.startswith(b"%PDF"):
+                continue
+            lecteur = pypdf.PdfReader(io.BytesIO(octets))
+            texte = "\n".join(
+                (lecteur.pages[i].extract_text() or "")
+                for i in range(min(4, len(lecteur.pages)))
+            )
+            res = parser_texte_chp_hk(texte, url=url)
+            res.setdefault("volume", volume)
+            res.setdefault("numero", semaine)
+            return res
+        except urllib.error.HTTPError as exc:
+            derniere_err = exc
+            if exc.code == 404:
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+            derniere_err = exc
+            continue
+
+    raise ValueError(f"Aucun bulletin PDF CHP valide trouvé ({derniere_err}).")
+
+
+def parser_csv_fao_empresi(
+    texte_csv: str,
+    fenetre_debut: str,
+    fenetre_fin: str,
+) -> dict[str, Any]:
+    """Agrège un export CSV FAO EMPRES-i+ (foyers animaux mondiaux officiels)."""
+    lecteur = csv.DictReader(io.StringIO(texte_csv))
+    champs = set(lecteur.fieldnames or ())
+    if not {"disease", "country"}.issubset(champs):
+        raise ValueError("En-tête CSV FAO EMPRES-i+ invalide.")
+
+    total = 0
+    domestiques = 0
+    faune_sauvage = 0
+    captifs = 0
+    pays: set[str] = set()
+    derniere_obs = ""
+
+    for ligne in lecteur:
+        total += 1
+        c = (ligne.get("country") or "").strip()
+        if c:
+            pays.add(c)
+        atype = (ligne.get("animal_type_list") or ligne.get("animal_type") or "").lower()
+        if "domestic" in atype:
+            domestiques += 1
+        if "wild" in atype:
+            faune_sauvage += 1
+        if "captive" in atype:
+            captifs += 1
+        d_obs = (ligne.get("observation_date") or ligne.get("report_date") or "").strip()[:10]
+        if re.match(r"^202\d-\d{2}-\d{2}$", d_obs) and d_obs > derniere_obs:
+            derniere_obs = d_obs
+
+    return {
+        "source": "fao",
+        "statut": "ok",
+        "fao_empresi_30j": {
+            "source": "FAO EMPRES-i+ (API publique CSV agrégeant WOAH WAHIS, CC BY 4.0)",
+            "url": "https://data.apps.fao.org/catalog/iso/4849cca2-a2bf-4f1a-8348-ea01a692ff30",
+            "fenetre_debut": fenetre_debut,
+            "fenetre_fin": fenetre_fin,
+            "foyers_total": total,
+            "foyers_domestiques": domestiques,
+            "foyers_faune_sauvage": faune_sauvage,
+            "foyers_captifs": captifs,
+            "pays_touches": len(pays),
+            "derniere_observation": derniere_obs or None,
+            "tronque_limite_1000": total >= 1000,
+        },
+    }
+
+
+def collecter_fao_empresi(
+    date_ref: date | None = None,
+    jours: int = 30,
+) -> dict[str, Any]:
+    """Interroge l'API CSV ouverte FAO EMPRES-i+ sur une fenêtre glissante de 30 jours."""
+    fin = date_ref or datetime.now(timezone.utc).date()
+    debut = fin - timedelta(days=jours)
+    url = (
+        f"{URL_FAO_EMPRESI_BASE}"
+        f"&start_date={debut.isoformat()}&end_date={fin.isoformat()}"
+        "&diagnosis_status=all&animal_type=all"
+        "&disease=Influenza%20-%20Avian&country=all"
+    )
+    brut = _requete_http_texte(url, timeout=TIMEOUT_FAO_SEC)
+    return parser_csv_fao_empresi(brut, fenetre_debut=debut.isoformat(), fenetre_fin=fin.isoformat())
+
+
+def parser_html_agriculture_fr(html_brut: str) -> dict[str, Any]:
+    """Extrait le niveau de risque IAHP et les foyers de la saison en cours sur agriculture.gouv.fr."""
+    texte = html_lib.unescape(re.sub(r"<[^>]+>", " ", html_brut))
+    texte = re.sub(r"\s+", " ", texte)
+
+    info: dict[str, Any] = {
+        "source": "Ministère de l'Agriculture (DGAL France)",
+        "url": URL_AGRICULTURE_FR,
+    }
+
+    m_date = re.search(
+        r"\b(\d{1,2}\s+(?:janvier|février|mars|avril|mai|juin|juillet|août|"
+        r"septembre|octobre|novembre|décembre)\s+202\d)\b",
+        texte,
+        flags=re.IGNORECASE,
+    )
+    if m_date:
+        info["date_maj"] = m_date.group(1)
+
+    m_risque = re.search(
+        r"Niveau\s+de\s+risque\s+actuel\s+pour\s+l['’]IAHP\s*:\s*(élevé|modéré|négligeable)",
+        texte,
+        flags=re.IGNORECASE,
+    ) or re.search(
+        r"placée\s+en\s+risque\s+(élevé|modéré|négligeable)",
+        texte,
+        flags=re.IGNORECASE,
+    )
+    if m_risque:
+        info["niveau_risque"] = m_risque.group(1).lower()
+
+    m_depuis = re.search(
+        r"risque\s+(?:élevé|modéré|négligeable)\s+depuis\s+le\s+"
+        r"(\d{1,2}\s+(?:janvier|février|mars|avril|mai|juin|juillet|août|"
+        r"septembre|octobre|novembre|décembre)\s+202\d)",
+        texte,
+        flags=re.IGNORECASE,
+    )
+    if m_depuis:
+        info["depuis_le"] = m_depuis.group(1)
+
+    # Restriction au paragraphe de la saison actuelle pour ne pas lire la saison précédente
+    m_saison = re.search(
+        r"Pour\s+la\s+saison\s+actuelle(.+?)(?:Pour\s+la\s+saison\s+précédente|$)",
+        texte,
+        flags=re.IGNORECASE,
+    )
+    bloc_saison = m_saison.group(1)[:600] if m_saison else ""
+
+    m_comm = re.search(
+        r"\b(\d{1,4})\s+foyers?\s+en\s+élevages?\s+commerciaux",
+        bloc_saison,
+        flags=re.IGNORECASE,
+    )
+    m_bc = re.search(
+        r"\b(\d{1,4})\s+foyers?\s+en\s+basse-cour",
+        bloc_saison,
+        flags=re.IGNORECASE,
+    )
+    if m_comm:
+        info["foyers_commerciaux_saison"] = int(m_comm.group(1))
+    if m_bc:
+        info["foyers_basse_cour_saison"] = int(m_bc.group(1))
+
+    if m_comm and m_bc:
+        info["foyers_total_saison"] = int(m_comm.group(1)) + int(m_bc.group(1))
+    elif bloc_saison:
+        m_tot = re.search(
+            r"\b(\d{1,4}|aucun|zéro|zero|un|une|deux|trois|quatre|cinq|six|sept|"
+            r"huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|dix-sept|"
+            r"dix-huit|dix-neuf|vingt)\s+foyers?\s+d['’]IAHP",
+            bloc_saison,
+            flags=re.IGNORECASE,
+        )
+        if m_tot:
+            tok = m_tot.group(1).lower()
+            info["foyers_total_saison"] = int(tok) if tok.isdigit() else _MOTS_NOMBRES_FR[tok]
+
+    if "niveau_risque" not in info and "foyers_total_saison" not in info:
+        raise ValueError("Indicateurs IAHP introuvables sur agriculture.gouv.fr.")
+
+    return {"source": "agriculture_fr", "statut": "ok", "france_agriculture": info}
+
+
+def collecter_agriculture_fr() -> dict[str, Any]:
+    """Collecte le niveau de risque IAHP et les foyers de la saison en cours en France."""
+    return parser_html_agriculture_fr(_requete_http_texte(URL_AGRICULTURE_FR))
 
 
 def collecter_europepmc() -> dict[str, Any]:
@@ -350,27 +700,97 @@ def actualiser(
     journal_collecte: list[dict[str, str]] = []
 
     if en_ligne:
+        veille = donnees.setdefault("veille_automatisee", {})
+        cas_us_actualise_par_cdc = False
+
         for nom, fn in (
             ("cdc", collecter_cdc),
+            ("chp_hk", collecter_chp_hk),
+            ("fao", collecter_fao_empresi),
+            ("agriculture_fr", collecter_agriculture_fr),
             ("europepmc", collecter_europepmc),
             ("ecdc", collecter_ecdc),
         ):
             try:
                 res = fn()
                 journal_collecte.append({"source": nom, "statut": "ok"})
-                for cle in (
-                    "cas_us_2024_2026",
-                    "publications_europepmc_2024_2026",
-                ):
-                    if cle in res:
-                        donnees["indicateurs"][cle] = res[cle]
-                if "statut_interhumain" in res:
-                    donnees["statut_interhumain"] = res["statut_interhumain"]
+                ind = donnees["indicateurs"]
+
+                if nom == "cdc":
+                    if "cas_us_2024_2026" in res and int(res["cas_us_2024_2026"]) >= int(ind["cas_us_2024_2026"]):
+                        ind["cas_us_2024_2026"] = int(res["cas_us_2024_2026"])
+                        cas_us_actualise_par_cdc = True
+                    if "statut_interhumain" in res:
+                        donnees["statut_interhumain"] = res["statut_interhumain"]
+
+                elif nom == "chp_hk":
+                    cas_chp = int(res["cas_oms_cumules"])
+                    dec_chp = int(res["deces_oms_cumules"])
+                    if cas_chp >= int(ind["cas_oms_cumules"]) and dec_chp >= int(ind["deces_oms_cumules"]):
+                        ind["cas_oms_cumules"] = cas_chp
+                        ind["deces_oms_cumules"] = dec_chp
+                    if (
+                        not cas_us_actualise_par_cdc
+                        and "cas_us_chp" in res
+                        and int(res["cas_us_chp"]) >= int(ind["cas_us_2024_2026"])
+                    ):
+                        ind["cas_us_2024_2026"] = int(res["cas_us_chp"])
+
+                    veille["chp_hk_bulletin"] = {
+                        "volume": res.get("volume"),
+                        "numero": res.get("numero"),
+                        "date_publication": res.get("date_publication"),
+                        "url": res.get("url"),
+                        "cas_cumules": cas_chp,
+                        "deces_cumules": dec_chp,
+                        "cfr_pct": res.get("cfr_oms_pct"),
+                    }
+                    reperes = donnees.get("reperes_epizootie_fiabilises")
+                    if isinstance(reperes, dict) and isinstance(reperes.get("bilan_humain_annuel"), dict):
+                        bh = reperes["bilan_humain_annuel"]
+                        if res.get("url"):
+                            bh["url"] = res["url"]
+                        if res.get("volume") and res.get("numero"):
+                            pub_str = f" ({res['date_publication']})" if res.get("date_publication") else ""
+                            bh["source"] = (
+                                f"CHP Hong Kong, Avian Influenza Report Vol. {res['volume']} "
+                                f"N°{res['numero']}{pub_str}"
+                            )
+                        for k_yr, v_yr in (res.get("annees_recentes") or {}).items():
+                            bh[k_yr] = v_yr
+
+                elif nom == "fao" and "fao_empresi_30j" in res:
+                    veille["fao_empresi_30j"] = res["fao_empresi_30j"]
+
+                elif nom == "agriculture_fr" and "france_agriculture" in res:
+                    veille["france_agriculture"] = res["france_agriculture"]
+
+                elif nom == "europepmc" and "publications_europepmc_2024_2026" in res:
+                    ind["publications_europepmc_2024_2026"] = int(res["publications_europepmc_2024_2026"])
+
+                elif nom == "ecdc" and "date_ecdc" in res:
+                    veille["ecdc_derniere_date"] = res["date_ecdc"]
+
+                ids_maj = {nom}
+                if nom == "chp_hk":
+                    ids_maj.add("oms")
+                elif nom == "fao":
+                    ids_maj.add("woah_wahis")
+
                 for src in donnees.get("sources", []):
-                    if src.get("id") == nom:
+                    if src.get("id") in ids_maj:
                         src["date_verif"] = date_jour
                         src["statut"] = "actualise"
-            except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+                        if nom == "chp_hk" and src.get("id") == "chp_hk" and res.get("url"):
+                            src["url"] = res["url"]
+            except (
+                urllib.error.URLError,
+                TimeoutError,
+                ValueError,
+                OSError,
+                RuntimeError,
+                ImportError,
+            ) as exc:
                 journal_collecte.append({"source": nom, "statut": f"echec: {type(exc).__name__}"})
                 for src in donnees.get("sources", []):
                     if src.get("id") == nom:

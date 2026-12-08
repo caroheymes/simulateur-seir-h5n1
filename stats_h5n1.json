@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08T21:13:32Z",
+  "updated_at": "2026-12-08T21:47:39Z",
   "date_coupure": "2026-12-08",
   "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
   "indicateurs": {
@@ -13,7 +13,7 @@
     "fermes_laitieres_us": 1238,
     "etats_laitiers_us": 22,
     "r0_humain_median": 0.046,
-    "publications_europepmc_2024_2026": null
+    "publications_europepmc_2024_2026": 7563
   },
   "sources": [
     {
@@ -24,7 +24,7 @@
       "date_verif": "2026-12-08",
       "type_donnee": "Données officielles observées",
       "utilite": "Consolide les 1 011 cas humains confirmés et 480 décès (CFR 47,5 %) notifiés entre 2003 et le 5 décembre 2026 (OMS, NHC et autorités nationales).",
-      "statut": "reference"
+      "statut": "actualise"
     },
     {
       "id": "cdc",
@@ -34,7 +34,7 @@
       "date_verif": "2026-12-08",
       "type_donnee": "Données officielles observées",
       "utilite": "Suit la propagation active dans les élevages laitiers américains (1 238 fermes, 22 États) et les 76 cas humains américains (2 décès A(H5N1) et 1 décès A(H5N5), soit 3 décès A(H5)).",
-      "statut": "reference"
+      "statut": "actualise"
     },
     {
       "id": "ecdc",
@@ -44,17 +44,17 @@
       "date_verif": "2026-12-08",
       "type_donnee": "Protocole et surveillance officiels",
       "utilite": "Confirme l'absence de contagion soutenue entre humains pour H5N1 et fixe la positivité virologique (>= 10 %) pour éviter les fausses alertes syndromiques.",
-      "statut": "reference"
+      "statut": "actualise"
     },
     {
       "id": "fao",
-      "label": "FAO: foyers animaux mondiaux et couloirs migratoires",
-      "url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+      "label": "FAO EMPRES-i+: foyers animaux mondiaux (API ouverte CC BY 4.0) et couloirs migratoires",
+      "url": "https://data.apps.fao.org/catalog/iso/4849cca2-a2bf-4f1a-8348-ea01a692ff30",
       "periode": "2024-2026",
       "date_verif": "2026-12-08",
       "type_donnee": "Veille vétérinaire officielle",
-      "utilite": "Documente les grands bassins avicoles et axes migratoires qui structurent la carte exploratoire de diffusion.",
-      "statut": "reference"
+      "utilite": "Agrège en CSV public les notifications WOAH WAHIS (foyers domestiques et faune sauvage sur 30 jours glissants) et documente les couloirs migratoires.",
+      "statut": "actualise"
     },
     {
       "id": "biggerstaff2014",
@@ -124,7 +124,7 @@
       "date_verif": "2026-12-08",
       "type_donnee": "API bibliographique publique",
       "utilite": "Suit le volume des publications scientifiques récentes sur la grippe aviaire lors des actualisations hebdomadaires.",
-      "statut": "reference"
+      "statut": "actualise"
     },
     {
       "id": "chp_hk",
@@ -134,7 +134,7 @@
       "date_verif": "2026-12-08",
       "type_donnee": "Données officielles observées",
       "utilite": "Actualise le cumul mondial A(H5N1) (1 011 cas, 480 décès, dont 17 cas et 3 décès en 2026), les bilans H5N6/H7N9/H9N2 et confirme 0 foyer d'élevage avicole à Hong Kong sur 2020-2026.",
-      "statut": "reference"
+      "statut": "actualise"
     },
     {
       "id": "woah_wahis",
@@ -144,7 +144,7 @@
       "date_verif": "2026-12-08",
       "type_donnee": "Veille vétérinaire officielle",
       "utilite": "Référentiel mondial des foyers animaux notifiés: 1 660 foyers volailles et 7 860 foyers en faune sauvage (61 pays) sur la saison 2025-2026 (quadruplement en faune sauvage).",
-      "statut": "reference"
+      "statut": "actualise"
     },
     {
       "id": "usda_efsa_maff_dgal",
@@ -205,6 +205,16 @@
       "type_donnee": "Études primaires (comité de lecture)",
       "utilite": "Documentent des cas chez des chats strictement d'intérieur de foyers laitiers (Michigan, B3.13) et la survie de 2/4 chats à Tulare (Californie) sous oseltamivir 15 mg q12h pendant 10 jours.",
       "statut": "reference"
+    },
+    {
+      "id": "agriculture_fr",
+      "label": "Ministère de l'Agriculture (DGAL France): niveau de risque IAHP et foyers saisonniers",
+      "url": "https://agriculture.gouv.fr/influenza-aviaire-la-situation-en-france",
+      "periode": "Saisons 2025-2026 et 2026-2027",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Veille vétérinaire officielle",
+      "utilite": "Suit automatiquement le niveau de risque national en France (élevé, modéré ou négligeable) et le décompte des foyers commerciaux et basses-cours de la saison en cours.",
+      "statut": "actualise"
     }
   ],
   "scenarios": [
@@ -2135,7 +2145,7 @@
   "reperes_epizootie_fiabilises": {
     "date_audit": "2026-12-08",
     "bilan_humain_annuel": {
-      "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°49 (8 déc. 2026, arrêt au 5 déc. 2026)",
+      "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°49 (December 8, 2026)",
       "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
       "annee_2024": {
         "cas": 81,
@@ -2253,5 +2263,40 @@
         "synthese": "Attribue des morts en 2020-2022 avant l'arrivée du virus (USA, Canada, Pérou, Chili, Argentine, Brésil, Géorgie du Sud), contredit CHP HK (175 vs 15) et inverse la hausse WOAH 2025-2026 (7 860 foyers)."
       }
     ]
+  },
+  "veille_automatisee": {
+    "chp_hk_bulletin": {
+      "volume": 22,
+      "numero": 49,
+      "date_publication": "December 8, 2026",
+      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
+      "cas_cumules": 1011,
+      "deces_cumules": 480,
+      "cfr_pct": 47.5
+    },
+    "fao_empresi_30j": {
+      "source": "FAO EMPRES-i+ (API publique CSV agrégeant WOAH WAHIS, CC BY 4.0)",
+      "url": "https://data.apps.fao.org/catalog/iso/4849cca2-a2bf-4f1a-8348-ea01a692ff30",
+      "fenetre_debut": "2026-11-08",
+      "fenetre_fin": "2026-12-08",
+      "foyers_total": 331,
+      "foyers_domestiques": 108,
+      "foyers_faune_sauvage": 221,
+      "foyers_captifs": 1,
+      "pays_touches": 31,
+      "derniere_observation": "2026-12-07",
+      "tronque_limite_1000": false
+    },
+    "france_agriculture": {
+      "source": "Ministère de l'Agriculture (DGAL France)",
+      "url": "https://agriculture.gouv.fr/influenza-aviaire-la-situation-en-france",
+      "date_maj": "04 décembre 2026",
+      "niveau_risque": "élevé",
+      "depuis_le": "20 novembre 2026",
+      "foyers_commerciaux_saison": 4,
+      "foyers_basse_cour_saison": 5,
+      "foyers_total_saison": 9
+    },
+    "ecdc_derniere_date": "2026-11-10"
   }
 }

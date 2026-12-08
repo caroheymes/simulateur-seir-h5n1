@@ -49,9 +49,9 @@ Le tableau suivant répertorie tous les fichiers du dépôt et leur rôle techni
 
 Le workflow `.github/workflows/refresh-stats.yml` démarre automatiquement chaque lundi vers 07h00 UTC (08h00 en hiver et 09h00 en été à Paris). Il exécute `actualiser_stats.py`, contrôle les 36 tests pytest, enregistre le nouveau `stats_h5n1.json` sur `main` puis redéploie la page GitHub Pages.
 
-La collecte en ligne interroge trois sources publiques stables. Elle extrait les cas américains et le statut interhumain sur le CDC, les publications sur Europe PMC et la date de veille sur l'ECDC. Le script recalcule les taux CFR et revalide chaque scénario et chaque territoire avec SciPy. Si une source ne répond pas sous 12 secondes, le script conserve la valeur précédente sans interrompre la publication.
+La collecte en ligne interroge six sources publiques officielles. Elle extrait les cas américains et le statut interhumain sur le CDC, le cumul humain mondial A(H5N1) et le détail 2024-2026 depuis le dernier PDF hebdomadaire du CHP de Hong Kong (via `pypdf`), les foyers animaux mondiaux des 30 derniers jours sur l'API CSV ouverte FAO EMPRES-i+ (agrégeant WOAH WAHIS, licence CC BY 4.0), le niveau de risque IAHP et les foyers saisonniers sur le site du Ministère de l'Agriculture français, les publications sur Europe PMC et la date de veille sur l'ECDC. Le script applique un garde-fou de monotonie sur les cumuls, recalcule les taux CFR et revalide chaque scénario et chaque territoire avec SciPy. Si une source ne répond pas, le script conserve la valeur précédente sans interrompre la publication.
 
-Plusieurs indicateurs restent sur leur dernière valeur validée sans mise à jour manuelle. Cette limite concerne le bilan cumulé OMS (diffusé en PDF), les fermes laitières USDA, les décès américains et la médiane `R_0` humain. Elle concerne aussi la liste géographique des foyers (`carte_foyers`).
+Quatre paramètres restent sur leur dernière valeur validée sans mise à jour manuelle: les fermes laitières USDA, la ventilation américaine entre décès A(H5N1) et A(H5N5), la médiane `R_0` humain et la liste géographique des foyers (`carte_foyers`).
 
 REMARQUE: GitHub suspend automatiquement les tâches planifiées `cron` après 60 jours consécutifs sans activité manuelle sur le dépôt. Un bouton dans l'onglet `Actions` permet de réactiver la planification en un clic.
 

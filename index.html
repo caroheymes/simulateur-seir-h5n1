@@ -2301,6 +2301,42 @@
       line-height: 1.48;
     }
 
+    .live-feeds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .live-feed-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--color-r);
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    .live-feed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-size: 0.8rem;
+    }
+
+    .live-feed-meta {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
     .epizootic-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2389,6 +2425,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .nature-grid,
+      .live-feeds-grid,
       .epizootic-grid {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -3180,6 +3217,7 @@
 
             <h3 class="epizootic-heading">Repères épizootiques fiabilisés (volailles, faune sauvage et interface féline)</h3>
             <p class="epizootic-note" id="epizooticHumanNote"></p>
+            <div class="live-feeds-grid" id="liveFeedsGrid" aria-label="Flux hebdomadaires automatisés"></div>
             <div class="epizootic-grid" id="epizooticCardsGrid"></div>
 
             <div class="sources-table-wrap">
@@ -5346,7 +5384,7 @@
     // === Jeux d'hypothèses pré-calibrés et indicateurs de repli ===
     const DEFAULT_STATS_PAYLOAD = {
       "schema_version": "1.0",
-      "updated_at": "2026-12-08T21:13:32Z",
+      "updated_at": "2026-12-08T21:47:39Z",
       "date_coupure": "2026-12-08",
       "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
       "indicateurs": {
@@ -5359,7 +5397,7 @@
         "fermes_laitieres_us": 1238,
         "etats_laitiers_us": 22,
         "r0_humain_median": 0.046,
-        "publications_europepmc_2024_2026": null
+        "publications_europepmc_2024_2026": 7563
       },
       "sources": [
         {
@@ -5370,7 +5408,7 @@
           "date_verif": "2026-12-08",
           "type_donnee": "Données officielles observées",
           "utilite": "Consolide les 1 011 cas humains confirmés et 480 décès (CFR 47,5 %) notifiés entre 2003 et le 5 décembre 2026 (OMS, NHC et autorités nationales).",
-          "statut": "reference"
+          "statut": "actualise"
         },
         {
           "id": "cdc",
@@ -5380,7 +5418,7 @@
           "date_verif": "2026-12-08",
           "type_donnee": "Données officielles observées",
           "utilite": "Suit la propagation active dans les élevages laitiers américains (1 238 fermes, 22 États) et les 76 cas humains américains (2 décès A(H5N1) et 1 décès A(H5N5), soit 3 décès A(H5)).",
-          "statut": "reference"
+          "statut": "actualise"
         },
         {
           "id": "ecdc",
@@ -5390,17 +5428,17 @@
           "date_verif": "2026-12-08",
           "type_donnee": "Protocole et surveillance officiels",
           "utilite": "Confirme l'absence de contagion soutenue entre humains pour H5N1 et fixe la positivité virologique (>= 10 %) pour éviter les fausses alertes syndromiques.",
-          "statut": "reference"
+          "statut": "actualise"
         },
         {
           "id": "fao",
-          "label": "FAO: foyers animaux mondiaux et couloirs migratoires",
-          "url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+          "label": "FAO EMPRES-i+: foyers animaux mondiaux (API ouverte CC BY 4.0) et couloirs migratoires",
+          "url": "https://data.apps.fao.org/catalog/iso/4849cca2-a2bf-4f1a-8348-ea01a692ff30",
           "periode": "2024-2026",
           "date_verif": "2026-12-08",
           "type_donnee": "Veille vétérinaire officielle",
-          "utilite": "Documente les grands bassins avicoles et axes migratoires qui structurent la carte exploratoire de diffusion.",
-          "statut": "reference"
+          "utilite": "Agrège en CSV public les notifications WOAH WAHIS (foyers domestiques et faune sauvage sur 30 jours glissants) et documente les couloirs migratoires.",
+          "statut": "actualise"
         },
         {
           "id": "biggerstaff2014",
@@ -5470,7 +5508,7 @@
           "date_verif": "2026-12-08",
           "type_donnee": "API bibliographique publique",
           "utilite": "Suit le volume des publications scientifiques récentes sur la grippe aviaire lors des actualisations hebdomadaires.",
-          "statut": "reference"
+          "statut": "actualise"
         },
         {
           "id": "chp_hk",
@@ -5480,7 +5518,7 @@
           "date_verif": "2026-12-08",
           "type_donnee": "Données officielles observées",
           "utilite": "Actualise le cumul mondial A(H5N1) (1 011 cas, 480 décès, dont 17 cas et 3 décès en 2026), les bilans H5N6/H7N9/H9N2 et confirme 0 foyer d'élevage avicole à Hong Kong sur 2020-2026.",
-          "statut": "reference"
+          "statut": "actualise"
         },
         {
           "id": "woah_wahis",
@@ -5490,7 +5528,7 @@
           "date_verif": "2026-12-08",
           "type_donnee": "Veille vétérinaire officielle",
           "utilite": "Référentiel mondial des foyers animaux notifiés: 1 660 foyers volailles et 7 860 foyers en faune sauvage (61 pays) sur la saison 2025-2026 (quadruplement en faune sauvage).",
-          "statut": "reference"
+          "statut": "actualise"
         },
         {
           "id": "usda_efsa_maff_dgal",
@@ -5551,12 +5589,22 @@
           "type_donnee": "Études primaires (comité de lecture)",
           "utilite": "Documentent des cas chez des chats strictement d'intérieur de foyers laitiers (Michigan, B3.13) et la survie de 2/4 chats à Tulare (Californie) sous oseltamivir 15 mg q12h pendant 10 jours.",
           "statut": "reference"
+        },
+        {
+          "id": "agriculture_fr",
+          "label": "Ministère de l'Agriculture (DGAL France): niveau de risque IAHP et foyers saisonniers",
+          "url": "https://agriculture.gouv.fr/influenza-aviaire-la-situation-en-france",
+          "periode": "Saisons 2025-2026 et 2026-2027",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Veille vétérinaire officielle",
+          "utilite": "Suit automatiquement le niveau de risque national en France (élevé, modéré ou négligeable) et le décompte des foyers commerciaux et basses-cours de la saison en cours.",
+          "statut": "actualise"
         }
       ],
       "reperes_epizootie_fiabilises": {
         "date_audit": "2026-12-08",
         "bilan_humain_annuel": {
-          "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°49 (8 déc. 2026, arrêt au 5 déc. 2026)",
+          "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°49 (December 8, 2026)",
           "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
           "annee_2024": {
             "cas": 81,
@@ -5674,6 +5722,41 @@
             "synthese": "Attribue des morts en 2020-2022 avant l'arrivée du virus (USA, Canada, Pérou, Chili, Argentine, Brésil, Géorgie du Sud), contredit CHP HK (175 vs 15) et inverse la hausse WOAH 2025-2026 (7 860 foyers)."
           }
         ]
+      },
+      "veille_automatisee": {
+        "chp_hk_bulletin": {
+          "volume": 22,
+          "numero": 49,
+          "date_publication": "December 8, 2026",
+          "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
+          "cas_cumules": 1011,
+          "deces_cumules": 480,
+          "cfr_pct": 47.5
+        },
+        "fao_empresi_30j": {
+          "source": "FAO EMPRES-i+ (API publique CSV agrégeant WOAH WAHIS, CC BY 4.0)",
+          "url": "https://data.apps.fao.org/catalog/iso/4849cca2-a2bf-4f1a-8348-ea01a692ff30",
+          "fenetre_debut": "2026-11-08",
+          "fenetre_fin": "2026-12-08",
+          "foyers_total": 331,
+          "foyers_domestiques": 108,
+          "foyers_faune_sauvage": 221,
+          "foyers_captifs": 1,
+          "pays_touches": 31,
+          "derniere_observation": "2026-12-07",
+          "tronque_limite_1000": false
+        },
+        "france_agriculture": {
+          "source": "Ministère de l'Agriculture (DGAL France)",
+          "url": "https://agriculture.gouv.fr/influenza-aviaire-la-situation-en-france",
+          "date_maj": "04 décembre 2026",
+          "niveau_risque": "élevé",
+          "depuis_le": "20 novembre 2026",
+          "foyers_commerciaux_saison": 4,
+          "foyers_basse_cour_saison": 5,
+          "foyers_total_saison": 9
+        },
+        "ecdc_derniere_date": "2026-11-10"
       }
     };
 
@@ -7455,6 +7538,59 @@
           `${fmtNum(a25.cas, 0)} cas / ${fmtNum(a25.deces, 0)} décès en 2025 (${fmtNum(a25.cfr_pct, 1)} %) et ` +
           `${fmtNum(a26.cas, 0)} cas / ${fmtNum(a26.deces, 0)} décès en 2026 (${fmtNum(a26.cfr_pct, 1)} %). ` +
           `${escapeHtml(bh.note_us_deces || "")}`;
+      }
+
+      const liveGrid = document.getElementById("liveFeedsGrid");
+      const veille =
+        (payload && payload.veille_automatisee) ||
+        DEFAULT_STATS_PAYLOAD.veille_automatisee;
+      if (liveGrid && veille && typeof veille === "object") {
+        const cardsHtml = [];
+        const chp = veille.chp_hk_bulletin;
+        if (chp && typeof chp === "object") {
+          const chpUrl = safeHttpUrl(chp.url);
+          const chpLink = chpUrl
+            ? `<a class="source-link" href="${escapeHtml(chpUrl)}" target="_blank" rel="noopener noreferrer">Bulletin Vol. ${escapeHtml(String(chp.volume || "-"))} N°${escapeHtml(String(chp.numero || "-"))}</a>`
+            : `Vol. ${escapeHtml(String(chp.volume || "-"))} N°${escapeHtml(String(chp.numero || "-"))}`;
+          cardsHtml.push(`<article class="live-feed-card">
+            <div class="live-feed-head"><span>Cumul humain (CHP Hong Kong)</span><span class="badge badge-safe">Auto</span></div>
+            <div>${fmtNum(chp.cas_cumules, 0)} cas / ${fmtNum(chp.deces_cumules, 0)} décès (CFR ${fmtNum(chp.cfr_pct, 1)} %)</div>
+            <div class="live-feed-meta">${chpLink}${chp.date_publication ? " (" + escapeHtml(chp.date_publication) + ")" : ""}</div>
+          </article>`);
+        }
+        const fao = veille.fao_empresi_30j;
+        if (fao && typeof fao === "object") {
+          const faoUrl = safeHttpUrl(fao.url);
+          const faoLink = faoUrl
+            ? `<a class="source-link" href="${escapeHtml(faoUrl)}" target="_blank" rel="noopener noreferrer">FAO EMPRES-i+ (CC BY 4.0)</a>`
+            : "FAO EMPRES-i+";
+          const truncNote = fao.tronque_limite_1000 ? " (plafond 1 000 atteint)" : "";
+          cardsHtml.push(`<article class="live-feed-card">
+            <div class="live-feed-head"><span>Foyers animaux 30 j (FAO / WOAH)</span><span class="badge badge-safe">Auto</span></div>
+            <div>${fmtNum(fao.foyers_total, 0)} foyers dans ${fmtNum(fao.pays_touches, 0)} pays (${fmtNum(fao.foyers_domestiques, 0)} domestiques, ${fmtNum(fao.foyers_faune_sauvage, 0)} faune sauvage)${truncNote}</div>
+            <div class="live-feed-meta">${faoLink}${fao.derniere_observation ? " | dernière obs. " + escapeHtml(fao.derniere_observation) : ""}</div>
+          </article>`);
+        }
+        const fr = veille.france_agriculture;
+        if (fr && typeof fr === "object") {
+          const frUrl = safeHttpUrl(fr.url);
+          const frLink = frUrl
+            ? `<a class="source-link" href="${escapeHtml(frUrl)}" target="_blank" rel="noopener noreferrer">agriculture.gouv.fr</a>`
+            : "agriculture.gouv.fr";
+          const risqueTxt = fr.niveau_risque ? String(fr.niveau_risque) : "-";
+          const rBadge = risqueTxt.includes("élevé") ? "badge-danger" : risqueTxt.includes("modéré") ? "badge-warn" : "badge-safe";
+          const detailFoyers =
+            Number.isFinite(fr.foyers_commerciaux_saison) && Number.isFinite(fr.foyers_basse_cour_saison)
+              ? `${fmtNum(fr.foyers_total_saison, 0)} foyers saison (${fmtNum(fr.foyers_commerciaux_saison, 0)} élevages, ${fmtNum(fr.foyers_basse_cour_saison, 0)} basses-cours)`
+              : `${fmtNum(fr.foyers_total_saison, 0)} foyers saison en cours`;
+          cardsHtml.push(`<article class="live-feed-card">
+            <div class="live-feed-head"><span>France (DGAL)</span><span class="badge ${rBadge}">Risque ${escapeHtml(risqueTxt)}</span></div>
+            <div>${detailFoyers}${fr.depuis_le ? " | risque " + escapeHtml(risqueTxt) + " depuis le " + escapeHtml(fr.depuis_le) : ""}</div>
+            <div class="live-feed-meta">${frLink}${fr.date_maj ? " (maj " + escapeHtml(fr.date_maj) + ")" : ""}</div>
+          </article>`);
+        }
+        liveGrid.innerHTML = cardsHtml.join("");
+        liveGrid.hidden = cardsHtml.length === 0;
       }
 
       const gridEl = document.getElementById("epizooticCardsGrid");
