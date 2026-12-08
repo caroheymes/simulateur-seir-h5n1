@@ -2283,6 +2283,100 @@
       text-wrap: pretty;
     }
 
+    .epizootic-heading {
+      margin: 4px 0 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .epizootic-note {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-inset);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    .epizootic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .epizootic-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .epizootic-card h4 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .epizootic-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+      line-height: 1.44;
+    }
+
+    .epizootic-source {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .audit-details {
+      margin-bottom: 18px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-inset);
+    }
+
+    .audit-details summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .audit-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .audit-details-body {
+      padding: 0 12px 12px;
+    }
+
+    .audit-details-body .sources-table-wrap {
+      margin-bottom: 0;
+    }
+
     /* Responsive */
     @media (max-width: 1240px) {
       .kpi-grid {
@@ -2294,7 +2388,8 @@
       .provenance-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .nature-grid {
+      .nature-grid,
+      .epizootic-grid {
         grid-template-columns: minmax(0, 1fr);
       }
       .surv-kpi-grid {
@@ -2389,7 +2484,7 @@
     <section class="surveillance-strip" aria-label="Chiffres officiels observés sur la grippe aviaire H5N1">
       <div class="surveillance-metrics" id="surveillanceMetrics">
         <span class="badge badge-safe">Données officielles observées (H5N1)</span>
-        <span>OMS (2003-2026): <strong id="statOms">-</strong></span>
+        <span>OMS / CHP (2003-2026): <strong id="statOms">-</strong></span>
         <span>États-Unis (2024-2026): <strong id="statUs">-</strong></span>
         <span>Élevages laitiers US: <strong id="statFarms">-</strong></span>
         <span>Contagion entre humains (R<sub>0</sub> médian): <strong id="statR0Human">-</strong></span>
@@ -3071,7 +3166,7 @@
             <div class="nature-grid">
               <article class="nature-card nature-obs">
                 <h3>1. Données officielles observées</h3>
-                <p>Le bandeau supérieur sur la grippe aviaire H5N1 reprend les comptages officiels publiés par l'OMS (depuis 2003), le CDC, l'USDA et l'ECDC (2024-2026). Ce sont des cas et des élevages réellement recensés, pas des projections.</p>
+                <p>Le bandeau supérieur sur la grippe aviaire H5N1 reprend les comptages officiels consolidés par l'OMS, le CHP de Hong Kong (au 5 décembre 2026), le CDC, l'USDA, l'ECDC, l'EFSA et la WOAH. Ce sont des cas et des foyers réellement recensés, pas des projections.</p>
               </article>
               <article class="nature-card nature-sim">
                 <h3>2. Simulations mathématiques calibrées</h3>
@@ -3082,6 +3177,10 @@
                 <p>Les paliers d'intensité européens (MEM corrigé) et le feu tricolore français (MASS) s'appuient sur 8 saisons hivernales de référence calibrées (2015-2023, hors hivers COVID 2020-2022) sur les ordres de grandeur du réseau Sentinelles.</p>
               </article>
             </div>
+
+            <h3 class="epizootic-heading">Repères épizootiques fiabilisés (volailles, faune sauvage et interface féline)</h3>
+            <p class="epizootic-note" id="epizooticHumanNote"></p>
+            <div class="epizootic-grid" id="epizooticCardsGrid"></div>
 
             <div class="sources-table-wrap">
               <table class="sources-table" aria-label="Liste complète des sources scientifiques et officielles avec périodes et dates de vérification">
@@ -3098,6 +3197,27 @@
               </table>
             </div>
 
+            <details class="audit-details" id="sourcesAuditDetails">
+              <summary>
+                <span>Journal d'audit et de fiabilisation des sources complémentaires (9 pièces vérifiées le 8 décembre 2026)</span>
+                <span class="badge badge-neutral" id="sourcesAuditSummaryBadge">Afficher le détail</span>
+              </summary>
+              <div class="audit-details-body">
+                <div class="sources-table-wrap">
+                  <table class="sources-table" aria-label="Bilan d'audit des neuf pièces examinées lors de la fiabilisation">
+                    <thead>
+                      <tr>
+                        <th>Pièce auditée</th>
+                        <th>Verdict</th>
+                        <th>Motif d'audit et correction appliquée</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sourcesAuditTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
             <h3 class="glossary-heading">Glossaire express (5 notions utiles sans jargon médical)</h3>
             <div class="glossary-grid">
               <article class="glossary-card">
@@ -3110,7 +3230,7 @@
               </article>
               <article class="glossary-card">
                 <h4 class="glossary-term">Létalité (CFR)</h4>
-                <p class="glossary-def">Part des malades confirmés qui décèdent. Sur H5N1, elle atteint 48 % dans le bilan historique mondial OMS (centré sur des cas hospitalisés graves), mais 2,6 % sur les cas récents détectés tôt aux États-Unis.</p>
+                <p class="glossary-def">Part des malades confirmés qui décèdent. Sur H5N1, elle atteint 47,5 % dans le bilan historique mondial OMS/CHP au 5 décembre 2026 (480 décès pour 1 011 cas), mais 2,6 % sur les cas récents détectés tôt aux États-Unis (2 décès A(H5N1) sur 76 cas, plus 1 décès A(H5N5)).</p>
               </article>
               <article class="glossary-card">
                 <h4 class="glossary-term">Seuil MEM corrigé (Europe)</h4>
@@ -5225,134 +5345,336 @@
 
     // === Jeux d'hypothèses pré-calibrés et indicateurs de repli ===
     const DEFAULT_STATS_PAYLOAD = {
-      schema_version: "1.0",
-      updated_at: "2026-12-08T18:36:39Z",
-      date_coupure: "2026-12-08",
-      statut_interhumain: "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
-      indicateurs: {
-        cas_oms_cumules: 993,
-        deces_oms_cumules: 477,
-        cfr_oms_pct: 48.0,
-        cas_us_2024_2026: 76,
-        deces_us_2024_2026: 2,
-        cfr_us_estime_pct: 2.6,
-        fermes_laitieres_us: 1238,
-        etats_laitiers_us: 22,
-        r0_humain_median: 0.046,
-        publications_europepmc_2024_2026: null,
+      "schema_version": "1.0",
+      "updated_at": "2026-12-08T21:13:32Z",
+      "date_coupure": "2026-12-08",
+      "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
+      "indicateurs": {
+        "cas_oms_cumules": 1011,
+        "deces_oms_cumules": 480,
+        "cfr_oms_pct": 47.5,
+        "cas_us_2024_2026": 76,
+        "deces_us_2024_2026": 2,
+        "cfr_us_estime_pct": 2.6,
+        "fermes_laitieres_us": 1238,
+        "etats_laitiers_us": 22,
+        "r0_humain_median": 0.046,
+        "publications_europepmc_2024_2026": null
       },
-      sources: [
+      "sources": [
         {
-          id: "oms",
-          label: "OMS: bilan humain mondial A(H5N1)",
-          url: "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
-          periode: "2003-2026",
-          date_verif: "2026-12-08",
-          type_donnee: "Données officielles observées",
-          utilite: "Mesure le nombre cumulé de cas humains confirmés et la gravité historique (létalité) de la grippe aviaire H5N1.",
-          statut: "reference",
+          "id": "oms",
+          "label": "OMS et CHP Hong Kong: bilan humain mondial consolidé A(H5N1)",
+          "url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
+          "periode": "2003-2026",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Données officielles observées",
+          "utilite": "Consolide les 1 011 cas humains confirmés et 480 décès (CFR 47,5 %) notifiés entre 2003 et le 5 décembre 2026 (OMS, NHC et autorités nationales).",
+          "statut": "reference"
         },
         {
-          id: "cdc",
-          label: "CDC et USDA: épizootie bovine et cas humains aux États-Unis",
-          url: "https://www.cdc.gov/bird-flu/situation-summary/index.html",
-          periode: "2024-2026",
-          date_verif: "2026-12-08",
-          type_donnee: "Données officielles observées",
-          utilite: "Suit la propagation active du virus H5N1 dans les élevages laitiers américains et les infections humaines liées à l'exposition animale.",
-          statut: "reference",
+          "id": "cdc",
+          "label": "CDC et USDA: épizootie bovine et cas humains aux États-Unis",
+          "url": "https://www.cdc.gov/bird-flu/situation-summary/index.html",
+          "periode": "2024-2026",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Données officielles observées",
+          "utilite": "Suit la propagation active dans les élevages laitiers américains (1 238 fermes, 22 États) et les 76 cas humains américains (2 décès A(H5N1) et 1 décès A(H5N5), soit 3 décès A(H5)).",
+          "statut": "reference"
         },
         {
-          id: "ecdc",
-          label: "ECDC: veille européenne grippe aviaire et seuil virologique 10 %",
-          url: "https://www.ecdc.europa.eu/sites/default/files/documents/Operational-considerations-respiratory-virus-surveillance-in-Europe-July-2022.pdf",
-          periode: "2022-2026",
-          date_verif: "2026-12-08",
-          type_donnee: "Protocole et surveillance officiels",
-          utilite: "Confirme l'absence de contagion soutenue entre humains pour H5N1 et fixe la positivité virologique (>= 10 %) pour éviter les fausses alertes syndromiques.",
-          statut: "reference",
+          "id": "ecdc",
+          "label": "ECDC: veille européenne grippe aviaire et seuil virologique 10 %",
+          "url": "https://www.ecdc.europa.eu/sites/default/files/documents/Operational-considerations-respiratory-virus-surveillance-in-Europe-July-2022.pdf",
+          "periode": "2022-2026",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Protocole et surveillance officiels",
+          "utilite": "Confirme l'absence de contagion soutenue entre humains pour H5N1 et fixe la positivité virologique (>= 10 %) pour éviter les fausses alertes syndromiques.",
+          "statut": "reference"
         },
         {
-          id: "fao",
-          label: "FAO: foyers animaux mondiaux et couloirs migratoires",
-          url: "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
-          periode: "2024-2026",
-          date_verif: "2026-12-08",
-          type_donnee: "Veille vétérinaire officielle",
-          utilite: "Documente les grands bassins avicoles et axes migratoires qui structurent la carte exploratoire de diffusion.",
-          statut: "reference",
+          "id": "fao",
+          "label": "FAO: foyers animaux mondiaux et couloirs migratoires",
+          "url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+          "periode": "2024-2026",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Veille vétérinaire officielle",
+          "utilite": "Documente les grands bassins avicoles et axes migratoires qui structurent la carte exploratoire de diffusion.",
+          "statut": "reference"
         },
         {
-          id: "biggerstaff2014",
-          label: "Biggerstaff et al. (2014), BMC Infectious Diseases (111 études)",
-          url: "https://doi.org/10.1186/1471-2334-14-480",
-          periode: "1918-2014",
-          date_verif: "2026-12-08",
-          type_donnee: "Revue systématique (comité de lecture)",
-          utilite: "Fixe les valeurs de référence mondiales de contagiosité (R) pour la grippe saisonnière (1,27-1,28) et les pandémies de 2009 (1,46) et 1918 (1,80).",
-          statut: "reference",
+          "id": "biggerstaff2014",
+          "label": "Biggerstaff et al. (2014), BMC Infectious Diseases (111 études)",
+          "url": "https://doi.org/10.1186/1471-2334-14-480",
+          "periode": "1918-2014",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Revue systématique (comité de lecture)",
+          "utilite": "Fixe les valeurs de référence mondiales de contagiosité (R) pour la grippe saisonnière (1,27-1,28) et les pandémies de 2009 (1,46) et 1918 (1,80).",
+          "statut": "reference"
         },
         {
-          id: "yang2020_mills2004",
-          label: "Yang et al. (2020), PLoS Comput Biol; Mills et al. (2004), Nature; Fraser et al. (2009), Science",
-          url: "https://doi.org/10.1371/journal.pcbi.1007989",
-          periode: "1918, 2009, 1998-2018",
-          date_verif: "2026-12-08",
-          type_donnee: "Études primaires (comité de lecture)",
-          utilite: "Calibrent la contagiosité intrinsèque par sous-type (H3N2, H1N1), l'incubation (1,4 à 1,9 j) et la durée contagieuse (2,8 à 4,1 j) des scénarios H6 à H8.",
-          statut: "reference",
+          "id": "yang2020_mills2004",
+          "label": "Yang et al. (2020), PLoS Comput Biol; Mills et al. (2004), Nature; Fraser et al. (2009), Science",
+          "url": "https://doi.org/10.1371/journal.pcbi.1007989",
+          "periode": "1918, 2009, 1998-2018",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Études primaires (comité de lecture)",
+          "utilite": "Calibrent la contagiosité intrinsèque par sous-type (H3N2, H1N1), l'incubation (1,4 à 1,9 j) et la durée contagieuse (2,8 à 4,1 j) des scénarios H6 à H8.",
+          "statut": "reference"
         },
         {
-          id: "loeb2010_polymod",
-          label: "Loeb et al. (2010), JAMA; Mossong et al. (2008), PLoS Medicine (POLYMOD)",
-          url: "https://doi.org/10.1001/jama.2010.250",
-          periode: "2005-2010",
-          date_verif: "2026-12-08",
-          type_donnee: "Essai randomisé et enquête de contacts",
-          utilite: "Fournissent les contacts par âge entre enfants, adultes et seniors ainsi que la preuve de protection indirecte de la vaccination pédiatrique (H9).",
-          statut: "reference",
+          "id": "loeb2010_polymod",
+          "label": "Loeb et al. (2010), JAMA; Mossong et al. (2008), PLoS Medicine (POLYMOD)",
+          "url": "https://doi.org/10.1001/jama.2010.250",
+          "periode": "2005-2010",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Essai randomisé et enquête de contacts",
+          "utilite": "Fournissent les contacts par âge entre enfants, adultes et seniors ainsi que la preuve de protection indirecte de la vaccination pédiatrique (H9).",
+          "statut": "reference"
         },
         {
-          id: "bracher2024_vega2015",
-          label: "Bracher et Littek (2024/2025), JRSS-A; Vega et al. (2015), IORV (méthode MEM)",
-          url: "https://doi.org/10.1093/jrsssa/qnae116",
-          periode: "1986-2025",
-          date_verif: "2026-12-08",
-          type_donnee: "Audit statistique (comité de lecture)",
-          utilite: "Démontre le biais de surclassification de MEM par défaut (15 à 24 % classés très élevés au lieu de 2,5 %) et fonde la correction (n=1, log, Student).",
-          statut: "reference",
+          "id": "bracher2024_vega2015",
+          "label": "Bracher et Littek (2024/2025), JRSS-A; Vega et al. (2015), IORV (méthode MEM)",
+          "url": "https://doi.org/10.1093/jrsssa/qnae116",
+          "periode": "1986-2025",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Audit statistique (comité de lecture)",
+          "utilite": "Démontre le biais de surclassification de MEM par défaut (15 à 24 % classés très élevés au lieu de 2,5 %) et fonde la correction (n=1, log, Student).",
+          "statut": "reference"
         },
         {
-          id: "pelat2017_spf",
-          label: "Pelat et al. (2017), Eurosurveillance; Santé publique France (dispositif MASS)",
-          url: "https://doi.org/10.2807/1560-7917.ES.2017.22.32.30593",
-          periode: "2015-2025",
-          date_verif: "2026-12-08",
-          type_donnee: "Dispositif opérationnel français",
-          utilite: "Définit le feu tricolore officiel de Santé publique France croisant 3 réseaux (Sentinelles, SOS Médecins, OSCOUR) et 3 modèles statistiques (9 alarmes).",
-          statut: "reference",
+          "id": "pelat2017_spf",
+          "label": "Pelat et al. (2017), Eurosurveillance; Santé publique France (dispositif MASS)",
+          "url": "https://doi.org/10.2807/1560-7917.ES.2017.22.32.30593",
+          "periode": "2015-2025",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Dispositif opérationnel français",
+          "utilite": "Définit le feu tricolore officiel de Santé publique France croisant 3 réseaux (Sentinelles, SOS Médecins, OSCOUR) et 3 modèles statistiques (9 alarmes).",
+          "statut": "reference"
         },
         {
-          id: "furuya2016",
-          label: "Furuya-Kanamori et al. (2016), Emerg Infect Dis (55 études)",
-          url: "https://doi.org/10.3201/eid2206.151080",
-          periode: "Jusqu'à 2016",
-          date_verif: "2026-12-08",
-          type_donnee: "Méta-analyse (comité de lecture)",
-          utilite: "Explique pourquoi les médecins ne voient qu'une fraction des infections (19,1 % sans symptômes, 43,4 % formes bénignes non déclarées).",
-          statut: "reference",
+          "id": "furuya2016",
+          "label": "Furuya-Kanamori et al. (2016), Emerg Infect Dis (55 études)",
+          "url": "https://doi.org/10.3201/eid2206.151080",
+          "periode": "Jusqu'à 2016",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Méta-analyse (comité de lecture)",
+          "utilite": "Explique pourquoi les médecins ne voient qu'une fraction des infections (19,1 % sans symptômes, 43,4 % formes bénignes non déclarées).",
+          "statut": "reference"
         },
         {
-          id: "europepmc",
-          label: "Europe PMC: veille bibliographique H5N1",
-          url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
-          periode: "2024-2026",
-          date_verif: "2026-12-08",
-          type_donnee: "API bibliographique publique",
-          utilite: "Suit le volume des publications scientifiques récentes sur la grippe aviaire lors des actualisations hebdomadaires.",
-          statut: "reference",
+          "id": "europepmc",
+          "label": "Europe PMC: veille bibliographique H5N1",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "periode": "2024-2026",
+          "date_verif": "2026-12-08",
+          "type_donnee": "API bibliographique publique",
+          "utilite": "Suit le volume des publications scientifiques récentes sur la grippe aviaire lors des actualisations hebdomadaires.",
+          "statut": "reference"
         },
+        {
+          "id": "chp_hk",
+          "label": "CHP Hong Kong: Avian Influenza Report Vol. 22 N°49 (semaine 49)",
+          "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
+          "periode": "2003-2026 (au 5 déc. 2026)",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Données officielles observées",
+          "utilite": "Actualise le cumul mondial A(H5N1) (1 011 cas, 480 décès, dont 17 cas et 3 décès en 2026), les bilans H5N6/H7N9/H9N2 et confirme 0 foyer d'élevage avicole à Hong Kong sur 2020-2026.",
+          "statut": "reference"
+        },
+        {
+          "id": "woah_wahis",
+          "label": "WOAH / OMSA: portail WAHIS et HPAI Situation Reports 87-88",
+          "url": "https://wahis.woah.org/#/dashboards/qd-dashboard",
+          "periode": "2005-2026 (SitRep oct. 2026)",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Veille vétérinaire officielle",
+          "utilite": "Référentiel mondial des foyers animaux notifiés: 1 660 foyers volailles et 7 860 foyers en faune sauvage (61 pays) sur la saison 2025-2026 (quadruplement en faune sauvage).",
+          "statut": "reference"
+        },
+        {
+          "id": "usda_efsa_maff_dgal",
+          "label": "USDA-APHIS, EFSA (XXXVI-XXXVII), DGAL France et MAFF Japon: bilans avicoles",
+          "url": "https://www.efsa.europa.eu/sites/default/files/2026-06/AI%20Report%20XXXVII.pdf",
+          "periode": "2020-2026",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Données officielles observées",
+          "utilite": "Remplacent le classeur IA écarté par les comptages officiels: 214,2 M de volailles aux USA (2022-2026), 50 M en Europe en 2021-2022, effet de la vaccination des canards en France et saisons MAFF au Japon.",
+          "statut": "reference"
+        },
+        {
+          "id": "offlu2026_faune",
+          "label": "WOAH / OFFLU (mars 2026) et Lane et al. (2023), Ibis: faune sauvage H5",
+          "url": "https://www.woah.org/app/uploads/2026/03/2026-final-offlu-statement-iii.pdf",
+          "periode": "2020-2026",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Veille vétérinaire officielle",
+          "utilite": "Établissent la chronologie réelle du clade 2.3.4.4b par continent (> 650 000 oiseaux et ~52 000 mammifères marins en Amérique du Sud) et expliquent pourquoi les sommes annuelles par pays sont invalides.",
+          "statut": "reference"
+        },
+        {
+          "id": "oms_don476",
+          "label": "OMS (DON476, 16 juil. 2023): grippe A(H5N1) chez le chat en Pologne",
+          "url": "https://www.who.int/fr/emergencies/disease-outbreak-news/item/2023-DON476",
+          "periode": "Juin-juillet 2023",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Données officielles observées",
+          "utilite": "Premier foyer géographique étendu chez le chat domestique (29/47 positifs dans 13 zones, 25 décès ou euthanasies, 0 cas humain sur 70 contacts suivis).",
+          "statut": "reference"
+        },
+        {
+          "id": "anses_briand2023",
+          "label": "ANSES (2023) et Briand et al. (2023), Emerg Infect Dis: chat infecté en France",
+          "url": "https://doi.org/10.3201/eid2908.230188",
+          "periode": "Décembre 2022 - août 2023",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Études primaires (comité de lecture)",
+          "utilite": "Premier cas félin confirmé en France (Deux-Sèvres) avec sélection in vivo de la mutation d'adaptation mammifère PB2 E627K absente de l'élevage de canards voisin.",
+          "statut": "reference"
+        },
+        {
+          "id": "bessiere2025_duijvestijn2024",
+          "label": "Bessière et al. (2025) et Duijvestijn et al. (2024), Eurosurveillance: séroprévalence féline",
+          "url": "https://doi.org/10.2807/1560-7917.ES.2025.30.12.2500189",
+          "periode": "2020-2025",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Études primaires (comité de lecture)",
+          "utilite": "Quantifient l'exposition silencieuse des chats ruraux en France (1,8 % corrigé sur 728 chats, OR 0,06 sans chasse) et aux Pays-Bas (11,8 % chez les chats errants contre 0,46 % chez les domestiques).",
+          "statut": "reference"
+        },
+        {
+          "id": "gomez2025_cdc_mmwr",
+          "label": "Gomez et al. (2025), One Health; CDC MMWR (fév. 2025): chats infectés aux États-Unis",
+          "url": "https://doi.org/10.1016/j.onehlt.2025.101211",
+          "periode": "2024-2025",
+          "date_verif": "2026-12-08",
+          "type_donnee": "Études primaires (comité de lecture)",
+          "utilite": "Documentent des cas chez des chats strictement d'intérieur de foyers laitiers (Michigan, B3.13) et la survie de 2/4 chats à Tulare (Californie) sous oseltamivir 15 mg q12h pendant 10 jours.",
+          "statut": "reference"
+        }
       ],
+      "reperes_epizootie_fiabilises": {
+        "date_audit": "2026-12-08",
+        "bilan_humain_annuel": {
+          "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°49 (8 déc. 2026, arrêt au 5 déc. 2026)",
+          "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
+          "annee_2024": {
+            "cas": 81,
+            "deces": 4,
+            "cfr_pct": 4.9
+          },
+          "annee_2025": {
+            "cas": 31,
+            "deces": 12,
+            "cfr_pct": 38.7
+          },
+          "annee_2026": {
+            "cas": 17,
+            "deces": 3,
+            "cfr_pct": 17.7
+          },
+          "cumul_2003_2026": {
+            "cas": 1011,
+            "deces": 480,
+            "cfr_pct": 47.5
+          },
+          "note_us_deces": "États-Unis (2024-2026): 76 cas confirmés A(H5) selon CDC/ECDC (2 déc. 2026) et 3 décès A(H5) au total, dont 2 décès A(H5N1) (Louisiane janv. 2025 D1.1; Washington 1er nov. 2026 B3.13, premier décès mondial lié aux bovins laitiers) et 1 décès A(H5N5)."
+        },
+        "cartes_synthese": [
+          {
+            "id": "volailles",
+            "titre": "Volailles domestiques: bilans officiels (remplace le classeur IA)",
+            "source_courte": "USDA-APHIS, EFSA XXXVI-XXXVII, DGAL France, MAFF Japon, CHP HK (2020-2026)",
+            "source_url": "https://www.efsa.europa.eu/sites/default/files/2026-06/AI%20Report%20XXXVII.pdf",
+            "points": [
+              "États-Unis (USDA-APHIS): 58,05 M (2022), 21,98 M (2023), 50,73 M (2024), ~54,3 M (2025) et 29,1 M en 2026 au 25 nov. (cumul 214,2 M sur 2 321 foyers).",
+              "Europe (EFSA): pic historique de 50 M en 2021-2022; rebond en 2025-2026 avec 15,94 M (déc. 2025-fév. 2026) puis 6,53 M (mars-mai 2026, dont 5,72 M en Pologne).",
+              "France (DGAL): ~22 M (2021-2022) et ~10 M (2022-2023); vaccination des canards dès oct. 2023 (61 M puis 54,6 M) -> 15 foyers (2023-2024), 14 (2024-2025), 156 (2025-2026, diffusion secondaire très faible), 9 foyers au 4 déc. 2026.",
+              "Asie (MAFF / CHP): Japon ~17,71 M (2022-2023), 0,86 M (2023-2024), 9,32 M (2024-2025) et 5,76 M (2025-2026); Corée du Sud 7,12 M (2025-2026); Hong Kong 0 foyer d'élevage sur 2020-2026."
+            ]
+          },
+          {
+            "id": "faune_sauvage",
+            "titre": "Faune sauvage: chronologie et dynamique WOAH / OFFLU",
+            "source_courte": "WOAH HPAI SitRep 87-88 (oct. 2026), OFFLU (mars 2026), Lane 2023, Scoizec 2024",
+            "source_url": "https://www.woah.org/app/uploads/2026/03/2026-final-offlu-statement-iii.pdf",
+            "points": [
+              "Dynamique WOAH-WAHIS: 1 076 foyers faune sauvage (2023-2024), 1 927 (2024-2025), puis quadruplement à 7 860 foyers dans 61 pays en 2025-2026.",
+              "Chronologie réelle du clade 2.3.4.4b: Canada (nov.-déc. 2021), USA (13 janv. 2022), Pérou et Chili (nov.-déc. 2022), Argentine et Brésil (fév. et mai 2023), Géorgie du Sud (7 oct. 2023), Antarctique (janv. 2024).",
+              "Impacts documentés: > 650 000 oiseaux sauvages (82+ espèces) et ~52 000 mammifères marins en Amérique du Sud jusqu'à sept. 2024 (OFFLU); > 19 000 oiseaux détectés aux USA (USDA/CRS); Bass Rock ~5 035 et Bretagne > 1 200 fous de Bassan (2022).",
+              "Limite méthodologique OFFLU: surveillance passive non comparable entre États; aucune comptabilité mondiale annuelle pays par pays n'est scientifiquement fiable."
+            ]
+          },
+          {
+            "id": "interface_feline",
+            "titre": "Interface féline et mammifères sentinelles (ancrage H3)",
+            "source_courte": "OMS DON476, ANSES / Briand 2023, Eurosurveillance 2024-2025, One Health 2025, CDC MMWR",
+            "source_url": "https://doi.org/10.2807/1560-7917.ES.2025.30.12.2500189",
+            "points": [
+              "Foyers cliniques: Pologne 2023 (29/47 positifs, 25 décès/euthanasies, 0/70 contact humain symptomatique); France Deux-Sèvres déc. 2022 avec sélection de PB2 E627K absente de l'élevage voisin.",
+              "Séroprévalence rurale: France 1,8 % corrigé (19/728 chats d'extérieur, OR 0,06 chez les domestiques non chasseurs); Pays-Bas 11,8 % chez les chats errants (83/701, 2 co-exposés H5+H1) vs 0,46 % chez les domestiques.",
+              "États-Unis (2024-2025): cas chez des chats strictement d'intérieur de travailleurs laitiers au Michigan (B3.13, CDC MMWR fév. 2025); survie de 2/4 chats à Tulare sous oseltamivir 10 jours (15 mg q12h, One Health sept. 2025).",
+              "Risque zoonotique: aucune transmission chat-humain de H5Nx confirmée à ce jour (le cas du vétérinaire à New York en 2016 impliquait A(H7N2) faiblement pathogène, Lee et al. 2017)."
+            ]
+          }
+        ],
+        "journal_audit": [
+          {
+            "piece": "CHP Hong Kong Vol. 22 N°49 (8 déc. 2026)",
+            "verdict_code": "valide",
+            "verdict_label": "Validé (primaire)",
+            "synthese": "Actualise le bilan humain mondial A(H5N1) de 993/477 (janv. 2026) à 1 011 cas / 480 décès (CFR 47,5 % au 5 déc. 2026) et confirme 0 foyer volailles à Hong Kong sur 2020-2026."
+          },
+          {
+            "piece": "WOAH WAHIS (portail qd-dashboard)",
+            "verdict_code": "valide",
+            "verdict_label": "Validé (portail SPA)",
+            "synthese": "Base vétérinaire mondiale de référence; interface dynamique non extractible en HTTP brut, exploitée via les HPAI Situation Reports 87-88 et OFFLU."
+          },
+          {
+            "piece": "OMS DON476 (16 juil. 2023, chats Pologne)",
+            "verdict_code": "valide",
+            "verdict_label": "Validé (volet félin)",
+            "synthese": "Source primaire confirmée sur la flambée féline polonaise (29/47 positifs, 0 transmission humaine sur 70 contacts); bilan humain 2023 de la page non repris."
+          },
+          {
+            "piece": "ANSES (24 janv. 2023, chat Deux-Sèvres)",
+            "verdict_code": "valide",
+            "verdict_label": "Validé et enrichi",
+            "synthese": "Confirmé et relié à l'étude primaire Briand et al. (2023, Emerg Infect Dis) prouvant l'acquisition in vivo de PB2 E627K chez le chat."
+          },
+          {
+            "piece": "Medscape France (1er avr. 2025, P. Bessière)",
+            "verdict_code": "fiabilise",
+            "verdict_label": "Fiabilisé (primaires)",
+            "synthese": "Remplacé par les études Eurosurveillance (Bessière 2025, Duijvestijn 2024) et CDC MMWR (2025); clarification explicite sur New York 2016 (A(H7N2), non H5N1)."
+          },
+          {
+            "piece": "Science et Vie (21 sept. 2025, oseltamivir)",
+            "verdict_code": "fiabilise",
+            "verdict_label": "Remplacé (erreur poso.)",
+            "synthese": "Article de vulgarisation avec résumé IA mentionnant à tort 5 jours d'oseltamivir; remplacé par Gomez et al. (2025, One Health: 15 mg q12h pendant 10 jours)."
+          },
+          {
+            "piece": "Wikipédia (Nombre de reproduction de base)",
+            "verdict_code": "ecarte",
+            "verdict_label": "Écarté",
+            "synthese": "Bandeau 'à vérifier (juillet 2021)' et mentions 'Information douteuse'; conservé hors registre au profit de Diekmann (1990/2010), van den Driessche (2002) et Biggerstaff (2014)."
+          },
+          {
+            "piece": "Classeur Excel volailles (2020-2026)",
+            "verdict_code": "ecarte",
+            "verdict_label": "Écarté (généré IA)",
+            "synthese": "Créé par openpyxl avec avertissement IA ligne 21: invente 35 000 volailles à Hong Kong (réel: 0), sous-estime USA 2026 (14,8 M vs 29,1 M) et Pologne T2 2026 (1,4 M annuel vs 5,72 M sur 3 mois)."
+          },
+          {
+            "piece": "Classeur Excel faune sauvage (2020-2026)",
+            "verdict_code": "ecarte",
+            "verdict_label": "Écarté (anachronismes)",
+            "synthese": "Attribue des morts en 2020-2022 avant l'arrivée du virus (USA, Canada, Pérou, Chili, Argentine, Brésil, Géorgie du Sud), contredit CHP HK (175 vs 15) et inverse la hausse WOAH 2025-2026 (7 860 foyers)."
+          }
+        ]
+      }
     };
 
     let SCENARIOS = [
@@ -5415,10 +5737,10 @@
         label: "H3. Rétro-transmission mammifère",
         label_clair: "Contagion croisée vaches et chats (H5N1)",
         type_donnee: "Scénario exploratoire (simulation)",
-        source_courte: "Hypothèse vétérinaire sur exploitations laitières (FAO / USDA)",
-        source_url: "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+        source_courte: "OMS DON476 (Pologne), ANSES / Briand 2023 (PB2 E627K), Bessière 2025 et Duijvestijn 2024 (Eurosurveillance), CDC MMWR 2025",
+        source_url: "https://doi.org/10.2807/1560-7917.ES.2025.30.12.2500189",
         periode: "2024-2026",
-        utilite: "Tester l'effet d'une boucle animale à double sens en ferme, où un second mammifère entretient l'épidémie au lieu d'être une impasse.",
+        utilite: "Tester l'effet d'une boucle mammifère en ferme (chats exposés au lait cru ou aux oiseaux, séroprévalence de 1,8 % en France à 11,8 % chez les errants aux Pays-Bas), tout en rappelant qu'aucune transmission chat-humain de H5Nx n'est confirmée.",
         description:
           "Hypothèse d'une boucle bidirectionnelle Bovins <-> Chats dans les exploitations laitières (beta[Bovin <- Chat] = 0,18). La matrice devient irréductible et les chats acquièrent une valeur reproductive non nulle.",
         horizon: 120,
@@ -5469,10 +5791,10 @@
         label: "H5. Contrôle combiné (R_eff < 1)",
         label_clair: "Mesures de contrôle H5N1 (épidémie stoppée)",
         type_donnee: "Simulation d'intervention sanitaire",
-        source_courte: "Vaccination animale + biosécurité dès le jour 10 (FAO)",
-        source_url: "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+        source_courte: "Vaccination des canards en France (DGAL / EFSA 2023-2026) et biosécurité rapide",
+        source_url: "https://agriculture.gouv.fr/influenza-aviaire-le-plan-daction-vaccination-de-la-france",
         periode: "Scénario d'intervention",
-        utilite: "Montrer qu'en combinant immunité animale et mesures barrières rapides, le taux de reproduction passe sous 1 et l'épizootie s'éteint.",
+        utilite: "Illustrer l'effet d'une immunité animale massive couplée à la biosécurité: en France, la vaccination de 55 à 61 M de canards par campagne a ramené les foyers de 1 377 (2021-2022) à 15 (2023-2024) et 14 (2024-2025), puis bloqué la diffusion secondaire en 2025-2026.",
         description:
           "Hypothèse d'intervention sur H2: immunité/abattage préventif abaissant les susceptibles aviaires de 75 % et bovins de 60 %, complété par une bio-sécurité (-50 % sur beta au jour 10). Le système passe sous le seuil critique.",
         horizon: 120,
@@ -7105,6 +7427,75 @@
           </tr>`;
         })
         .join("");
+
+      renderEpizooticAndAudit(payload);
+    }
+
+    function renderEpizooticAndAudit(payload) {
+      const reperes =
+        (payload && payload.reperes_epizootie_fiabilises) ||
+        DEFAULT_STATS_PAYLOAD.reperes_epizootie_fiabilises;
+      if (!reperes || typeof reperes !== "object") return;
+
+      const noteEl = document.getElementById("epizooticHumanNote");
+      if (noteEl && reperes.bilan_humain_annuel) {
+        const bh = reperes.bilan_humain_annuel;
+        const a24 = bh.annee_2024 || {};
+        const a25 = bh.annee_2025 || {};
+        const a26 = bh.annee_2026 || {};
+        const cum = bh.cumul_2003_2026 || {};
+        const srcUrl = safeHttpUrl(bh.url);
+        const srcTag = srcUrl
+          ? `<a class="source-link" href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(bh.source || "CHP Hong Kong")}</a>`
+          : escapeHtml(bh.source || "CHP Hong Kong");
+        noteEl.innerHTML =
+          `<strong>Bilan humain mondial A(H5N1) consolidé (${srcTag}):</strong> ` +
+          `${fmtNum(cum.cas, 0)} cas et ${fmtNum(cum.deces, 0)} décès depuis 2003 (CFR ${fmtNum(cum.cfr_pct, 1)} %), ` +
+          `dont ${fmtNum(a24.cas, 0)} cas / ${fmtNum(a24.deces, 0)} décès en 2024 (${fmtNum(a24.cfr_pct, 1)} %), ` +
+          `${fmtNum(a25.cas, 0)} cas / ${fmtNum(a25.deces, 0)} décès en 2025 (${fmtNum(a25.cfr_pct, 1)} %) et ` +
+          `${fmtNum(a26.cas, 0)} cas / ${fmtNum(a26.deces, 0)} décès en 2026 (${fmtNum(a26.cfr_pct, 1)} %). ` +
+          `${escapeHtml(bh.note_us_deces || "")}`;
+      }
+
+      const gridEl = document.getElementById("epizooticCardsGrid");
+      if (gridEl && Array.isArray(reperes.cartes_synthese)) {
+        gridEl.innerHTML = reperes.cartes_synthese
+          .map((card) => {
+            const url = safeHttpUrl(card.source_url);
+            const srcHtml = url
+              ? `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(card.source_courte || "Source officielle")}</a>`
+              : escapeHtml(card.source_courte || "Source officielle");
+            const items = Array.isArray(card.points)
+              ? card.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")
+              : "";
+            return `<article class="epizootic-card">
+              <h4>${escapeHtml(card.titre || "")}</h4>
+              <ul class="epizootic-list">${items}</ul>
+              <div class="epizootic-source">Source: ${srcHtml}</div>
+            </article>`;
+          })
+          .join("");
+      }
+
+      const auditBody = document.getElementById("sourcesAuditTableBody");
+      if (auditBody && Array.isArray(reperes.journal_audit)) {
+        auditBody.innerHTML = reperes.journal_audit
+          .map((row) => {
+            const code = String(row.verdict_code || "").toLowerCase();
+            const badgeCls =
+              code === "valide"
+                ? "badge-safe"
+                : code === "fiabilise"
+                  ? "badge-warn"
+                  : "badge-danger";
+            return `<tr>
+              <td><strong>${escapeHtml(row.piece || "")}</strong></td>
+              <td><span class="badge ${badgeCls}">${escapeHtml(row.verdict_label || "-")}</span></td>
+              <td>${escapeHtml(row.synthese || "-")}</td>
+            </tr>`;
+          })
+          .join("");
+      }
     }
 
     function setDeltaPill(elId, diff, suffix = "", lowerIsBetter = true, digits = 2) {
@@ -7958,8 +8349,11 @@ print(
       const ind = payload.indicateurs || DEFAULT_STATS_PAYLOAD.indicateurs;
       document.getElementById("statOms").textContent =
         `${fmtNum(ind.cas_oms_cumules, 0)} cas / ${fmtNum(ind.deces_oms_cumules, 0)} décès (CFR ${fmtNum(ind.cfr_oms_pct, 1)} %)`;
-      document.getElementById("statUs").textContent =
-        `${fmtNum(ind.cas_us_2024_2026, 0)} cas / ${fmtNum(ind.deces_us_2024_2026, 0)} décès (CFR ${fmtNum(ind.cfr_us_estime_pct, 1)} %)`;
+      const statUsEl = document.getElementById("statUs");
+      statUsEl.textContent =
+        `${fmtNum(ind.cas_us_2024_2026, 0)} cas / ${fmtNum(ind.deces_us_2024_2026, 0)} décès H5N1 (CFR ${fmtNum(ind.cfr_us_estime_pct, 1)} %)`;
+      statUsEl.title =
+        "États-Unis (2024-2026): 76 cas A(H5) confirmés et 3 décès A(H5) au total selon CDC/ECDC (2 décès A(H5N1) et 1 décès A(H5N5)).";
       document.getElementById("statFarms").textContent =
         `${fmtNum(ind.fermes_laitieres_us, 0)} (${fmtNum(ind.etats_laitiers_us, 0)} États)`;
       document.getElementById("statR0Human").textContent = fmtNum(ind.r0_humain_median, 3);

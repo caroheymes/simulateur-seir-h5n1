@@ -261,6 +261,17 @@ def valider_et_enrichir_scenarios(donnees: dict[str, Any]) -> dict[str, Any]:
         },
     }
 
+    # Synchronisation de cohérence sur le bloc optionnel des repères épizootiques fiabilisés
+    reperes = donnees.get("reperes_epizootie_fiabilises")
+    if isinstance(reperes, dict):
+        bilan_h = reperes.get("bilan_humain_annuel")
+        if isinstance(bilan_h, dict):
+            bilan_h["cumul_2003_2026"] = {
+                "cas": cas_oms,
+                "deces": deces_oms,
+                "cfr_pct": ind["cfr_oms_pct"],
+            }
+
     return donnees
 
 

@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08T18:36:39Z",
+  "updated_at": "2026-12-08T21:13:32Z",
   "date_coupure": "2026-12-08",
   "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
   "indicateurs": {
-    "cas_oms_cumules": 993,
-    "deces_oms_cumules": 477,
-    "cfr_oms_pct": 48.0,
+    "cas_oms_cumules": 1011,
+    "deces_oms_cumules": 480,
+    "cfr_oms_pct": 47.5,
     "cas_us_2024_2026": 76,
     "deces_us_2024_2026": 2,
     "cfr_us_estime_pct": 2.6,
@@ -18,12 +18,12 @@
   "sources": [
     {
       "id": "oms",
-      "label": "OMS: bilan humain mondial A(H5N1)",
+      "label": "OMS et CHP Hong Kong: bilan humain mondial consolidé A(H5N1)",
       "url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
       "periode": "2003-2026",
       "date_verif": "2026-12-08",
       "type_donnee": "Données officielles observées",
-      "utilite": "Mesure le nombre cumulé de cas humains confirmés et la gravité historique (létalité) de la grippe aviaire H5N1.",
+      "utilite": "Consolide les 1 011 cas humains confirmés et 480 décès (CFR 47,5 %) notifiés entre 2003 et le 5 décembre 2026 (OMS, NHC et autorités nationales).",
       "statut": "reference"
     },
     {
@@ -33,7 +33,7 @@
       "periode": "2024-2026",
       "date_verif": "2026-12-08",
       "type_donnee": "Données officielles observées",
-      "utilite": "Suit la propagation active du virus H5N1 dans les élevages laitiers américains et les infections humaines liées à l'exposition animale.",
+      "utilite": "Suit la propagation active dans les élevages laitiers américains (1 238 fermes, 22 États) et les 76 cas humains américains (2 décès A(H5N1) et 1 décès A(H5N5), soit 3 décès A(H5)).",
       "statut": "reference"
     },
     {
@@ -124,6 +124,86 @@
       "date_verif": "2026-12-08",
       "type_donnee": "API bibliographique publique",
       "utilite": "Suit le volume des publications scientifiques récentes sur la grippe aviaire lors des actualisations hebdomadaires.",
+      "statut": "reference"
+    },
+    {
+      "id": "chp_hk",
+      "label": "CHP Hong Kong: Avian Influenza Report Vol. 22 N°49 (semaine 49)",
+      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
+      "periode": "2003-2026 (au 5 déc. 2026)",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Données officielles observées",
+      "utilite": "Actualise le cumul mondial A(H5N1) (1 011 cas, 480 décès, dont 17 cas et 3 décès en 2026), les bilans H5N6/H7N9/H9N2 et confirme 0 foyer d'élevage avicole à Hong Kong sur 2020-2026.",
+      "statut": "reference"
+    },
+    {
+      "id": "woah_wahis",
+      "label": "WOAH / OMSA: portail WAHIS et HPAI Situation Reports 87-88",
+      "url": "https://wahis.woah.org/#/dashboards/qd-dashboard",
+      "periode": "2005-2026 (SitRep oct. 2026)",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Veille vétérinaire officielle",
+      "utilite": "Référentiel mondial des foyers animaux notifiés: 1 660 foyers volailles et 7 860 foyers en faune sauvage (61 pays) sur la saison 2025-2026 (quadruplement en faune sauvage).",
+      "statut": "reference"
+    },
+    {
+      "id": "usda_efsa_maff_dgal",
+      "label": "USDA-APHIS, EFSA (XXXVI-XXXVII), DGAL France et MAFF Japon: bilans avicoles",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2026-06/AI%20Report%20XXXVII.pdf",
+      "periode": "2020-2026",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Données officielles observées",
+      "utilite": "Remplacent le classeur IA écarté par les comptages officiels: 214,2 M de volailles aux USA (2022-2026), 50 M en Europe en 2021-2022, effet de la vaccination des canards en France et saisons MAFF au Japon.",
+      "statut": "reference"
+    },
+    {
+      "id": "offlu2026_faune",
+      "label": "WOAH / OFFLU (mars 2026) et Lane et al. (2023), Ibis: faune sauvage H5",
+      "url": "https://www.woah.org/app/uploads/2026/03/2026-final-offlu-statement-iii.pdf",
+      "periode": "2020-2026",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Veille vétérinaire officielle",
+      "utilite": "Établissent la chronologie réelle du clade 2.3.4.4b par continent (> 650 000 oiseaux et ~52 000 mammifères marins en Amérique du Sud) et expliquent pourquoi les sommes annuelles par pays sont invalides.",
+      "statut": "reference"
+    },
+    {
+      "id": "oms_don476",
+      "label": "OMS (DON476, 16 juil. 2023): grippe A(H5N1) chez le chat en Pologne",
+      "url": "https://www.who.int/fr/emergencies/disease-outbreak-news/item/2023-DON476",
+      "periode": "Juin-juillet 2023",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Données officielles observées",
+      "utilite": "Premier foyer géographique étendu chez le chat domestique (29/47 positifs dans 13 zones, 25 décès ou euthanasies, 0 cas humain sur 70 contacts suivis).",
+      "statut": "reference"
+    },
+    {
+      "id": "anses_briand2023",
+      "label": "ANSES (2023) et Briand et al. (2023), Emerg Infect Dis: chat infecté en France",
+      "url": "https://doi.org/10.3201/eid2908.230188",
+      "periode": "Décembre 2022 - août 2023",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Études primaires (comité de lecture)",
+      "utilite": "Premier cas félin confirmé en France (Deux-Sèvres) avec sélection in vivo de la mutation d'adaptation mammifère PB2 E627K absente de l'élevage de canards voisin.",
+      "statut": "reference"
+    },
+    {
+      "id": "bessiere2025_duijvestijn2024",
+      "label": "Bessière et al. (2025) et Duijvestijn et al. (2024), Eurosurveillance: séroprévalence féline",
+      "url": "https://doi.org/10.2807/1560-7917.ES.2025.30.12.2500189",
+      "periode": "2020-2025",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Études primaires (comité de lecture)",
+      "utilite": "Quantifient l'exposition silencieuse des chats ruraux en France (1,8 % corrigé sur 728 chats, OR 0,06 sans chasse) et aux Pays-Bas (11,8 % chez les chats errants contre 0,46 % chez les domestiques).",
+      "statut": "reference"
+    },
+    {
+      "id": "gomez2025_cdc_mmwr",
+      "label": "Gomez et al. (2025), One Health; CDC MMWR (fév. 2025): chats infectés aux États-Unis",
+      "url": "https://doi.org/10.1016/j.onehlt.2025.101211",
+      "periode": "2024-2025",
+      "date_verif": "2026-12-08",
+      "type_donnee": "Études primaires (comité de lecture)",
+      "utilite": "Documentent des cas chez des chats strictement d'intérieur de foyers laitiers (Michigan, B3.13) et la survie de 2/4 chats à Tulare (Californie) sous oseltamivir 15 mg q12h pendant 10 jours.",
       "statut": "reference"
     }
   ],
@@ -331,10 +411,10 @@
       "categorie": "zoonose_h5n1",
       "label_clair": "Contagion croisée vaches et chats (H5N1)",
       "type_donnee": "Scénario exploratoire (simulation)",
-      "source_courte": "Hypothèse vétérinaire sur exploitations laitières (2024-2026)",
-      "source_url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+      "source_courte": "OMS DON476 (Pologne), ANSES / Briand 2023 (PB2 E627K), Bessière 2025 et Duijvestijn 2024 (Eurosurveillance), CDC MMWR 2025",
+      "source_url": "https://doi.org/10.2807/1560-7917.ES.2025.30.12.2500189",
       "periode": "2024-2026",
-      "utilite": "Tester l'effet d'une boucle animale à double sens en ferme, où un second mammifère entretient l'épidémie au lieu d'être une impasse."
+      "utilite": "Tester l'effet d'une boucle mammifère en ferme (chats exposés au lait cru ou aux oiseaux, séroprévalence de 1,8 % en France à 11,8 % chez les errants aux Pays-Bas), tout en rappelant qu'aucune transmission chat-humain de H5Nx n'est confirmée."
     },
     {
       "id": "h4_verrou_ha",
@@ -479,10 +559,10 @@
       "categorie": "zoonose_h5n1",
       "label_clair": "Mesures de contrôle H5N1 (épidémie stoppée)",
       "type_donnee": "Simulation d'intervention sanitaire",
-      "source_courte": "Vaccination/protection animale + biosécurité dès le jour 10",
-      "source_url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/en",
+      "source_courte": "Vaccination des canards en France (DGAL / EFSA 2023-2026) et biosécurité rapide",
+      "source_url": "https://agriculture.gouv.fr/influenza-aviaire-le-plan-daction-vaccination-de-la-france",
       "periode": "Scénario d'intervention",
-      "utilite": "Montrer qu'en combinant immunité animale et mesures barrières rapides, le taux de reproduction passe sous 1 et l'épizootie s'éteint."
+      "utilite": "Illustrer l'effet d'une immunité animale massive couplée à la biosécurité: en France, la vaccination de 55 à 61 M de canards par campagne a ramené les foyers de 1 377 (2021-2022) à 15 (2023-2024) et 14 (2024-2025), puis bloqué la diffusion secondaire en 2025-2026."
     },
     {
       "id": "h6_saisonniere_h3n2",
@@ -2051,5 +2131,127 @@
         "seuil_tres_eleve": 2374.38
       }
     }
+  },
+  "reperes_epizootie_fiabilises": {
+    "date_audit": "2026-12-08",
+    "bilan_humain_annuel": {
+      "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°49 (8 déc. 2026, arrêt au 5 déc. 2026)",
+      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
+      "annee_2024": {
+        "cas": 81,
+        "deces": 4,
+        "cfr_pct": 4.9
+      },
+      "annee_2025": {
+        "cas": 31,
+        "deces": 12,
+        "cfr_pct": 38.7
+      },
+      "annee_2026": {
+        "cas": 17,
+        "deces": 3,
+        "cfr_pct": 17.7
+      },
+      "cumul_2003_2026": {
+        "cas": 1011,
+        "deces": 480,
+        "cfr_pct": 47.5
+      },
+      "note_us_deces": "États-Unis (2024-2026): 76 cas confirmés A(H5) selon CDC/ECDC (2 déc. 2026) et 3 décès A(H5) au total, dont 2 décès A(H5N1) (Louisiane janv. 2025 D1.1; Washington 1er nov. 2026 B3.13, premier décès mondial lié aux bovins laitiers) et 1 décès A(H5N5)."
+    },
+    "cartes_synthese": [
+      {
+        "id": "volailles",
+        "titre": "Volailles domestiques: bilans officiels (remplace le classeur IA)",
+        "source_courte": "USDA-APHIS, EFSA XXXVI-XXXVII, DGAL France, MAFF Japon, CHP HK (2020-2026)",
+        "source_url": "https://www.efsa.europa.eu/sites/default/files/2026-06/AI%20Report%20XXXVII.pdf",
+        "points": [
+          "États-Unis (USDA-APHIS): 58,05 M (2022), 21,98 M (2023), 50,73 M (2024), ~54,3 M (2025) et 29,1 M en 2026 au 25 nov. (cumul 214,2 M sur 2 321 foyers).",
+          "Europe (EFSA): pic historique de 50 M en 2021-2022; rebond en 2025-2026 avec 15,94 M (déc. 2025-fév. 2026) puis 6,53 M (mars-mai 2026, dont 5,72 M en Pologne).",
+          "France (DGAL): ~22 M (2021-2022) et ~10 M (2022-2023); vaccination des canards dès oct. 2023 (61 M puis 54,6 M) -> 15 foyers (2023-2024), 14 (2024-2025), 156 (2025-2026, diffusion secondaire très faible), 9 foyers au 4 déc. 2026.",
+          "Asie (MAFF / CHP): Japon ~17,71 M (2022-2023), 0,86 M (2023-2024), 9,32 M (2024-2025) et 5,76 M (2025-2026); Corée du Sud 7,12 M (2025-2026); Hong Kong 0 foyer d'élevage sur 2020-2026."
+        ]
+      },
+      {
+        "id": "faune_sauvage",
+        "titre": "Faune sauvage: chronologie et dynamique WOAH / OFFLU",
+        "source_courte": "WOAH HPAI SitRep 87-88 (oct. 2026), OFFLU (mars 2026), Lane 2023, Scoizec 2024",
+        "source_url": "https://www.woah.org/app/uploads/2026/03/2026-final-offlu-statement-iii.pdf",
+        "points": [
+          "Dynamique WOAH-WAHIS: 1 076 foyers faune sauvage (2023-2024), 1 927 (2024-2025), puis quadruplement à 7 860 foyers dans 61 pays en 2025-2026.",
+          "Chronologie réelle du clade 2.3.4.4b: Canada (nov.-déc. 2021), USA (13 janv. 2022), Pérou et Chili (nov.-déc. 2022), Argentine et Brésil (fév. et mai 2023), Géorgie du Sud (7 oct. 2023), Antarctique (janv. 2024).",
+          "Impacts documentés: > 650 000 oiseaux sauvages (82+ espèces) et ~52 000 mammifères marins en Amérique du Sud jusqu'à sept. 2024 (OFFLU); > 19 000 oiseaux détectés aux USA (USDA/CRS); Bass Rock ~5 035 et Bretagne > 1 200 fous de Bassan (2022).",
+          "Limite méthodologique OFFLU: surveillance passive non comparable entre États; aucune comptabilité mondiale annuelle pays par pays n'est scientifiquement fiable."
+        ]
+      },
+      {
+        "id": "interface_feline",
+        "titre": "Interface féline et mammifères sentinelles (ancrage H3)",
+        "source_courte": "OMS DON476, ANSES / Briand 2023, Eurosurveillance 2024-2025, One Health 2025, CDC MMWR",
+        "source_url": "https://doi.org/10.2807/1560-7917.ES.2025.30.12.2500189",
+        "points": [
+          "Foyers cliniques: Pologne 2023 (29/47 positifs, 25 décès/euthanasies, 0/70 contact humain symptomatique); France Deux-Sèvres déc. 2022 avec sélection de PB2 E627K absente de l'élevage voisin.",
+          "Séroprévalence rurale: France 1,8 % corrigé (19/728 chats d'extérieur, OR 0,06 chez les domestiques non chasseurs); Pays-Bas 11,8 % chez les chats errants (83/701, 2 co-exposés H5+H1) vs 0,46 % chez les domestiques.",
+          "États-Unis (2024-2025): cas chez des chats strictement d'intérieur de travailleurs laitiers au Michigan (B3.13, CDC MMWR fév. 2025); survie de 2/4 chats à Tulare sous oseltamivir 10 jours (15 mg q12h, One Health sept. 2025).",
+          "Risque zoonotique: aucune transmission chat-humain de H5Nx confirmée à ce jour (le cas du vétérinaire à New York en 2016 impliquait A(H7N2) faiblement pathogène, Lee et al. 2017)."
+        ]
+      }
+    ],
+    "journal_audit": [
+      {
+        "piece": "CHP Hong Kong Vol. 22 N°49 (8 déc. 2026)",
+        "verdict_code": "valide",
+        "verdict_label": "Validé (primaire)",
+        "synthese": "Actualise le bilan humain mondial A(H5N1) de 993/477 (janv. 2026) à 1 011 cas / 480 décès (CFR 47,5 % au 5 déc. 2026) et confirme 0 foyer volailles à Hong Kong sur 2020-2026."
+      },
+      {
+        "piece": "WOAH WAHIS (portail qd-dashboard)",
+        "verdict_code": "valide",
+        "verdict_label": "Validé (portail SPA)",
+        "synthese": "Base vétérinaire mondiale de référence; interface dynamique non extractible en HTTP brut, exploitée via les HPAI Situation Reports 87-88 et OFFLU."
+      },
+      {
+        "piece": "OMS DON476 (16 juil. 2023, chats Pologne)",
+        "verdict_code": "valide",
+        "verdict_label": "Validé (volet félin)",
+        "synthese": "Source primaire confirmée sur la flambée féline polonaise (29/47 positifs, 0 transmission humaine sur 70 contacts); bilan humain 2023 de la page non repris."
+      },
+      {
+        "piece": "ANSES (24 janv. 2023, chat Deux-Sèvres)",
+        "verdict_code": "valide",
+        "verdict_label": "Validé et enrichi",
+        "synthese": "Confirmé et relié à l'étude primaire Briand et al. (2023, Emerg Infect Dis) prouvant l'acquisition in vivo de PB2 E627K chez le chat."
+      },
+      {
+        "piece": "Medscape France (1er avr. 2025, P. Bessière)",
+        "verdict_code": "fiabilise",
+        "verdict_label": "Fiabilisé (primaires)",
+        "synthese": "Remplacé par les études Eurosurveillance (Bessière 2025, Duijvestijn 2024) et CDC MMWR (2025); clarification explicite sur New York 2016 (A(H7N2), non H5N1)."
+      },
+      {
+        "piece": "Science et Vie (21 sept. 2025, oseltamivir)",
+        "verdict_code": "fiabilise",
+        "verdict_label": "Remplacé (erreur poso.)",
+        "synthese": "Article de vulgarisation avec résumé IA mentionnant à tort 5 jours d'oseltamivir; remplacé par Gomez et al. (2025, One Health: 15 mg q12h pendant 10 jours)."
+      },
+      {
+        "piece": "Wikipédia (Nombre de reproduction de base)",
+        "verdict_code": "ecarte",
+        "verdict_label": "Écarté",
+        "synthese": "Bandeau 'à vérifier (juillet 2021)' et mentions 'Information douteuse'; conservé hors registre au profit de Diekmann (1990/2010), van den Driessche (2002) et Biggerstaff (2014)."
+      },
+      {
+        "piece": "Classeur Excel volailles (2020-2026)",
+        "verdict_code": "ecarte",
+        "verdict_label": "Écarté (généré IA)",
+        "synthese": "Créé par openpyxl avec avertissement IA ligne 21: invente 35 000 volailles à Hong Kong (réel: 0), sous-estime USA 2026 (14,8 M vs 29,1 M) et Pologne T2 2026 (1,4 M annuel vs 5,72 M sur 3 mois)."
+      },
+      {
+        "piece": "Classeur Excel faune sauvage (2020-2026)",
+        "verdict_code": "ecarte",
+        "verdict_label": "Écarté (anachronismes)",
+        "synthese": "Attribue des morts en 2020-2022 avant l'arrivée du virus (USA, Canada, Pérou, Chili, Argentine, Brésil, Géorgie du Sud), contredit CHP HK (175 vs 15) et inverse la hausse WOAH 2025-2026 (7 860 foyers)."
+      }
+    ]
   }
 }
