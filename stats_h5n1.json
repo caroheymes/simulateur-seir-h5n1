@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08T21:47:39Z",
+  "updated_at": "2026-12-08T22:02:08Z",
   "date_coupure": "2026-12-08",
   "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
   "indicateurs": {
@@ -2297,6 +2297,36 @@
       "foyers_basse_cour_saison": 5,
       "foyers_total_saison": 9
     },
-    "ecdc_derniere_date": "2026-11-10"
+    "ecdc_derniere_date": "2026-11-10",
+    "woah_sitrep": {
+      "source": "WOAH / OMSA, HPAI Situation Report 88 (October 2026)",
+      "url": "https://www.woah.org/app/uploads/2026/11/hpai-situation-report-88.pdf",
+      "page_index": "https://www.woah.org/en/disease/avian-influenza/",
+      "numero_rapport": 88,
+      "periode_couverte": "October 2026",
+      "vagues": [
+        {
+          "periode": "01 Oct 2024 - 30 Sep 2025",
+          "pays_volailles": 51,
+          "foyers_volailles": 1431,
+          "pays_faune_sauvage": 55,
+          "foyers_faune_sauvage": 1927
+        },
+        {
+          "periode": "01 Oct 2025 - 30 Sep 2026",
+          "pays_volailles": 47,
+          "foyers_volailles": 1660,
+          "pays_faune_sauvage": 61,
+          "foyers_faune_sauvage": 7860
+        },
+        {
+          "periode": "01 Oct 2026 - 31 Oct 2026",
+          "pays_volailles": 11,
+          "foyers_volailles": 45,
+          "pays_faune_sauvage": 21,
+          "foyers_faune_sauvage": 182
+        }
+      ]
+    }
   }
 }

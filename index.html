@@ -2303,7 +2303,7 @@
 
     .live-feeds-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -5384,7 +5384,7 @@
     // === Jeux d'hypothèses pré-calibrés et indicateurs de repli ===
     const DEFAULT_STATS_PAYLOAD = {
       "schema_version": "1.0",
-      "updated_at": "2026-12-08T21:47:39Z",
+      "updated_at": "2026-12-08T22:02:08Z",
       "date_coupure": "2026-12-08",
       "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
       "indicateurs": {
@@ -5756,7 +5756,37 @@
           "foyers_basse_cour_saison": 5,
           "foyers_total_saison": 9
         },
-        "ecdc_derniere_date": "2026-11-10"
+        "ecdc_derniere_date": "2026-11-10",
+        "woah_sitrep": {
+          "source": "WOAH / OMSA, HPAI Situation Report 88 (October 2026)",
+          "url": "https://www.woah.org/app/uploads/2026/11/hpai-situation-report-88.pdf",
+          "page_index": "https://www.woah.org/en/disease/avian-influenza/",
+          "numero_rapport": 88,
+          "periode_couverte": "October 2026",
+          "vagues": [
+            {
+              "periode": "01 Oct 2024 - 30 Sep 2025",
+              "pays_volailles": 51,
+              "foyers_volailles": 1431,
+              "pays_faune_sauvage": 55,
+              "foyers_faune_sauvage": 1927
+            },
+            {
+              "periode": "01 Oct 2025 - 30 Sep 2026",
+              "pays_volailles": 47,
+              "foyers_volailles": 1660,
+              "pays_faune_sauvage": 61,
+              "foyers_faune_sauvage": 7860
+            },
+            {
+              "periode": "01 Oct 2026 - 31 Oct 2026",
+              "pays_volailles": 11,
+              "foyers_volailles": 45,
+              "pays_faune_sauvage": 21,
+              "foyers_faune_sauvage": 182
+            }
+          ]
+        }
       }
     };
 
@@ -7556,6 +7586,20 @@
             <div class="live-feed-head"><span>Cumul humain (CHP Hong Kong)</span><span class="badge badge-safe">Auto</span></div>
             <div>${fmtNum(chp.cas_cumules, 0)} cas / ${fmtNum(chp.deces_cumules, 0)} décès (CFR ${fmtNum(chp.cfr_pct, 1)} %)</div>
             <div class="live-feed-meta">${chpLink}${chp.date_publication ? " (" + escapeHtml(chp.date_publication) + ")" : ""}</div>
+          </article>`);
+        }
+        const woah = veille.woah_sitrep;
+        if (woah && typeof woah === "object" && Array.isArray(woah.vagues) && woah.vagues.length >= 2) {
+          const prev = woah.vagues[woah.vagues.length - 2];
+          const curr = woah.vagues[woah.vagues.length - 1];
+          const woahUrl = safeHttpUrl(woah.url);
+          const woahLink = woahUrl
+            ? `<a class="source-link" href="${escapeHtml(woahUrl)}" target="_blank" rel="noopener noreferrer">SitRep N°${escapeHtml(String(woah.numero_rapport || "-"))} PDF</a>`
+            : `SitRep N°${escapeHtml(String(woah.numero_rapport || "-"))}`;
+          cardsHtml.push(`<article class="live-feed-card">
+            <div class="live-feed-head"><span>Vagues mondiales (WOAH / OMSA)</span><span class="badge badge-safe">Auto</span></div>
+            <div>Saison préc.: ${fmtNum(prev.foyers_volailles, 0)} foyers volailles, ${fmtNum(prev.foyers_faune_sauvage, 0)} faune sauvage (${fmtNum(prev.pays_faune_sauvage, 0)} pays) | en cours: ${fmtNum(curr.foyers_volailles, 0)} / ${fmtNum(curr.foyers_faune_sauvage, 0)}</div>
+            <div class="live-feed-meta">${woahLink}${woah.periode_couverte ? " (" + escapeHtml(woah.periode_couverte) + ")" : ""}</div>
           </article>`);
         }
         const fao = veille.fao_empresi_30j;

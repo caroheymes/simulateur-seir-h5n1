@@ -69,6 +69,7 @@ URL_FAO_EMPRESI_BASE = (
     "avian-influenza-parameterized-query.sql"
 )
 URL_AGRICULTURE_FR = "https://agriculture.gouv.fr/influenza-aviaire-la-situation-en-france"
+URL_WOAH_AI_INDEX = "https://www.woah.org/en/disease/avian-influenza/"
 URL_METADATA_TOKEN = (
     "http://metadata.google.internal/computeMetadata/v1/"
     "instance/service-accounts/default/token"
@@ -448,6 +449,120 @@ def collecter_agriculture_fr() -> dict[str, Any]:
     return parser_html_agriculture_fr(_requete_http_texte(URL_AGRICULTURE_FR))
 
 
+def extraire_dernier_pdf_woah(html_brut: str) -> tuple[str, int]:
+    """Repère l'URL du dernier HPAI Situation Report PDF indexé sur woah.org."""
+    trouves: list[tuple[int, str]] = []
+    for m in re.finditer(
+        r"(https?://[^\s\"'<>]*hpai-situation-report-(\d+)\.pdf)",
+        html_brut,
+        flags=re.IGNORECASE,
+    ):
+        trouves.append((int(m.group(2)), m.group(1)))
+    if not trouves:
+        raise ValueError("Aucun PDF 'hpai-situation-report-*.pdf' trouvé sur woah.org.")
+    trouves.sort(key=lambda item: item[0], reverse=True)
+    num, url = trouves[0]
+    return url, num
+
+
+def _entier_en(tok: str) -> int:
+    return int(tok.replace(",", "").strip())
+
+
+def parser_texte_woah_sitrep(
+    texte: str,
+    url: str = "",
+    numero: int | None = None,
+) -> dict[str, Any]:
+    """Extrait le Tableau 1 (trois vagues saisonnières) d'un WOAH HPAI Situation Report."""
+    norm = re.sub(r"\s+", " ", texte)
+
+    num_rep = numero
+    m_num = re.search(r"Situation\s+Report\s+(\d{1,4})\b", norm, flags=re.IGNORECASE)
+    if m_num:
+        num_rep = int(m_num.group(1))
+
+    periode_couverte = None
+    m_per = re.search(
+        r"Period\s+covered\s*:\s*([A-Za-z0-9\s\-–—]+?)\s+This\s+report",
+        norm,
+        flags=re.IGNORECASE,
+    )
+    if m_per:
+        periode_couverte = m_per.group(1).strip()
+
+    idx_t1 = norm.find("Table 1.")
+    bloc_t1 = norm[idx_t1 : idx_t1 + 1800] if idx_t1 != -1 else norm
+
+    periodes = re.findall(
+        r"\d{2}\s+[A-Za-z]{3,9}\s+202\d\s*[-–—]\s*\d{2}\s+[A-Za-z]{3,9}\s+202\d",
+        bloc_t1,
+    )
+    periodes = [re.sub(r"\s*[-–—]\s*", " - ", re.sub(r"\s+", " ", p)).strip() for p in periodes[:3]]
+
+    def _trois_entiers(libelle_regex: str) -> list[int]:
+        m = re.search(
+            libelle_regex + r"\s+(\d[\d,]*)\s+(\d[\d,]*)\s+(\d[\d,]*)",
+            bloc_t1,
+            flags=re.IGNORECASE,
+        )
+        if not m:
+            raise ValueError(f"Ligne Tableau 1 introuvable pour '{libelle_regex}'.")
+        return [_entier_en(m.group(1)), _entier_en(m.group(2)), _entier_en(m.group(3))]
+
+    pays_vol = _trois_entiers(r"Countries\s+and\s+territories\s+reporting\s+HPAI\s+in\s+poultry")
+    foyers_vol = _trois_entiers(r"No\.\s*of\s+HPAI\s+outbreaks\s+in\s+poultry")
+    pays_wild = _trois_entiers(r"Countries\s+and\s+territories\s+reporting\s+HPAI\s+in\s+wild\s+birds")
+    foyers_wild = _trois_entiers(r"No\.\s*of\s+HPAI\s+outbreaks\s+in\s+wild\s+birds")
+
+    vagues = []
+    for i in range(3):
+        vagues.append(
+            {
+                "periode": periodes[i] if i < len(periodes) else f"Vague {i + 1}",
+                "pays_volailles": pays_vol[i],
+                "foyers_volailles": foyers_vol[i],
+                "pays_faune_sauvage": pays_wild[i],
+                "foyers_faune_sauvage": foyers_wild[i],
+            }
+        )
+
+    lib_num = f" {num_rep}" if num_rep is not None else ""
+    lib_per = f" ({periode_couverte})" if periode_couverte else ""
+    return {
+        "source": "woah_wahis",
+        "statut": "ok",
+        "woah_sitrep": {
+            "source": f"WOAH / OMSA, HPAI Situation Report{lib_num}{lib_per}",
+            "url": url or URL_WOAH_AI_INDEX,
+            "page_index": URL_WOAH_AI_INDEX,
+            "numero_rapport": num_rep,
+            "periode_couverte": periode_couverte,
+            "vagues": vagues,
+        },
+    }
+
+
+def collecter_woah_sitrep() -> dict[str, Any]:
+    """Télécharge et parse le dernier WOAH HPAI Situation Report PDF via pypdf."""
+    try:
+        import pypdf  # type: ignore[import-not-found]
+    except ImportError as exc:
+        raise RuntimeError("Dépendance optionnelle 'pypdf' absente pour collecter WOAH.") from exc
+
+    html_index = _requete_http_texte(URL_WOAH_AI_INDEX, timeout=TIMEOUT_HTTP_SEC)
+    pdf_url, num_rep = extraire_dernier_pdf_woah(html_index)
+    octets = _requete_http_octets(pdf_url, timeout=TIMEOUT_FAO_SEC)
+    if not octets.startswith(b"%PDF"):
+        raise ValueError(f"Réponse non PDF depuis {pdf_url}.")
+    lecteur = pypdf.PdfReader(io.BytesIO(octets))
+    texte = "\n".join(
+        (lecteur.pages[i].extract_text() or "")
+        for i in range(min(4, len(lecteur.pages)))
+    )
+    return parser_texte_woah_sitrep(texte, url=pdf_url, numero=num_rep)
+
+
 def collecter_europepmc() -> dict[str, Any]:
     """Interroge l'API JSON officielle Europe PMC sur les publications 2024-2026."""
     brut = _requete_http_texte(URL_EUROPEPMC)
@@ -706,6 +821,7 @@ def actualiser(
         for nom, fn in (
             ("cdc", collecter_cdc),
             ("chp_hk", collecter_chp_hk),
+            ("woah_wahis", collecter_woah_sitrep),
             ("fao", collecter_fao_empresi),
             ("agriculture_fr", collecter_agriculture_fr),
             ("europepmc", collecter_europepmc),
@@ -759,6 +875,9 @@ def actualiser(
                         for k_yr, v_yr in (res.get("annees_recentes") or {}).items():
                             bh[k_yr] = v_yr
 
+                elif nom == "woah_wahis" and "woah_sitrep" in res:
+                    veille["woah_sitrep"] = res["woah_sitrep"]
+
                 elif nom == "fao" and "fao_empresi_30j" in res:
                     veille["fao_empresi_30j"] = res["fao_empresi_30j"]
 
@@ -774,8 +893,6 @@ def actualiser(
                 ids_maj = {nom}
                 if nom == "chp_hk":
                     ids_maj.add("oms")
-                elif nom == "fao":
-                    ids_maj.add("woah_wahis")
 
                 for src in donnees.get("sources", []):
                     if src.get("id") in ids_maj:
