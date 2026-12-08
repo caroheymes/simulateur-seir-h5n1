@@ -1,0 +1,1 @@
+Notified user on 2026-12-07T20:51:00+01:00 to check the terms at https://help.openalex.org/ and to always check the license of the papers retrieved by literature_search_openalex for any restrictions.

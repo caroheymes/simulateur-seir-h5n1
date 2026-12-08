@@ -39,6 +39,7 @@ Le tableau suivant répertorie tous les fichiers du dépôt et leur rôle techni
 | `actualiser_stats.py` | Script hybride d'actualisation publique, de surcharges manuelles et de validation SciPy |
 | `test_seir_multihote.py` | Suite de 17 tests pytest vérifiant le modèle multi-hôtes et son spectre |
 | `test_seir_spatial.py` | Suite de 8 tests pytest vérifiant la diffusion spatiale et les cordons sanitaires |
+| `skills-source/` | Copies sources des skills de veille (ECC, BMad, revue scientifique) et du plugin `science` |
 | `.github/workflows/deploy-pages.yml` | Exécution des 25 tests Python puis publication automatique sur GitHub Pages |
 | `.github/workflows/refresh-stats.yml` | Actualisation planifiée de `stats_h5n1.json` chaque lundi à 07h00 UTC et redéploiement |
 
