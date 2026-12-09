@@ -337,6 +337,7 @@ def parser_csv_fao_empresi(
             "foyers_faune_sauvage": faune_sauvage,
             "foyers_captifs": captifs,
             "pays_touches": len(pays),
+            "pays_liste": sorted(pays),
             "derniere_observation": derniere_obs or None,
             "tronque_limite_1000": total >= 1000,
         },
@@ -736,6 +737,19 @@ def valider_et_enrichir_scenarios(donnees: dict[str, Any]) -> dict[str, Any]:
                 "deces": deces_oms,
                 "cfr_pct": ind["cfr_oms_pct"],
             }
+
+    # Synchronisation de cohérence sur l'atlas mondial (cas humains A(H5N1))
+    atlas = donnees.get("atlas_mondial")
+    if isinstance(atlas, dict):
+        hum = atlas.get("cas_humains_h5n1")
+        if isinstance(hum, dict):
+            hum["total_cas"] = cas_oms
+            hum["total_deces"] = deces_oms
+            hum["cfr_pct"] = ind["cfr_oms_pct"]
+            pays_hum = hum.get("pays")
+            if isinstance(pays_hum, dict) and isinstance(pays_hum.get("USA"), dict):
+                pays_hum["USA"]["cas"] = cas_us
+                pays_hum["USA"]["deces"] = deces_us
 
     return donnees
 

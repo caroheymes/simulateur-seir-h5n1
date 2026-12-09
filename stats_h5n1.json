@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08T22:02:08Z",
-  "date_coupure": "2026-12-08",
+  "updated_at": "2026-12-09T09:55:32Z",
+  "date_coupure": "2026-12-09",
   "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
   "indicateurs": {
     "cas_oms_cumules": 1011,
@@ -215,6 +215,56 @@
       "type_donnee": "Veille vétérinaire officielle",
       "utilite": "Suit automatiquement le niveau de risque national en France (élevé, modéré ou négligeable) et le décompte des foyers commerciaux et basses-cours de la saison en cours.",
       "statut": "actualise"
+    },
+    {
+      "id": "who_wpro_subtypes",
+      "label": "OMS WPRO et CHP Hong Kong: registre mondial des sous-types aviaires mortels (H5N1, H7N9, H5N6, H5N5, H5N2, H3N8, H10N8, H10N5, H7N7)",
+      "url": "https://www.chp.gov.hk/en/resources/116/284/1242.html",
+      "periode": "2003-2026 (au 8 déc. 2026)",
+      "date_verif": "2026-12-09",
+      "type_donnee": "Données officielles observées",
+      "utilite": "Établit les bilans cumulés mondiaux vérifiés par sous-type aviaire létal chez l'homme (H5N1 1 011/480, H7N9 1 568/616, H5N6 94/58, H5N5 1/1, H5N2 1/1, H3N8 3/1, H10N8 3/2, H10N5 1/1, H7N7 89/1).",
+      "statut": "actualise"
+    },
+    {
+      "id": "daff_australia_2026",
+      "label": "DAFF Australie et Wildlife Health Australia: incursion H5N1 2.3.4.4b en faune sauvage (juin 2026)",
+      "url": "https://www.agriculture.gov.au/biosecurity-trade/pests-diseases-weeds/animal/avian-influenza",
+      "periode": "2025-2026",
+      "date_verif": "2026-12-09",
+      "type_donnee": "Veille vétérinaire officielle",
+      "utilite": "Documente l'arrivée continentale de H5N1 clade 2.3.4.4b en Australie le 20 juin 2026 (après Heard Island fin 2025), sa diffusion en faune sauvage dans 6 États et le maintien du statut indemne en volailles commerciales.",
+      "statut": "actualise"
+    },
+    {
+      "id": "usda_mammals",
+      "label": "USDA-APHIS: registre ouvert des détections HPAI chez les mammifères",
+      "url": "https://www.aphis.usda.gov/livestock-poultry-disease/avian/avian-influenza/hpai-mammals",
+      "periode": "2022-2026",
+      "date_verif": "2026-12-09",
+      "type_donnee": "Veille vétérinaire officielle",
+      "utilite": "Recense par espèce et par État les détections H5N1 chez les mammifères (chats domestiques, bovins laitiers, félidés sauvages, renards, ours, mammifères marins) dans un contexte mondial dépassant 70 espèces.",
+      "statut": "actualise"
+    },
+    {
+      "id": "cdc_nwss_wastewater",
+      "label": "CDC NWSS (H5), SUM'Eau (Santé publique France) et EU-WISH: surveillance des eaux usées",
+      "url": "https://www.cdc.gov/wastewater/emerging-viruses/h5.html",
+      "periode": "2024-2026",
+      "date_verif": "2026-12-09",
+      "type_donnee": "Veille environnementale officielle",
+      "utilite": "Fournit un signal précoce d'ARN H5 en station d'épuration urbaine (sans distinguer la source humaine, laitière ou aviaire sauvage); cadre d'extension européen via EU-WISH et Obépine+.",
+      "statut": "actualise"
+    },
+    {
+      "id": "lesage2024_surfaces",
+      "label": "Le Sage, Lakdawala et al. (2024), Emerg Infect Dis: persistance de H5N1 en lait cru sur surfaces de traite",
+      "url": "https://www.cdc.gov/bird-flu/situation-summary/index.html",
+      "periode": "2024-2025",
+      "date_verif": "2026-12-09",
+      "type_donnee": "Études primaires (comité de lecture)",
+      "utilite": "Démontre la persistance infectieuse de H5N1 plus d'une heure sur inox et caoutchouc en salle de traite ventilée ainsi que le rôle des projections et bioaérosols locaux.",
+      "statut": "reference"
     }
   ],
   "scenarios": [
@@ -2327,6 +2377,572 @@
           "foyers_faune_sauvage": 182
         }
       ]
+    }
+  },
+  "atlas_mondial": {
+    "date_mise_a_jour": "2026-12-09",
+    "reperes_globaux": {
+      "pays_touches_panzootie": "100+",
+      "pays_faune_2025_2026": 61,
+      "pays_volailles_2025_2026": 47,
+      "especes_mammiferes": "70+",
+      "pays_cas_humains_h5n1": 25,
+      "resume": "Plus de 100 pays et territoires touchés depuis 2020 par le clade 2.3.4.4b sur tous les continents (y compris l'Antarctique depuis janvier 2024 et la faune sauvage australienne depuis juin 2026), plus de 70 espèces de mammifères confirmées et 25 pays/territoires avec cas humains A(H5N1) depuis 2003."
+    },
+    "hpai_presence": {
+      "source": "WOAH / OMSA (WAHIS et HPAI SitRep 88, nov. 2026), FAO EMPRES-i+, EFSA XXXVI-XXXVII, USDA-APHIS, DAFF Australie (2020-2026)",
+      "url": "https://www.woah.org/en/disease/avian-influenza/",
+      "volailles_faune_mammiferes": [
+        "USA",
+        "CAN",
+        "MEX",
+        "PER",
+        "CHL",
+        "ARG",
+        "BRA",
+        "URY",
+        "FRA",
+        "GBR",
+        "NLD",
+        "BEL",
+        "DEU",
+        "ESP",
+        "ITA",
+        "POL",
+        "SWE",
+        "NOR",
+        "FIN",
+        "DNK",
+        "IRL",
+        "CHE",
+        "AUT",
+        "CZE",
+        "HUN",
+        "ROU",
+        "RUS",
+        "JPN",
+        "KOR",
+        "CHN",
+        "VNM",
+        "KHM",
+        "IND",
+        "ZAF",
+        "EGY",
+        "NGA",
+        "ISR"
+      ],
+      "volailles_et_faune": [
+        "COL",
+        "ECU",
+        "BOL",
+        "PRY",
+        "VEN",
+        "PAN",
+        "CRI",
+        "NIC",
+        "HND",
+        "GTM",
+        "CUB",
+        "DOM",
+        "PRT",
+        "GRC",
+        "BGR",
+        "HRV",
+        "SVN",
+        "SVK",
+        "LTU",
+        "LVA",
+        "EST",
+        "UKR",
+        "BLR",
+        "MDA",
+        "SRB",
+        "BIH",
+        "ALB",
+        "MKD",
+        "MNE",
+        "XKX",
+        "TUR",
+        "GEO",
+        "AZE",
+        "KAZ",
+        "UZB",
+        "IRN",
+        "IRQ",
+        "SAU",
+        "ARE",
+        "KWT",
+        "OMN",
+        "JOR",
+        "SYR",
+        "PAK",
+        "AFG",
+        "NPL",
+        "BGD",
+        "BTN",
+        "LKA",
+        "MMR",
+        "THA",
+        "LAO",
+        "MYS",
+        "IDN",
+        "PHL",
+        "TWN",
+        "MNG",
+        "PRK",
+        "MAR",
+        "DZA",
+        "TUN",
+        "LBY",
+        "SEN",
+        "MRT",
+        "MLI",
+        "BFA",
+        "NER",
+        "GHA",
+        "CIV",
+        "TGO",
+        "BEN",
+        "GIN",
+        "GNB",
+        "LBR",
+        "SLE",
+        "CMR",
+        "GAB",
+        "NAM",
+        "BWA",
+        "ZWE",
+        "LSO",
+        "MOZ",
+        "KEN",
+        "UGA",
+        "TZA"
+      ],
+      "faune_uniquement_h5n1": [
+        "AUS",
+        "ATF",
+        "FLK",
+        "GRL",
+        "ISL"
+      ],
+      "antarctique_touche": true,
+      "notes_pays": {
+        "FRA": "France: ~22 M de volailles abattues en 2021-2022; vaccination obligatoire des canards dès oct. 2023 (55-61 M/an) ramenant à 15 foyers (2023-2024), 14 (2024-2025) et 9 au 4 déc. 2026 (risque élevé). Premier chat positif confirmé fin 2022 (PB2 E627K) et séroprévalence rurale de 1,8 %.",
+        "USA": "États-Unis: 214,2 M de volailles touchées depuis 2022 (29,1 M en 2026 au 25 nov.), 1 238 troupeaux laitiers dans 22 États, nombreux mammifères (chats, carnivores, rongeurs), 76 cas humains A(H5), 2 décès A(H5N1) et 1 décès A(H5N5).",
+        "AUS": "Australie: première détection continentale de H5N1 clade 2.3.4.4b en faune sauvage le 20 juin 2026 (Australie-Occidentale, après Heard Island fin 2025), diffusé dans 6 États (oiseaux marins et mammifères côtiers). Élevages avicoles commerciaux indemnes de H5N1 (foyers H7 de 2024-2025 éradiqués). 1 cas humain importé en mai 2024.",
+        "CAN": "Canada: ~2,92 M de volailles sur 2025-2026 (CFIA), circulation active en faune sauvage et mammifères depuis déc. 2021, 2 cas humains cumulés dont un adolescent en Colombie-Britannique (nov. 2024, D1.1).",
+        "GBR": "Royaume-Uni: près de 3 M de volailles en 2025 et > 2,1 M sur l'hiver 2025-2026 (EFSA), fortes mortalités d'oiseaux marins (fous de Bassan) et mammifères côtiers; 6 cas humains A(H5N1) cumulés.",
+        "POL": "Pologne: premier producteur avicole de l'UE, très fortement touchée en 2025-2026 (> 11 M de volailles sur déc. 2025 - mai 2026, EFSA) et foyer félin étendu documenté en 2023 (OMS DON476: 29/47 chats positifs).",
+        "NLD": "Pays-Bas: foyer majeur du littoral Mer du Nord en volailles et faune sauvage; 11,8 % de séroprévalence chez les chats errants ruraux (Eurosurveillance 2024); 1 décès humain historique A(H7N7) en 2003.",
+        "ESP": "Espagne: foyers avicoles et faune sauvage; foyer historique documenté en élevage de visons en Galice (2022) avec adaptation mammifère; 2 détections humaines en 2022.",
+        "FIN": "Finlande: épizootie majeure dans des élevages d'animaux à fourrure (visons et renards polaires) documentée en 2023, circulation récurrente en avifaune.",
+        "CHN": "Chine: carrefour historique de multiples sous-types aviaires zoonotiques (H5N1: 58 cas, H7N9: 1 568 cas / 616 décès jusqu'en 2019, H5N6: 93 cas jusqu'en mai 2026, H3N8, H10N8, H10N5, H9N2).",
+        "KHM": "Cambodge: foyer endémique avicole du clade 2.3.2.1e et reprise active des cas humains (96 cumulés, dont 16 cas / 6 décès en 2025 et 15 cas / 3 décès en 2026).",
+        "VNM": "Vietnam: 130 cas humains A(H5N1) cumulés (65 décès OMS), circulation active en volailles et détections récentes chez des félins captifs (tigres et lions en zoos en 2024).",
+        "EGY": "Égypte: premier bilan historique cumulé de cas humains A(H5N1) (359 cas, 120 décès entre 2006 et 2017); endémicité persistante en volailles, aucun cas humain en 2024-2026.",
+        "IDN": "Indonésie: 200 cas humains A(H5N1) cumulés et 168 décès (létalité historique de 84 %), aucun cas humain récent.",
+        "JPN": "Japon: bilans officiels MAFF de ~17,71 M de volailles (2022-2023), 9,32 M (2024-2025) et 5,76 M (2025-2026); détections chez des renards et carnivores sauvages.",
+        "KOR": "Corée du Sud: ~7,12 M de volailles touchées en 2025-2026 (record sur 5 saisons), cas documentés en refuges félins en 2023.",
+        "PER": "Pérou: incursion du clade 2.3.4.4b fin 2022 avec mortalité massive d'oiseaux marins et de milliers d'otaries (lions de mer) sur la côte Pacifique (OFFLU).",
+        "CHL": "Chili: mortalité massive d'oiseaux côtiers et de mammifères marins depuis déc. 2022, 1 cas humain grave documenté en mars 2023.",
+        "ARG": "Argentine: première détection en fév. 2023 puis hécatombe historique des éléphants de mer de péninsule Valdés (fin 2023, > 17 000 animaux selon les estimations OFFLU).",
+        "BRA": "Brésil: première détection en faune sauvage en mai 2023 puis passage en élevages et mammifères marins sur la façade Atlantique Sud.",
+        "MEX": "Mexique: circulation aviaire active, 1 cas humain A(H5N1) en 2025 et premier cas humain mondial A(H5N2) notifié en mai 2024 (OMS DON).",
+        "ZAF": "Afrique du Sud: foyers répétés en volailles commerciales, manchots du Cap et oiseaux côtiers depuis 2021.",
+        "ATF": "Terres australes françaises (Crozet et Kerguelen): confirmation du clade 2.3.4.4b en faune subantarctique (oiseaux marins et éléphants de mer) en 2024-2025.",
+        "ATA": "Antarctique et îles subantarctiques: incursion confirmée en Géorgie du Sud (oct. 2023), sur la péninsule Antarctique (janv. 2024) et aux îles Heard et McDonald (oct. 2025 - janv. 2026)."
+      }
+    },
+    "variants_mortels": {
+      "source": "OMS (WPRO / DON) et CHP Hong Kong Avian Influenza Report Vol. 22 N°49 (8 décembre 2026)",
+      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
+      "note_rectificative": "Sous-types aviaires ayant provoqué au moins un décès humain confirmé dans les registres officiels OMS/CHP (hors A(H9N2), faiblement pathogène chez la volaille et très majoritairement bénin chez l'homme).",
+      "souches": [
+        {
+          "code": "A(H5N1)",
+          "cas": 1011,
+          "deces": 480,
+          "cfr_pct": 47.5,
+          "statut": "Actif (2024-2026)",
+          "zone": "25 pays (monde)",
+          "note": "Principal sous-type panzootique (clades 2.3.4.4b et 2.3.2.1e); 17 cas et 3 décès en 2026 au 5 déc."
+        },
+        {
+          "code": "A(H7N9)",
+          "cas": 1568,
+          "deces": 616,
+          "cfr_pct": 39.3,
+          "statut": "Éteint depuis 2019",
+          "zone": "Chine (+ cas importés)",
+          "note": "Cinq vagues majeures entre 2013 et 2017; jugulé après la vaccination avicole de masse en Chine (dernier cas avril 2019)."
+        },
+        {
+          "code": "A(H5N6)",
+          "cas": 94,
+          "deces": 58,
+          "cfr_pct": 61.7,
+          "statut": "Sporadique (2026)",
+          "zone": "Chine (93), Laos (1)",
+          "note": "Létalité humaine très élevée; dernier cas humain notifié en mai 2026 à Chongqing (Chine)."
+        },
+        {
+          "code": "A(H10N8)",
+          "cas": 3,
+          "deces": 2,
+          "cfr_pct": 66.7,
+          "statut": "Historique (2013-2014)",
+          "zone": "Chine (Jiangxi)",
+          "note": "Trois infections humaines graves liées aux marchés de volailles vivantes, aucun cas depuis 2014."
+        },
+        {
+          "code": "A(H3N8) aviaire",
+          "cas": 3,
+          "deces": 1,
+          "cfr_pct": 33.3,
+          "statut": "Historique (2022-2023)",
+          "zone": "Chine",
+          "note": "Souche d'origine aviaire (distincte de la grippe équine H3N8); dernier cas en février 2023."
+        },
+        {
+          "code": "A(H5N5)",
+          "cas": 1,
+          "deces": 1,
+          "cfr_pct": 100.0,
+          "statut": "Récent (nov. 2025)",
+          "zone": "États-Unis (Washington)",
+          "note": "Premier cas humain mondial confirmé, mortel, notifié par le CDC et l'OMS en novembre 2025."
+        },
+        {
+          "code": "A(H5N2)",
+          "cas": 1,
+          "deces": 1,
+          "cfr_pct": 100.0,
+          "statut": "Récent (mai 2024)",
+          "zone": "Mexique",
+          "note": "Premier cas humain mondial confirmé (OMS DON); patient présentant de lourdes comorbidités."
+        },
+        {
+          "code": "A(H10N5)",
+          "cas": 1,
+          "deces": 1,
+          "cfr_pct": 100.0,
+          "statut": "Récent (fin 2023 / 2024)",
+          "zone": "Chine (Anhui / Zhejiang)",
+          "note": "Co-infection documentée avec la grippe saisonnière A(H3N2), notifiée à l'OMS début 2024."
+        },
+        {
+          "code": "A(H7N7)",
+          "cas": 89,
+          "deces": 1,
+          "cfr_pct": 1.1,
+          "statut": "Historique (2003)",
+          "zone": "Pays-Bas",
+          "note": "Épizootie avicole néerlandaise de 2003: conjonctivites chez des travailleurs et 1 décès (vétérinaire)."
+        }
+      ],
+      "pays": {
+        "CHN": {
+          "niveau": "multi",
+          "souches": [
+            "A(H5N1)",
+            "A(H7N9)",
+            "A(H5N6)",
+            "A(H10N8)",
+            "A(H3N8)",
+            "A(H10N5)"
+          ],
+          "detail": "6 sous-types aviaires mortels documentés depuis 2003: H7N9 (1 568 cas / 616 décès jusqu'en 2019), H5N6 (93 cas, dernier mai 2026), H5N1 (58 cas), H10N8 (3/2), H3N8 aviaire (3/1) et H10N5 (1/1)."
+        },
+        "USA": {
+          "niveau": "multi",
+          "souches": [
+            "A(H5N1)",
+            "A(H5N5)"
+          ],
+          "detail": "2 sous-types mortels documentés en 2025-2026: A(H5N1) (2 décès: Louisiane janv. 2025 D1.1 et Washington nov. 2026 B3.13) et A(H5N5) (1 décès, Washington nov. 2025)."
+        },
+        "LAO": {
+          "niveau": "multi",
+          "souches": [
+            "A(H5N1)",
+            "A(H5N6)"
+          ],
+          "detail": "Cas mortels documentés pour A(H5N1) (3 cas cumulés) et 1 cas humain confirmé A(H5N6)."
+        },
+        "MEX": {
+          "niveau": "multi",
+          "souches": [
+            "A(H5N1)",
+            "A(H5N2)"
+          ],
+          "detail": "Premier cas humain mondial mortel A(H5N2) (mai 2024, avec comorbidités) et 1 cas humain A(H5N1) en 2025."
+        },
+        "EGY": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 359 cas cumulés et 120 décès OMS (2006-2017)."
+        },
+        "IDN": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 200 cas cumulés et 168 décès OMS (2005-2017, CFR 84 %)."
+        },
+        "VNM": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 130 cas cumulés et 65 décès OMS (dont cas récents 2024-2025)."
+        },
+        "KHM": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 96 cas cumulés dont 16 cas / 6 décès en 2025 et 15 cas / 3 décès en 2026 (clade 2.3.2.1e)."
+        },
+        "THA": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 25 cas cumulés et 17 décès historiques OMS (2004-2006)."
+        },
+        "TUR": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 12 cas et 4 décès historiques OMS (2006)."
+        },
+        "AZE": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 8 cas et 5 décès historiques OMS (2006)."
+        },
+        "BGD": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 16 cas cumulés (dont décès historique OMS et détections sporadiques récentes)."
+        },
+        "IND": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 4 cas cumulés dont décès confirmés OMS."
+        },
+        "IRQ": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 3 cas et 2 décès historiques OMS (2006)."
+        },
+        "PAK": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 3 cas et 1 décès historique OMS (2007)."
+        },
+        "CAN": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 1 décès importé historique (2014) et 1 cas grave survivant en Colombie-Britannique (nov. 2024)."
+        },
+        "NGA": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 1 cas mortel historique OMS (2007)."
+        },
+        "NPL": {
+          "niveau": "h5n1",
+          "souches": [
+            "A(H5N1)"
+          ],
+          "detail": "A(H5N1): 1 cas mortel historique OMS (2019)."
+        },
+        "NLD": {
+          "niveau": "h7n7",
+          "souches": [
+            "A(H7N7)"
+          ],
+          "detail": "A(H7N7): 89 infections humaines et 1 décès (vétérinaire) lors de l'épizootie avicole de 2003."
+        }
+      }
+    },
+    "cas_humains_h5n1": {
+      "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°49 (8 décembre 2026, Tableau 4, cumul nov. 2003 - 5 déc. 2026)",
+      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf",
+      "total_cas": 1011,
+      "total_deces": 480,
+      "cfr_pct": 47.5,
+      "nb_pays": 25,
+      "pays": {
+        "EGY": {
+          "cas": 359,
+          "deces": 120,
+          "recent_2024_2026": false,
+          "note": "Foyer historique majeur (2006-2017); 0 cas humain en 2024-2026."
+        },
+        "IDN": {
+          "cas": 200,
+          "deces": 168,
+          "recent_2024_2026": false,
+          "note": "Foyer historique majeur (2005-2017, CFR 84 %); 0 cas récent."
+        },
+        "VNM": {
+          "cas": 130,
+          "deces": 65,
+          "recent_2024_2026": true,
+          "note": "Cas récents en 2024 et 2025 (2 cas / 1 décès en 2025, 0 en 2026)."
+        },
+        "KHM": {
+          "cas": 96,
+          "deces": null,
+          "recent_2024_2026": true,
+          "note": "Foyer actif clade 2.3.2.1e: 16 cas (6 décès) en 2025 et 15 cas (3 décès) en 2026."
+        },
+        "USA": {
+          "cas": 76,
+          "deces": 2,
+          "recent_2024_2026": true,
+          "note": "Foyers laitiers B3.13 et aviaires D1.1 (2024-2026): 76 cas A(H5), 2 décès A(H5N1) + 1 décès A(H5N5) hors cumul H5N1."
+        },
+        "CHN": {
+          "cas": 58,
+          "deces": null,
+          "recent_2024_2026": true,
+          "note": "Inclut 2 cas détectés à Hong Kong et 3 cas importés du Vietnam (note CHP Vol. 22 N°49)."
+        },
+        "THA": {
+          "cas": 25,
+          "deces": 17,
+          "recent_2024_2026": false,
+          "note": "Foyer historique (2004-2006); aucun cas humain récent."
+        },
+        "BGD": {
+          "cas": 16,
+          "deces": null,
+          "recent_2024_2026": true,
+          "note": "Cas sporadiques suivis par l'OMS en Asie du Sud."
+        },
+        "TUR": {
+          "cas": 12,
+          "deces": 4,
+          "recent_2024_2026": false,
+          "note": "Épisode historique de 2006."
+        },
+        "AZE": {
+          "cas": 8,
+          "deces": 5,
+          "recent_2024_2026": false,
+          "note": "Épisode historique de 2006."
+        },
+        "GBR": {
+          "cas": 6,
+          "deces": 0,
+          "recent_2024_2026": true,
+          "note": "Expositions professionnelles avicoles détectées par l'UKHSA (2022-2026)."
+        },
+        "IND": {
+          "cas": 4,
+          "deces": null,
+          "recent_2024_2026": true,
+          "note": "Cas humains sporadiques confirmés (2021-2026)."
+        },
+        "IRQ": {
+          "cas": 3,
+          "deces": 2,
+          "recent_2024_2026": false,
+          "note": "Épisode historique (2006)."
+        },
+        "LAO": {
+          "cas": 3,
+          "deces": 2,
+          "recent_2024_2026": false,
+          "note": "Cas historiques confirmés par l'OMS."
+        },
+        "PAK": {
+          "cas": 3,
+          "deces": 1,
+          "recent_2024_2026": false,
+          "note": "Épisode historique (2007)."
+        },
+        "CAN": {
+          "cas": 2,
+          "deces": 1,
+          "recent_2024_2026": true,
+          "note": "1 cas mortel importé (2014) et 1 cas grave chez un adolescent en Colombie-Britannique (nov. 2024, D1.1)."
+        },
+        "ESP": {
+          "cas": 2,
+          "deces": 0,
+          "recent_2024_2026": false,
+          "note": "2 travailleurs avicoles positifs par prélèvement nasal en 2022 (ECDC)."
+        },
+        "AUS": {
+          "cas": 1,
+          "deces": 0,
+          "recent_2024_2026": true,
+          "note": "1 cas humain importé en mai 2024 (enfant revenu d'Inde, clade 2.3.2.1a); 0 cas acquis localement."
+        },
+        "CHL": {
+          "cas": 1,
+          "deces": 0,
+          "recent_2024_2026": false,
+          "note": "1 cas grave en mars 2023 lié au clade 2.3.4.4b côtier."
+        },
+        "DJI": {
+          "cas": 1,
+          "deces": 0,
+          "recent_2024_2026": false,
+          "note": "1 cas historique (2006)."
+        },
+        "ECU": {
+          "cas": 1,
+          "deces": 0,
+          "recent_2024_2026": false,
+          "note": "1 cas pédiatrique en janvier 2023 (clade 2.3.4.4b)."
+        },
+        "MEX": {
+          "cas": 1,
+          "deces": null,
+          "recent_2024_2026": true,
+          "note": "1 cas humain A(H5N1) en 2025 (en plus du cas A(H5N2) de mai 2024)."
+        },
+        "MMR": {
+          "cas": 1,
+          "deces": 0,
+          "recent_2024_2026": false,
+          "note": "1 cas historique (2007)."
+        },
+        "NPL": {
+          "cas": 1,
+          "deces": 1,
+          "recent_2024_2026": false,
+          "note": "1 cas mortel historique (2019)."
+        },
+        "NGA": {
+          "cas": 1,
+          "deces": 1,
+          "recent_2024_2026": false,
+          "note": "1 cas mortel historique (2007)."
+        }
+      }
     }
   }
 }
