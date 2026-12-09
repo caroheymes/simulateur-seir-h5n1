@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Observatoire pédagogique de la grippe aviaire - Simulateur SEIR</title>
+  <title>Grippe aviaire: données consolidées</title>
   <style>
     :root {
       --bg-page: #f5f4ef;
@@ -1838,8 +1838,16 @@
       margin-bottom: 10px;
     }
 
-    /* Mode Lecture claire (grand public) et transparence des sources */
+    /* Mode public 100 % données observées et transparence des sources (Option A) */
     body.mode-simple .expert-only {
+      display: none !important;
+    }
+
+    body.mode-simple #simpleVerdictCard,
+    body.mode-simple #simpleKpiGrid,
+    body.mode-simple #simpleControlsBar,
+    body.mode-simple #trajectoriesPanel,
+    body.mode-simple #surveillanceMemMassPanel {
       display: none !important;
     }
 
@@ -1857,24 +1865,154 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
-    body.mode-simple #trajectoriesPanel {
+    body.mode-simple #sourcesTransparencyPanel {
       order: 1;
     }
 
-    body.mode-simple #surveillanceMemMassPanel {
+    body.mode-simple #authorAboutPanel {
       order: 2;
-    }
-
-    body.mode-simple #surveillanceMemMassPanel.simple-hide-mem {
-      display: none !important;
-    }
-
-    body.mode-simple #sourcesTransparencyPanel {
-      order: 3;
     }
 
     body.mode-simple .surv-bottom-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      min-height: 30px;
+      min-width: 38px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: none;
+      background-color: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 2px rgba(21, 25, 33, 0.12);
+    }
+
+    .btn-link-cta {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .atlas-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .atlas-filter-bar[hidden] {
+      display: none !important;
+    }
+
+    .atlas-country-card .badge {
+      white-space: normal;
+      max-width: 100%;
+      line-height: 1.3;
+    }
+
+    .author-panel {
+      margin-top: 2px;
+    }
+
+    .author-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .author-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border-strong);
+      background-color: #13213c;
+      flex-shrink: 0;
+    }
+
+    .author-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .author-headline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .author-name {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .author-pitch {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .author-frugal {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .author-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 780px) {
+      .author-card {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: left;
+      }
+
+      .author-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
     }
 
     .mode-switcher {
@@ -2888,21 +3026,28 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-block">
-        <p class="brand-eyebrow simple-only">Observatoire pédagogique de la grippe aviaire</p>
+        <p class="brand-eyebrow simple-only" id="brandEyebrowSimple">Sources officielles (OMS, OMSA, FAO, CDC, EFSA)</p>
         <p class="brand-eyebrow expert-only">Dynamique compartimentale et nouvelle génération</p>
-        <h1 class="brand-title simple-only">Comprendre la propagation de la grippe et les seuils d'alerte</h1>
+        <h1 class="brand-title simple-only" id="brandTitleSimple">Grippe aviaire: données consolidées - 9 décembre 2026</h1>
         <h1 class="brand-title expert-only">Simulateur SEIR multi-populations, grippe humaine et analyse spectrale K = F V<sup>-1</sup></h1>
-        <p class="brand-sub simple-only">Scénarios calibrés sur des études scientifiques publiées pour voir quand une épidémie démarre, d'où viennent les chiffres et comment agir.</p>
+        <p class="brand-sub simple-only" id="brandSubSimple">Actualisation automatique chaque lundi. Indicateurs officiels actualisés chaque lundi; atlas par pays consolidé au 9 décembre 2026.</p>
         <p class="brand-sub expert-only">Scénarios zoonotiques H5N1 et grippe humaine (saisonnière et pandémique), rayon spectral exact, propagation spatiale et seuils opérationnels MEM corrigés / MASS</p>
       </div>
       <div class="topbar-actions">
-        <div class="mode-switcher" role="group" aria-label="Niveau de lecture de l'interface">
-          <button type="button" class="mode-btn" data-ui-mode="simple" aria-pressed="true">Lecture généraliste</button>
-          <button type="button" class="mode-btn" data-ui-mode="expert" aria-pressed="false">Mode expert</button>
+        <div class="lang-switcher simple-only" role="group" aria-label="Langue de l'interface / Interface language">
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <div class="mode-switcher expert-only" role="group" aria-label="Niveau de lecture de l'interface">
+          <button type="button" class="mode-btn" data-ui-mode="simple" aria-pressed="false">Vue publique</button>
+          <button type="button" class="mode-btn" data-ui-mode="expert" aria-pressed="true">Mode expert</button>
         </div>
         <button type="button" class="btn" id="btnJumpSources" title="Aller au tableau complet des sources, dates et définitions">
           Sources et dates
         </button>
+        <a class="btn btn-primary btn-link-cta simple-only" id="btnExpertOnRequest" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer" title="Simulateur SEIR multi-populations et analyse spectrale disponibles sur demande via LinkedIn">
+          Mode expert sur demande
+        </a>
         <button type="button" class="btn expert-only" id="btnFreezeRef" title="Figer le scénario courant comme référence A pour visualiser les écarts">
           Figer référence (A)
         </button>
@@ -2912,14 +3057,14 @@
         <button type="button" class="btn expert-only" id="btnExportPy">
           Exporter script Python
         </button>
-        <button type="button" class="btn btn-primary" id="btnResetScenario">
+        <button type="button" class="btn btn-primary expert-only" id="btnResetScenario">
           Réinitialiser
         </button>
       </div>
     </div>
   </header>
 
-  <nav class="scenario-strip" aria-label="Entrées thématiques et scénarios épidémiologiques">
+  <nav class="scenario-strip expert-only" aria-label="Scénarios épidémiologiques (mode expert)">
     <div class="scenario-strip-inner">
       <span class="strip-label simple-only">Entrées</span>
       <span class="strip-label expert-only">Hypothèses</span>
@@ -2930,15 +3075,15 @@
   <main class="workspace">
     <section class="surveillance-strip" aria-label="Chiffres officiels observés sur la grippe aviaire H5N1">
       <div class="surveillance-metrics" id="surveillanceMetrics">
-        <span class="badge badge-safe">Données officielles observées (H5N1)</span>
-        <span>OMS / CHP (2003-2026): <strong id="statOms">-</strong></span>
-        <span>États-Unis (2024-2026): <strong id="statUs">-</strong></span>
-        <span>Élevages laitiers US: <strong id="statFarms">-</strong></span>
-        <span>Contagion entre humains (R<sub>0</sub> médian): <strong id="statR0Human">-</strong></span>
+        <span class="badge badge-safe" id="stripObsBadge">Données officielles observées (H5N1)</span>
+        <span><span id="lblStatOms">OMS / CHP (2003-2026)</span>: <strong id="statOms">-</strong></span>
+        <span><span id="lblStatUs">États-Unis (2024-2026)</span>: <strong id="statUs">-</strong></span>
+        <span><span id="lblStatFarms">Élevages laitiers US</span>: <strong id="statFarms">-</strong></span>
+        <span><span id="lblStatR0Human">Contagion entre humains (R<sub>0</sub> médian)</span>: <strong id="statR0Human">-</strong></span>
         <span id="statInterhuman"></span>
       </div>
       <div class="surveillance-actions">
-        <span class="badge badge-neutral mono" id="statsSourceBadge">Source: repli embarqué</span>
+        <span class="badge badge-neutral mono" id="statsSourceBadge">Actualisation automatique chaque lundi</span>
         <button type="button" class="btn btn-sm simple-only" id="btnJumpSourcesStrip">Voir toutes les sources</button>
         <button type="button" class="btn btn-sm expert-only" id="btnReloadStats">Recharger stats</button>
         <button type="button" class="btn btn-sm expert-only" id="btnImportStats">Importer JSON</button>
@@ -2946,31 +3091,34 @@
       </div>
     </section>
 
-    <!-- Bloc prioritaire Lecture généraliste: Atlas mondial de présence (3 cartes simples par pays, sans flux complexes) -->
+    <!-- Bloc prioritaire vue publique: Atlas mondial de présence (3 cartes simples par pays, 100 % données observées) -->
     <section class="panel atlas-panel simple-only" id="globalAtlasPanel" aria-label="Atlas mondial de la grippe aviaire (données officielles observées)">
       <div class="panel-header">
         <div>
           <h2 class="panel-title" id="atlasTitle">Atlas mondial: pays touchés par la grippe aviaire (2020-2026)</h2>
           <p class="panel-subtitle" id="atlasSubtitle">Données officielles observées (WOAH / OMSA, FAO, EFSA, USDA, DAFF, CHP Hong Kong). Cliquez sur un pays pour lire sa fiche.</p>
         </div>
-        <div class="atlas-map-switcher" role="group" aria-label="Choisir la carte mondiale affichée">
-          <button type="button" class="atlas-map-btn" data-atlas-map="pays_touches" aria-pressed="true">1. Pays touchés (HPAI)</button>
-          <button type="button" class="atlas-map-btn" data-atlas-map="variants_mortels" aria-pressed="false">2. Variants mortels (homme)</button>
-          <button type="button" class="atlas-map-btn" data-atlas-map="cas_humains" aria-pressed="false">3. Cas humains A(H5N1)</button>
+        <div class="atlas-header-actions">
+          <div class="atlas-map-switcher" role="group" aria-label="Choisir la carte mondiale affichée">
+            <button type="button" class="atlas-map-btn" data-atlas-map="pays_touches" id="btnAtlasMap1" aria-pressed="true">1. Pays touchés (HPAI)</button>
+            <button type="button" class="atlas-map-btn" data-atlas-map="variants_mortels" id="btnAtlasMap2" aria-pressed="false">2. Variants mortels (homme)</button>
+            <button type="button" class="atlas-map-btn" data-atlas-map="cas_humains" id="btnAtlasMap3" aria-pressed="false">3. Cas humains A(H5N1)</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnExportAtlasPng" title="Télécharger la carte active en image PNG haute définition">Exporter la carte (PNG)</button>
         </div>
       </div>
 
       <div class="panel-body">
-        <div class="atlas-theme-ribbon" id="atlasThemeRibbon" aria-label="Chiffres clés de l'entrée thématique active"></div>
+        <div class="atlas-theme-ribbon" id="atlasThemeRibbon" aria-label="Indicateurs clés de la carte active"></div>
 
         <div class="atlas-layout">
           <div class="atlas-stage-col">
             <div class="atlas-filter-bar" id="atlasFilterBar">
               <span id="atlasFilterHint">Vue complète: volailles, faune sauvage et mammifères (plus de 100 pays/territoires depuis 2020)</span>
               <div class="segmented" role="group" aria-label="Filtre de mise en évidence sur la carte des pays touchés">
-                <button type="button" class="seg-btn" data-atlas-focus="tous" aria-pressed="true">Tous compartiments</button>
-                <button type="button" class="seg-btn" data-atlas-focus="faune" aria-pressed="false">Faune sauvage</button>
-                <button type="button" class="seg-btn" data-atlas-focus="mammiferes" aria-pressed="false">Mammifères</button>
+                <button type="button" class="seg-btn" data-atlas-focus="tous" id="btnAtlasFocusAll" aria-pressed="true">Tous compartiments</button>
+                <button type="button" class="seg-btn" data-atlas-focus="faune" id="btnAtlasFocusWild" aria-pressed="false">Faune sauvage</button>
+                <button type="button" class="seg-btn" data-atlas-focus="mammiferes" id="btnAtlasFocusMammals" aria-pressed="false">Mammifères</button>
               </div>
             </div>
 
@@ -2994,8 +3142,8 @@
         </div>
 
         <div class="panel-source-foot" id="atlasSourceFoot">
-          <span><strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> <a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH / OMSA</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 N°49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.</span>
-          <button type="button" class="btn btn-sm" id="btnOpenExpertFlowMap">Simulation spatiale par flux (Mode expert)</button>
+          <span id="atlasSourceFootText"><strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> <a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH / OMSA</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 N°49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.</span>
+          <a class="btn btn-sm btn-link-cta" id="btnAtlasExpertRequest" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer">Modélisation SEIR (sur demande)</a>
         </div>
       </div>
     </section>
@@ -3655,32 +3803,32 @@
           </section>
         </div>
 
-        <!-- Bloc 4: Transparence complète des sources, dates et glossaire (visible dans tous les modes) -->
+        <!-- Bloc 4: Transparence complète des sources, dates et glossaire (visible dans tous les modes, zéro floutage) -->
         <section class="panel" id="sourcesTransparencyPanel" aria-label="Origine des données, dates, sources scientifiques et glossaire">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">D'où viennent les données, de quand datent-elles et à quoi servent-elles?</h2>
-              <p class="panel-subtitle">Distinction explicite entre chiffres officiels observés, simulations calibrées et références historiques, avec liens vérifiables</p>
+              <h2 class="panel-title" id="sourcesTitle">Origine des données, dates de vérification et registre des 25 sources officielles</h2>
+              <p class="panel-subtitle" id="sourcesSubtitle">Transparence intégrale sur les bulletins officiels consolidés, la cadence hebdomadaire d'actualisation et les liens vérifiables</p>
             </div>
-            <span class="badge badge-safe mono" id="sourcesLastCheckedBadge">Dernière vérification: 2026-12-08</span>
+            <span class="badge badge-safe mono" id="sourcesLastCheckedBadge">Dernière vérification: 2026-12-09</span>
           </div>
           <div class="panel-body">
             <div class="nature-grid">
               <article class="nature-card nature-obs">
-                <h3>1. Données officielles observées</h3>
-                <p>Le bandeau supérieur sur la grippe aviaire H5N1 reprend les comptages officiels consolidés par l'OMS, le CHP de Hong Kong (au 5 décembre 2026), le CDC, l'USDA, l'ECDC, l'EFSA et la WOAH. Ce sont des cas et des foyers réellement recensés, pas des projections.</p>
-              </article>
-              <article class="nature-card nature-sim">
-                <h3>2. Simulations mathématiques calibrées</h3>
-                <p>Toutes les courbes de vagues (grippe hivernale, pandémies 2009 et 1918, vaccination pédiatrique, scénarios H5N1) sont calculées par un modèle SEIR calibré sur des études à comité de lecture. Elles permettent de comparer des décisions et des ordres de grandeur, pas de prédire le nombre exact de malades demain.</p>
+                <h3 id="natureCard1Title">1. Données officielles observées</h3>
+                <p id="natureCard1Text">Cette page publique consolide exclusivement des comptages et bulletins officiels vérifiés (OMS, CHP Hong Kong, OMSA/WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australie, DGAL France). Ce sont des cas et des foyers recensés, pas des prédictions.</p>
               </article>
               <article class="nature-card nature-ref">
-                <h3>3. Saisons de référence et seuils d'alerte</h3>
-                <p>Les paliers d'intensité européens (MEM corrigé) et le feu tricolore français (MASS) s'appuient sur 8 saisons hivernales de référence calibrées (2015-2023, hors hivers COVID 2020-2022) sur les ordres de grandeur du réseau Sentinelles.</p>
+                <h3 id="natureCard2Title">2. Actualisation hebdomadaire et périmètre</h3>
+                <p id="natureCard2Text">Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi à 06h00 UTC (07h00 heure de Paris en hiver). La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.</p>
+              </article>
+              <article class="nature-card nature-sim">
+                <h3 id="natureCard3Title">3. Mode expert (simulateur SEIR) sur demande</h3>
+                <p id="natureCard3Text">Pour garder une façade publique strictement factuelle, le simulateur compartimental SEIR multi-populations, l'analyse spectrale et la carte de flux ne sont pas exposés ici. Un accès démonstration est disponible sur demande via LinkedIn.</p>
               </article>
             </div>
 
-            <h3 class="epizootic-heading">Repères épizootiques fiabilisés (volailles, faune sauvage et interface féline)</h3>
+            <h3 class="epizootic-heading" id="epizooticHeading">Repères épizootiques fiabilisés (volailles, faune sauvage et interface mammifères)</h3>
             <p class="epizootic-note" id="epizooticHumanNote"></p>
             <div class="live-feeds-grid" id="liveFeedsGrid" aria-label="Flux hebdomadaires automatisés"></div>
             <div class="epizootic-grid" id="epizooticCardsGrid"></div>
@@ -3689,11 +3837,11 @@
               <table class="sources-table" aria-label="Liste complète des sources scientifiques et officielles avec périodes et dates de vérification">
                 <thead>
                   <tr>
-                    <th>Source (lien cliquable)</th>
-                    <th>Période couverte</th>
-                    <th>Vérifié le</th>
-                    <th>Nature</th>
-                    <th>Pourquoi cette source est utile ici</th>
+                    <th id="thSrcLink">Source (lien cliquable)</th>
+                    <th id="thSrcPeriod">Période couverte</th>
+                    <th id="thSrcDate">Vérifié le</th>
+                    <th id="thSrcNature">Nature</th>
+                    <th id="thSrcUtility">Pourquoi cette source est utile ici</th>
                   </tr>
                 </thead>
                 <tbody id="sourcesTableBody"></tbody>
@@ -3702,7 +3850,7 @@
 
             <details class="audit-details" id="sourcesAuditDetails">
               <summary>
-                <span>Journal d'audit et de fiabilisation des sources complémentaires (9 pièces vérifiées le 8 décembre 2026)</span>
+                <span id="auditSummaryTitle">Journal d'audit et de fiabilisation des sources complémentaires (9 pièces vérifiées le 8 décembre 2026)</span>
                 <span class="badge badge-neutral" id="sourcesAuditSummaryBadge">Afficher le détail</span>
               </summary>
               <div class="audit-details-body">
@@ -3710,9 +3858,9 @@
                   <table class="sources-table" aria-label="Bilan d'audit des neuf pièces examinées lors de la fiabilisation">
                     <thead>
                       <tr>
-                        <th>Pièce auditée</th>
-                        <th>Verdict</th>
-                        <th>Motif d'audit et correction appliquée</th>
+                        <th id="thAuditPiece">Pièce auditée</th>
+                        <th id="thAuditVerdict">Verdict</th>
+                        <th id="thAuditReason">Motif d'audit et correction appliquée</th>
                       </tr>
                     </thead>
                     <tbody id="sourcesAuditTableBody"></tbody>
@@ -3721,28 +3869,60 @@
               </div>
             </details>
 
-            <h3 class="glossary-heading">Glossaire express (5 notions utiles sans jargon médical)</h3>
+            <h3 class="glossary-heading" id="glossaryHeading">Glossaire express (repères sans jargon médical)</h3>
             <div class="glossary-grid">
               <article class="glossary-card">
-                <h4 class="glossary-term">R<sub>0</sub> et R<sub>e</sub> (contagiosité)</h4>
-                <p class="glossary-def">Nombre moyen de personnes contaminées par un seul malade. Au-dessus de 1, la vague grandit; en dessous de 1, l'épidémie s'éteint naturellement. R<sub>e</sub> tient compte des personnes déjà immunisées ou vaccinées.</p>
+                <h4 class="glossary-term" id="glossTerm1">HPAI et clade 2.3.4.4b</h4>
+                <p class="glossary-def" id="glossDef1">Grippe aviaire hautement pathogène (HPAI) provoquant une forte mortalité chez les oiseaux. La lignée 2.3.4.4b de A(H5N1) circule depuis 2020-2021 sur tous les continents, y compris l'Antarctique et l'Australie sauvage depuis juin 2026.</p>
               </article>
               <article class="glossary-card">
+                <h4 class="glossary-term" id="glossTerm2">Létalité observée (CFR)</h4>
+                <p class="glossary-def" id="glossDef2">Part des cas confirmés qui décèdent. Sur A(H5N1), elle atteint 47,5 % dans le bilan cumulé OMS/CHP depuis 2003 (480 décès pour 1 011 cas), mais 2,6 % sur les cas A(H5N1) détectés tôt aux États-Unis (2 décès H5N1 et 1 décès H5N5 sur 76 cas A(H5)).</p>
+              </article>
+              <article class="glossary-card">
+                <h4 class="glossary-term" id="glossTerm3">R<sub>0</sub> humain (contagiosité)</h4>
+                <p class="glossary-def" id="glossDef3">Nombre moyen de personnes contaminées par un seul malade. Au-dessus de 1, une chaîne interhumaine s'entretient; aujourd'hui pour H5N1, le R<sub>0</sub> humain reste estimé très inférieur à 1 (aucune transmission interhumaine soutenue documentée).</p>
+              </article>
+              <article class="glossary-card expert-only">
                 <h4 class="glossary-term">Taux d'attaque</h4>
-                <p class="glossary-def">Pourcentage de la population qui attrape l'infection sur l'ensemble de la vague. Un taux d'attaque de 35 % signifie que 35 personnes sur 100 ont été infectées (avec ou sans symptômes visibles).</p>
+                <p class="glossary-def">Pourcentage de la population qui attrape l'infection sur l'ensemble d'une vague simulée (avec ou sans symptômes visibles).</p>
               </article>
-              <article class="glossary-card">
-                <h4 class="glossary-term">Létalité (CFR)</h4>
-                <p class="glossary-def">Part des malades confirmés qui décèdent. Sur H5N1, elle atteint 47,5 % dans le bilan historique mondial OMS/CHP au 5 décembre 2026 (480 décès pour 1 011 cas), mais 2,6 % sur les cas récents détectés tôt aux États-Unis (2 décès A(H5N1) sur 76 cas, plus 1 décès A(H5N5)).</p>
-              </article>
-              <article class="glossary-card">
+              <article class="glossary-card expert-only">
                 <h4 class="glossary-term">Seuil MEM corrigé (Europe)</h4>
                 <p class="glossary-def">Calcul statistique qui classe l'intensité d'un hiver (faible, moyen, élevé, très élevé). La correction de Bracher et Littek (2024) supprime un biais qui faisait passer trop souvent une grippe habituelle pour "très élevée".</p>
               </article>
-              <article class="glossary-card">
+              <article class="glossary-card expert-only">
                 <h4 class="glossary-term">Consensus MASS (Santé publique France)</h4>
                 <p class="glossary-def">Feu tricolore officiel français croisant 3 réseaux médicaux (Sentinelles, SOS Médecins, urgences OSCOUR) et 3 modèles statistiques (9 alarmes au total) avant de déclarer le passage en pré-épidémie ou en épidémie.</p>
               </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bloc 5A: À propos de l'autrice, frugalité technique et contact LinkedIn -->
+        <section class="panel author-panel" id="authorAboutPanel" aria-label="À propos de l'autrice et contact">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="authorSectionTitle">À propos et méthode</h2>
+              <p class="panel-subtitle" id="authorSectionSub">Conception, automatisation et demande d'accès au mode expert</p>
+            </div>
+            <span class="badge badge-neutral mono" id="authorFrugalBadge">Coût d'hébergement et collecte: 0 EUR</span>
+          </div>
+          <div class="panel-body">
+            <div class="author-card">
+              <img class="author-avatar" src="avatar_caroline.png" alt="Caroline Heymes" width="84" height="84" loading="lazy">
+              <div class="author-meta">
+                <div class="author-headline">
+                  <h3 class="author-name">Caroline Heymes</h3>
+                  <span class="badge badge-human">AI Forward Engineer</span>
+                </div>
+                <p class="author-pitch" id="authorPitch">Écouter, comprendre et traduire un sujet complexe avec l'IA pour transformer la manière de travailler en entreprise.</p>
+                <p class="author-frugal" id="authorFrugalNote">Architecture statique automatisée: collecte hebdomadaire (GitHub Actions) et hébergement à coût nul. Cette page publique présente exclusivement des données officielles observées; le simulateur SEIR multi-populations (mode expert) est disponible sur demande.</p>
+              </div>
+              <div class="author-actions">
+                <a class="btn btn-primary btn-link-cta" id="btnAuthorLinkedin" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer">Contacter sur LinkedIn</a>
+                <a class="btn btn-sm btn-link-cta" id="btnAuthorGithub" href="https://github.com/caroheymes" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
             </div>
           </div>
         </section>
@@ -7213,9 +7393,12 @@
 
     const appState = {
       uiMode: "simple", // simple | expert
+      lang: "fr", // fr | en
       thematicTab: "volailles", // volailles | oiseaux_sauvages | mammiferes | humains
       activeSources: DEFAULT_STATS_PAYLOAD.sources,
       lastDateCoupure: DEFAULT_STATS_PAYLOAD.date_coupure,
+      lastPayload: DEFAULT_STATS_PAYLOAD,
+      lastSourceLabel: "Repli embarqué",
       scenarioId: "h2_h5n1_actuel",
       categorie: "zoonose_h5n1",
       horizon: 120,
@@ -7354,14 +7537,38 @@
 
     function fmtNum(v, digits = 2) {
       if (!Number.isFinite(v)) return "-";
-      return v.toLocaleString("fr-FR", {
+      const locale = appState.lang === "en" ? "en-GB" : "fr-FR";
+      return v.toLocaleString(locale, {
         minimumFractionDigits: digits,
         maximumFractionDigits: digits,
       });
     }
 
     function fmtPct(frac, digits = 1) {
-      return `${fmtNum(frac * 100, digits)} %`;
+      return appState.lang === "en"
+        ? `${fmtNum(frac * 100, digits)}%`
+        : `${fmtNum(frac * 100, digits)} %`;
+    }
+
+    function formatDisplayDate(isoStr, lang = appState.lang) {
+      const m = String(isoStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return String(isoStr || "-");
+      const year = Number(m[1]);
+      const month = Number(m[2]);
+      const day = Number(m[3]);
+      const monthsFr = [
+        "janvier", "février", "mars", "avril", "mai", "juin",
+        "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+      ];
+      const monthsEn = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+      ];
+      if (month < 1 || month > 12) return String(isoStr);
+      if (lang === "en") {
+        return `${day} ${monthsEn[month - 1]} ${year}`;
+      }
+      return `${day === 1 ? "1er" : day} ${monthsFr[month - 1]} ${year}`;
     }
 
     function escapeHtml(str) {
@@ -7507,16 +7714,26 @@
 
     // === Construction des contrôles dynamiques ===
     function initStaticUI() {
-      // Sélecteur Lecture claire / Mode expert
+      // Sélecteur de langue FR / EN (UK)
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setLang(btn.dataset.lang);
+        });
+      });
+
+      // Sélecteur Vue publique / Mode expert (visible uniquement en ?mode=expert)
       document.querySelectorAll("[data-ui-mode]").forEach((btn) => {
         btn.addEventListener("click", () => {
           setUiMode(btn.dataset.uiMode);
         });
       });
 
-      document.getElementById("btnSwitchToExpert").addEventListener("click", () => {
-        setUiMode("expert");
-      });
+      const btnSwitchExp = document.getElementById("btnSwitchToExpert");
+      if (btnSwitchExp) {
+        btnSwitchExp.addEventListener("click", () => {
+          setUiMode("expert");
+        });
+      }
 
       const btnOpenFlow = document.getElementById("btnOpenExpertFlowMap");
       if (btnOpenFlow) {
@@ -8773,10 +8990,19 @@
         DEFAULT_STATS_PAYLOAD.date_coupure;
       appState.lastDateCoupure = dateStr;
 
+      const isEn = appState.lang === "en";
       const badgeTop = document.getElementById("sourcesLastCheckedBadge");
-      if (badgeTop) badgeTop.textContent = `Dernière vérification: ${dateStr}`;
+      if (badgeTop) {
+        badgeTop.textContent = isEn
+          ? `Last verified: ${formatDisplayDate(dateStr, "en")}`
+          : `Dernière vérification: ${formatDisplayDate(dateStr, "fr")}`;
+      }
       const verdictDate = document.getElementById("verdictDateTag");
-      if (verdictDate) verdictDate.textContent = `Vérifié le ${dateStr}`;
+      if (verdictDate) {
+        verdictDate.textContent = isEn
+          ? `Verified ${formatDisplayDate(dateStr, "en")}`
+          : `Vérifié le ${formatDisplayDate(dateStr, "fr")}`;
+      }
 
       const tbody = document.getElementById("sourcesTableBody");
       if (!tbody) return;
@@ -8788,8 +9014,15 @@
           const linkHtml = url
             ? `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${lbl}</a>`
             : lbl;
-          const typeStr = src.type_donnee || "Référence scientifique";
-          const lowType = typeStr.toLowerCase();
+          const rawType = src.type_donnee || "Référence scientifique";
+          const lowType = rawType.toLowerCase();
+          const typeStr = isEn
+            ? (lowType.includes("observ") || lowType.includes("officiel")
+              ? "Official observed data"
+              : lowType.includes("opérationnel") || lowType.includes("audit")
+                ? "Operational surveillance"
+                : "Peer-reviewed reference")
+            : rawType;
           const badgeCls = lowType.includes("observ") || lowType.includes("officiel")
             ? "badge-safe"
             : lowType.includes("opérationnel") || lowType.includes("audit")
@@ -8809,6 +9042,7 @@
     }
 
     function renderEpizooticAndAudit(payload) {
+      const isEn = appState.lang === "en";
       const reperes =
         (payload && payload.reperes_epizootie_fiabilises) ||
         DEFAULT_STATS_PAYLOAD.reperes_epizootie_fiabilises;
@@ -8825,13 +9059,23 @@
         const srcTag = srcUrl
           ? `<a class="source-link" href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(bh.source || "CHP Hong Kong")}</a>`
           : escapeHtml(bh.source || "CHP Hong Kong");
-        noteEl.innerHTML =
-          `<strong>Bilan humain mondial A(H5N1) consolidé (${srcTag}):</strong> ` +
-          `${fmtNum(cum.cas, 0)} cas et ${fmtNum(cum.deces, 0)} décès depuis 2003 (CFR ${fmtNum(cum.cfr_pct, 1)} %), ` +
-          `dont ${fmtNum(a24.cas, 0)} cas / ${fmtNum(a24.deces, 0)} décès en 2024 (${fmtNum(a24.cfr_pct, 1)} %), ` +
-          `${fmtNum(a25.cas, 0)} cas / ${fmtNum(a25.deces, 0)} décès en 2025 (${fmtNum(a25.cfr_pct, 1)} %) et ` +
-          `${fmtNum(a26.cas, 0)} cas / ${fmtNum(a26.deces, 0)} décès en 2026 (${fmtNum(a26.cfr_pct, 1)} %). ` +
-          `${escapeHtml(bh.note_us_deces || "")}`;
+        if (isEn) {
+          noteEl.innerHTML =
+            `<strong>Consolidated global human A(H5N1) tally (${srcTag}):</strong> ` +
+            `${fmtNum(cum.cas, 0)} cases and ${fmtNum(cum.deces, 0)} deaths since 2003 (CFR ${fmtNum(cum.cfr_pct, 1)}%), ` +
+            `including ${fmtNum(a24.cas, 0)} cases / ${fmtNum(a24.deces, 0)} deaths in 2024 (${fmtNum(a24.cfr_pct, 1)}%), ` +
+            `${fmtNum(a25.cas, 0)} cases / ${fmtNum(a25.deces, 0)} deaths in 2025 (${fmtNum(a25.cfr_pct, 1)}%) and ` +
+            `${fmtNum(a26.cas, 0)} cases / ${fmtNum(a26.deces, 0)} deaths in 2026 (${fmtNum(a26.cfr_pct, 1)}%). ` +
+            `United States total: 2 A(H5N1) deaths plus 1 A(H5N5) death (Washington, Nov 2025, outside WHO H5N1 count).`;
+        } else {
+          noteEl.innerHTML =
+            `<strong>Bilan humain mondial A(H5N1) consolidé (${srcTag}):</strong> ` +
+            `${fmtNum(cum.cas, 0)} cas et ${fmtNum(cum.deces, 0)} décès depuis 2003 (CFR ${fmtNum(cum.cfr_pct, 1)} %), ` +
+            `dont ${fmtNum(a24.cas, 0)} cas / ${fmtNum(a24.deces, 0)} décès en 2024 (${fmtNum(a24.cfr_pct, 1)} %), ` +
+            `${fmtNum(a25.cas, 0)} cas / ${fmtNum(a25.deces, 0)} décès en 2025 (${fmtNum(a25.cfr_pct, 1)} %) et ` +
+            `${fmtNum(a26.cas, 0)} cas / ${fmtNum(a26.deces, 0)} décès en 2026 (${fmtNum(a26.cfr_pct, 1)} %). ` +
+            `${escapeHtml(bh.note_us_deces || "")}`;
+        }
       }
 
       const liveGrid = document.getElementById("liveFeedsGrid");
@@ -8844,11 +9088,11 @@
         if (chp && typeof chp === "object") {
           const chpUrl = safeHttpUrl(chp.url);
           const chpLink = chpUrl
-            ? `<a class="source-link" href="${escapeHtml(chpUrl)}" target="_blank" rel="noopener noreferrer">Bulletin Vol. ${escapeHtml(String(chp.volume || "-"))} N°${escapeHtml(String(chp.numero || "-"))}</a>`
-            : `Vol. ${escapeHtml(String(chp.volume || "-"))} N°${escapeHtml(String(chp.numero || "-"))}`;
+            ? `<a class="source-link" href="${escapeHtml(chpUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? "Report" : "Bulletin"} Vol. ${escapeHtml(String(chp.volume || "-"))} No.${escapeHtml(String(chp.numero || "-"))}</a>`
+            : `Vol. ${escapeHtml(String(chp.volume || "-"))} No.${escapeHtml(String(chp.numero || "-"))}`;
           cardsHtml.push(`<article class="live-feed-card">
-            <div class="live-feed-head"><span>Cumul humain (CHP Hong Kong)</span><span class="badge badge-safe">Auto</span></div>
-            <div>${fmtNum(chp.cas_cumules, 0)} cas / ${fmtNum(chp.deces_cumules, 0)} décès (CFR ${fmtNum(chp.cfr_pct, 1)} %)</div>
+            <div class="live-feed-head"><span>${isEn ? "Global human tally (CHP Hong Kong)" : "Cumul humain (CHP Hong Kong)"}</span><span class="badge badge-safe">Auto</span></div>
+            <div>${isEn ? `${fmtNum(chp.cas_cumules, 0)} cases / ${fmtNum(chp.deces_cumules, 0)} deaths (CFR ${fmtNum(chp.cfr_pct, 1)}%)` : `${fmtNum(chp.cas_cumules, 0)} cas / ${fmtNum(chp.deces_cumules, 0)} décès (CFR ${fmtNum(chp.cfr_pct, 1)} %)`}</div>
             <div class="live-feed-meta">${chpLink}${chp.date_publication ? " (" + escapeHtml(chp.date_publication) + ")" : ""}</div>
           </article>`);
         }
@@ -8858,11 +9102,14 @@
           const curr = woah.vagues[woah.vagues.length - 1];
           const woahUrl = safeHttpUrl(woah.url);
           const woahLink = woahUrl
-            ? `<a class="source-link" href="${escapeHtml(woahUrl)}" target="_blank" rel="noopener noreferrer">SitRep N°${escapeHtml(String(woah.numero_rapport || "-"))} PDF</a>`
-            : `SitRep N°${escapeHtml(String(woah.numero_rapport || "-"))}`;
+            ? `<a class="source-link" href="${escapeHtml(woahUrl)}" target="_blank" rel="noopener noreferrer">SitRep No.${escapeHtml(String(woah.numero_rapport || "-"))} PDF</a>`
+            : `SitRep No.${escapeHtml(String(woah.numero_rapport || "-"))}`;
+          const woahBody = isEn
+            ? `Prev. wave: ${fmtNum(prev.foyers_volailles, 0)} poultry outbreaks, ${fmtNum(prev.foyers_faune_sauvage, 0)} wild birds (${fmtNum(prev.pays_faune_sauvage, 0)} countries) | current: ${fmtNum(curr.foyers_volailles, 0)} / ${fmtNum(curr.foyers_faune_sauvage, 0)}`
+            : `Saison préc.: ${fmtNum(prev.foyers_volailles, 0)} foyers volailles, ${fmtNum(prev.foyers_faune_sauvage, 0)} faune sauvage (${fmtNum(prev.pays_faune_sauvage, 0)} pays) | en cours: ${fmtNum(curr.foyers_volailles, 0)} / ${fmtNum(curr.foyers_faune_sauvage, 0)}`;
           cardsHtml.push(`<article class="live-feed-card">
-            <div class="live-feed-head"><span>Vagues mondiales (WOAH / OMSA)</span><span class="badge badge-safe">Auto</span></div>
-            <div>Saison préc.: ${fmtNum(prev.foyers_volailles, 0)} foyers volailles, ${fmtNum(prev.foyers_faune_sauvage, 0)} faune sauvage (${fmtNum(prev.pays_faune_sauvage, 0)} pays) | en cours: ${fmtNum(curr.foyers_volailles, 0)} / ${fmtNum(curr.foyers_faune_sauvage, 0)}</div>
+            <div class="live-feed-head"><span>${isEn ? "Global seasonal waves (WOAH)" : "Vagues mondiales (WOAH / OMSA)"}</span><span class="badge badge-safe">Auto</span></div>
+            <div>${woahBody}</div>
             <div class="live-feed-meta">${woahLink}${woah.periode_couverte ? " (" + escapeHtml(woah.periode_couverte) + ")" : ""}</div>
           </article>`);
         }
@@ -8872,11 +9119,14 @@
           const faoLink = faoUrl
             ? `<a class="source-link" href="${escapeHtml(faoUrl)}" target="_blank" rel="noopener noreferrer">FAO EMPRES-i+ (CC BY 4.0)</a>`
             : "FAO EMPRES-i+";
-          const truncNote = fao.tronque_limite_1000 ? " (plafond 1 000 atteint)" : "";
+          const truncNote = fao.tronque_limite_1000 ? (isEn ? " (1,000-row API cap reached)" : " (plafond 1 000 atteint)") : "";
+          const faoBody = isEn
+            ? `${fmtNum(fao.foyers_total, 0)} outbreaks across ${fmtNum(fao.pays_touches, 0)} countries (${fmtNum(fao.foyers_domestiques, 0)} domestic, ${fmtNum(fao.foyers_faune_sauvage, 0)} wild birds)${truncNote}`
+            : `${fmtNum(fao.foyers_total, 0)} foyers dans ${fmtNum(fao.pays_touches, 0)} pays (${fmtNum(fao.foyers_domestiques, 0)} domestiques, ${fmtNum(fao.foyers_faune_sauvage, 0)} faune sauvage)${truncNote}`;
           cardsHtml.push(`<article class="live-feed-card">
-            <div class="live-feed-head"><span>Foyers animaux 30 j (FAO / WOAH)</span><span class="badge badge-safe">Auto</span></div>
-            <div>${fmtNum(fao.foyers_total, 0)} foyers dans ${fmtNum(fao.pays_touches, 0)} pays (${fmtNum(fao.foyers_domestiques, 0)} domestiques, ${fmtNum(fao.foyers_faune_sauvage, 0)} faune sauvage)${truncNote}</div>
-            <div class="live-feed-meta">${faoLink}${fao.derniere_observation ? " | dernière obs. " + escapeHtml(fao.derniere_observation) : ""}</div>
+            <div class="live-feed-head"><span>${isEn ? "30-day animal outbreaks (FAO / WOAH)" : "Foyers animaux 30 j (FAO / WOAH)"}</span><span class="badge badge-safe">Auto</span></div>
+            <div>${faoBody}</div>
+            <div class="live-feed-meta">${faoLink}${fao.derniere_observation ? (isEn ? " | latest obs. " : " | dernière obs. ") + escapeHtml(fao.derniere_observation) : ""}</div>
           </article>`);
         }
         const fr = veille.france_agriculture;
@@ -8886,15 +9136,19 @@
             ? `<a class="source-link" href="${escapeHtml(frUrl)}" target="_blank" rel="noopener noreferrer">agriculture.gouv.fr</a>`
             : "agriculture.gouv.fr";
           const risqueTxt = fr.niveau_risque ? String(fr.niveau_risque) : "-";
+          const risqueEn = risqueTxt.includes("élevé") ? "high" : risqueTxt.includes("modéré") ? "moderate" : "negligible";
           const rBadge = risqueTxt.includes("élevé") ? "badge-danger" : risqueTxt.includes("modéré") ? "badge-warn" : "badge-safe";
-          const detailFoyers =
-            Number.isFinite(fr.foyers_commerciaux_saison) && Number.isFinite(fr.foyers_basse_cour_saison)
+          const detailFoyers = isEn
+            ? (Number.isFinite(fr.foyers_commerciaux_saison) && Number.isFinite(fr.foyers_basse_cour_saison)
+              ? `${fmtNum(fr.foyers_total_saison, 0)} seasonal outbreaks (${fmtNum(fr.foyers_commerciaux_saison, 0)} farms, ${fmtNum(fr.foyers_basse_cour_saison, 0)} backyard)`
+              : `${fmtNum(fr.foyers_total_saison, 0)} seasonal outbreaks`)
+            : (Number.isFinite(fr.foyers_commerciaux_saison) && Number.isFinite(fr.foyers_basse_cour_saison)
               ? `${fmtNum(fr.foyers_total_saison, 0)} foyers saison (${fmtNum(fr.foyers_commerciaux_saison, 0)} élevages, ${fmtNum(fr.foyers_basse_cour_saison, 0)} basses-cours)`
-              : `${fmtNum(fr.foyers_total_saison, 0)} foyers saison en cours`;
+              : `${fmtNum(fr.foyers_total_saison, 0)} foyers saison en cours`);
           cardsHtml.push(`<article class="live-feed-card">
-            <div class="live-feed-head"><span>France (DGAL)</span><span class="badge ${rBadge}">Risque ${escapeHtml(risqueTxt)}</span></div>
-            <div>${detailFoyers}${fr.depuis_le ? " | risque " + escapeHtml(risqueTxt) + " depuis le " + escapeHtml(fr.depuis_le) : ""}</div>
-            <div class="live-feed-meta">${frLink}${fr.date_maj ? " (maj " + escapeHtml(fr.date_maj) + ")" : ""}</div>
+            <div class="live-feed-head"><span>${isEn ? "France (Ministry of Agriculture)" : "France (DGAL)"}</span><span class="badge ${rBadge}">${isEn ? `Risk: ${risqueEn}` : `Risque ${escapeHtml(risqueTxt)}`}</span></div>
+            <div>${detailFoyers}${fr.depuis_le ? (isEn ? ` | ${risqueEn} risk since ` : ` | risque ${escapeHtml(risqueTxt)} depuis le `) + escapeHtml(fr.depuis_le) : ""}</div>
+            <div class="live-feed-meta">${frLink}${fr.date_maj ? (isEn ? " (updated " : " (maj ") + escapeHtml(fr.date_maj) + ")" : ""}</div>
           </article>`);
         }
         liveGrid.innerHTML = cardsHtml.join("");
@@ -8903,19 +9157,52 @@
 
       const gridEl = document.getElementById("epizooticCardsGrid");
       if (gridEl && Array.isArray(reperes.cartes_synthese)) {
-        gridEl.innerHTML = reperes.cartes_synthese
+        const cardsEn = [
+          {
+            titre: "Global poultry & duck vaccination",
+            points: [
+              "United States: 214.2M poultry affected since 2022 (29.1M in 2026 as of 25 Nov, USDA).",
+              "France: mandatory duck vaccination from Oct 2023 (55-61M/yr) reduced farm outbreaks from ~22M birds culled (2021-2022) to 15 (2023-2024), 14 (2024-2025) and 9 as of 4 Dec 2026.",
+              "Europe & Asia: >11M poultry in Poland (Dec 2025 - May 2026, EFSA); 5.76M in Japan (2025-2026, MAFF); 7.12M in South Korea.",
+            ],
+            source_courte: "USDA / EFSA / DGAL / MAFF",
+            source_url: "https://www.woah.org/en/disease/avian-influenza/",
+          },
+          {
+            titre: "Wild birds, Antarctica & Australia",
+            points: [
+              "Over 650,000 wild bird deaths recorded globally since 2020 (OFFLU / WOAH).",
+              "7,860 wild bird outbreaks across 61 countries in the 2025-2026 wave (WOAH SitRep).",
+              "Antarctic Peninsula reached Jan 2024; first mainland Australia wild-bird H5N1 detection on 20 June 2026 (commercial poultry remains H5N1-free).",
+            ],
+            source_courte: "OFFLU / WOAH / DAFF",
+            source_url: "https://www.agriculture.gov.au/biosecurity-trade/pests-diseases-weeds/animal/avian-influenza",
+          },
+          {
+            titre: "Mammals & feline interface",
+            points: [
+              "Over 70 mammal species confirmed globally, including 1,238 US dairy herds across 22 states (USDA-APHIS).",
+              "Over 24,000 sea lions and elephant seals lost in South America (Peru, Chile, Argentina).",
+              "Feline surveillance: 29/47 positive cats in Poland (WHO DON476), 11.8% seroprevalence in Dutch rural stray cats (Eurosurveillance 2024), 1.8% in France (ANSES).",
+            ],
+            source_courte: "USDA / WHO / EFSA / ANSES",
+            source_url: "https://www.aphis.usda.gov/livestock-poultry-disease/avian/avian-influenza/hpai-mammals",
+          },
+        ];
+        const list = isEn ? cardsEn : reperes.cartes_synthese;
+        gridEl.innerHTML = list
           .map((card) => {
             const url = safeHttpUrl(card.source_url);
             const srcHtml = url
-              ? `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(card.source_courte || "Source officielle")}</a>`
-              : escapeHtml(card.source_courte || "Source officielle");
+              ? `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(card.source_courte || (isEn ? "Official source" : "Source officielle"))}</a>`
+              : escapeHtml(card.source_courte || (isEn ? "Official source" : "Source officielle"));
             const items = Array.isArray(card.points)
               ? card.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")
               : "";
             return `<article class="epizootic-card">
               <h4>${escapeHtml(card.titre || "")}</h4>
               <ul class="epizootic-list">${items}</ul>
-              <div class="epizootic-source">Source: ${srcHtml}</div>
+              <div class="epizootic-source">${isEn ? "Source" : "Source"}: ${srcHtml}</div>
             </article>`;
           })
           .join("");
@@ -8932,9 +9219,12 @@
                 : code === "fiabilise"
                   ? "badge-warn"
                   : "badge-danger";
+            const verdictLbl = isEn
+              ? (code === "valide" ? "Verified" : code === "fiabilise" ? "Corrected" : "Excluded")
+              : (row.verdict_label || "-");
             return `<tr>
               <td><strong>${escapeHtml(row.piece || "")}</strong></td>
-              <td><span class="badge ${badgeCls}">${escapeHtml(row.verdict_label || "-")}</span></td>
+              <td><span class="badge ${badgeCls}">${escapeHtml(verdictLbl)}</span></td>
               <td>${escapeHtml(row.synthese || "-")}</td>
             </tr>`;
           })
@@ -9790,22 +10080,56 @@ print(
 
     // === Gestion des statistiques live (stats_h5n1.json) et import JSON ===
     function renderSurveillanceStrip(payload, sourceLabel) {
-      const ind = payload.indicateurs || DEFAULT_STATS_PAYLOAD.indicateurs;
-      document.getElementById("statOms").textContent =
-        `${fmtNum(ind.cas_oms_cumules, 0)} cas / ${fmtNum(ind.deces_oms_cumules, 0)} décès (CFR ${fmtNum(ind.cfr_oms_pct, 1)} %)`;
+      appState.lastPayload = payload || DEFAULT_STATS_PAYLOAD;
+      appState.lastSourceLabel = sourceLabel || "Repli embarqué";
+      const isEn = appState.lang === "en";
+      const ind = appState.lastPayload.indicateurs || DEFAULT_STATS_PAYLOAD.indicateurs;
+      const dateStr =
+        appState.lastPayload.date_coupure ||
+        (appState.lastPayload.updated_at || "").slice(0, 10) ||
+        DEFAULT_STATS_PAYLOAD.date_coupure;
+      const niceDate = formatDisplayDate(dateStr, appState.lang);
+
+      // Titre dynamique daté + mention de cadence hebdomadaire (Points 1 et 3)
+      const titleEl = document.getElementById("brandTitleSimple");
+      if (titleEl) {
+        titleEl.textContent = isEn
+          ? `Avian influenza: consolidated data - ${niceDate}`
+          : `Grippe aviaire: données consolidées - ${niceDate}`;
+      }
+      const subEl = document.getElementById("brandSubSimple");
+      if (subEl) {
+        subEl.textContent = isEn
+          ? `Automatically updated every Monday. Official indicators updated every Monday; country atlas consolidated on ${niceDate}.`
+          : `Actualisation automatique chaque lundi. Indicateurs officiels actualisés chaque lundi; atlas par pays consolidé au ${niceDate}.`;
+      }
+      if (typeof document !== "undefined") {
+        document.title = isEn
+          ? `Avian influenza: consolidated data - ${niceDate}`
+          : `Grippe aviaire: données consolidées - ${niceDate}`;
+      }
+
+      document.getElementById("statOms").textContent = isEn
+        ? `${fmtNum(ind.cas_oms_cumules, 0)} cases / ${fmtNum(ind.deces_oms_cumules, 0)} deaths (CFR ${fmtNum(ind.cfr_oms_pct, 1)}%)`
+        : `${fmtNum(ind.cas_oms_cumules, 0)} cas / ${fmtNum(ind.deces_oms_cumules, 0)} décès (CFR ${fmtNum(ind.cfr_oms_pct, 1)} %)`;
       const statUsEl = document.getElementById("statUs");
-      statUsEl.textContent =
-        `${fmtNum(ind.cas_us_2024_2026, 0)} cas / ${fmtNum(ind.deces_us_2024_2026, 0)} décès H5N1 (CFR ${fmtNum(ind.cfr_us_estime_pct, 1)} %)`;
-      statUsEl.title =
-        "États-Unis (2024-2026): 76 cas A(H5) confirmés et 3 décès A(H5) au total selon CDC/ECDC (2 décès A(H5N1) et 1 décès A(H5N5)).";
-      document.getElementById("statFarms").textContent =
-        `${fmtNum(ind.fermes_laitieres_us, 0)} (${fmtNum(ind.etats_laitiers_us, 0)} États)`;
+      statUsEl.textContent = isEn
+        ? `${fmtNum(ind.cas_us_2024_2026, 0)} cases / ${fmtNum(ind.deces_us_2024_2026, 0)} H5N1 deaths (CFR ${fmtNum(ind.cfr_us_estime_pct, 1)}%)`
+        : `${fmtNum(ind.cas_us_2024_2026, 0)} cas / ${fmtNum(ind.deces_us_2024_2026, 0)} décès H5N1 (CFR ${fmtNum(ind.cfr_us_estime_pct, 1)} %)`;
+      statUsEl.title = isEn
+        ? "United States (2024-2026): 76 confirmed A(H5) cases and 3 total A(H5) deaths per CDC/ECDC (2 A(H5N1) deaths and 1 A(H5N5) death)."
+        : "États-Unis (2024-2026): 76 cas A(H5) confirmés et 3 décès A(H5) au total selon CDC/ECDC (2 décès A(H5N1) et 1 décès A(H5N5)).";
+      document.getElementById("statFarms").textContent = isEn
+        ? `${fmtNum(ind.fermes_laitieres_us, 0)} (${fmtNum(ind.etats_laitiers_us, 0)} states)`
+        : `${fmtNum(ind.fermes_laitieres_us, 0)} (${fmtNum(ind.etats_laitiers_us, 0)} États)`;
       document.getElementById("statR0Human").textContent = fmtNum(ind.r0_humain_median, 3);
-      document.getElementById("statInterhuman").textContent =
-        payload.statut_interhumain || DEFAULT_STATS_PAYLOAD.statut_interhumain;
-      const dateStr = payload.date_coupure || (payload.updated_at || "").slice(0, 10) || "inconnue";
-      document.getElementById("statsSourceBadge").textContent = `${sourceLabel} (${dateStr})`;
-      renderSourcesLedger(payload);
+      document.getElementById("statInterhuman").textContent = isEn
+        ? "No sustained human-to-human transmission documented"
+        : (appState.lastPayload.statut_interhumain || DEFAULT_STATS_PAYLOAD.statut_interhumain);
+      document.getElementById("statsSourceBadge").textContent = isEn
+        ? `Updated every Monday (${dateStr})`
+        : `Actualisation chaque lundi (${dateStr})`;
+      renderSourcesLedger(appState.lastPayload);
     }
 
     function validateStatsPayload(payload) {
@@ -11001,13 +11325,202 @@ for fid, jour in resultat.jours_arrivee.items():
       data: deepCloneObj(DEFAULT_STATS_PAYLOAD.atlas_mondial),
     };
 
+    const COUNTRY_NAMES_EN = {
+      TZA: "Tanzania", ESH: "Western Sahara", CAN: "Canada", USA: "United States", KAZ: "Kazakhstan",
+      UZB: "Uzbekistan", PNG: "Papua New Guinea", IDN: "Indonesia", ARG: "Argentina", CHL: "Chile",
+      COD: "DR Congo", SOM: "Somalia", KEN: "Kenya", SDN: "Sudan", TCD: "Chad", HTI: "Haiti",
+      DOM: "Dominican Republic", RUS: "Russia", FLK: "Falkland Islands", NOR: "Norway", GRL: "Greenland",
+      ATF: "French Southern Territories", ZAF: "South Africa", LSO: "Lesotho", MEX: "Mexico", URY: "Uruguay",
+      BRA: "Brazil", BOL: "Bolivia", PER: "Peru", COL: "Colombia", PAN: "Panama", CRI: "Costa Rica",
+      NIC: "Nicaragua", HND: "Honduras", SLV: "El Salvador", GTM: "Guatemala", BLZ: "Belize", VEN: "Venezuela",
+      GUY: "Guyana", SUR: "Suriname", FRA: "France", ECU: "Ecuador", CUB: "Cuba", ZWE: "Zimbabwe",
+      BWA: "Botswana", NAM: "Namibia", SEN: "Senegal", MLI: "Mali", MRT: "Mauritania", BEN: "Benin",
+      NER: "Niger", NGA: "Nigeria", CMR: "Cameroon", TGO: "Togo", GHA: "Ghana", CIV: "Cote d'Ivoire",
+      GIN: "Guinea", GNB: "Guinea-Bissau", LBR: "Liberia", SLE: "Sierra Leone", BFA: "Burkina Faso",
+      CAF: "Central African Republic", COG: "Republic of the Congo", GAB: "Gabon", GNQ: "Equatorial Guinea",
+      ZMB: "Zambia", MWI: "Malawi", MOZ: "Mozambique", SWZ: "Eswatini", AGO: "Angola", BDI: "Burundi",
+      ISR: "Israel", MDG: "Madagascar", TUN: "Tunisia", DZA: "Algeria", JOR: "Jordan",
+      ARE: "United Arab Emirates", KWT: "Kuwait", IRQ: "Iraq", OMN: "Oman", KHM: "Cambodia", THA: "Thailand",
+      LAO: "Laos", MMR: "Myanmar", VNM: "Vietnam", PRK: "North Korea", KOR: "South Korea", MNG: "Mongolia",
+      IND: "India", BGD: "Bangladesh", BTN: "Bhutan", NPL: "Nepal", PAK: "Pakistan", AFG: "Afghanistan",
+      TJK: "Tajikistan", KGZ: "Kyrgyzstan", TKM: "Turkmenistan", IRN: "Iran", SYR: "Syria", ARM: "Armenia",
+      SWE: "Sweden", BLR: "Belarus", UKR: "Ukraine", POL: "Poland", AUT: "Austria", HUN: "Hungary",
+      MDA: "Moldova", ROU: "Romania", LTU: "Lithuania", LVA: "Latvia", EST: "Estonia", DEU: "Germany",
+      BGR: "Bulgaria", GRC: "Greece", TUR: "Turkey", ALB: "Albania", HRV: "Croatia", CHE: "Switzerland",
+      BEL: "Belgium", NLD: "Netherlands", PRT: "Portugal", ESP: "Spain", IRL: "Ireland", NCL: "New Caledonia",
+      NZL: "New Zealand", AUS: "Australia", LKA: "Sri Lanka", CHN: "China", TWN: "Taiwan", ITA: "Italy",
+      DNK: "Denmark", GBR: "United Kingdom", ISL: "Iceland", AZE: "Azerbaijan", GEO: "Georgia",
+      PHL: "Philippines", MYS: "Malaysia", SVN: "Slovenia", FIN: "Finland", SVK: "Slovakia", CZE: "Czechia",
+      ERI: "Eritrea", JPN: "Japan", PRY: "Paraguay", YEM: "Yemen", SAU: "Saudi Arabia", MAR: "Morocco",
+      EGY: "Egypt", LBY: "Libya", ETH: "Ethiopia", DJI: "Djibouti", UGA: "Uganda", RWA: "Rwanda",
+      BIH: "Bosnia and Herzegovina", MKD: "North Macedonia", SRB: "Serbia", MNE: "Montenegro",
+      XKX: "Kosovo", SSD: "South Sudan", ATA: "Antarctica & Sub-Antarctic Islands",
+    };
+
+    const ATLAS_NOTES_EN = {
+      FRA: "France: ~22M poultry culled in 2021-2022; mandatory duck vaccination from Oct 2023 (55-61M/yr) reduced farm outbreaks to 15 (2023-2024), 14 (2024-2025) and 9 as of 4 Dec 2026 (high risk). First positive cat confirmed late 2022 (PB2 E627K) and 1.8% rural seroprevalence.",
+      USA: "United States: 214.2M poultry affected since 2022 (29.1M in 2026 as of 25 Nov), 1,238 dairy herds across 22 states, widespread mammal detections (cats, carnivores, rodents), 76 human A(H5) cases, 2 A(H5N1) deaths and 1 A(H5N5) death.",
+      AUS: "Australia: first mainland detection of H5N1 clade 2.3.4.4b in wildlife on 20 June 2026 (Western Australia, following Heard Island in late 2025), spreading across 6 states/territories (seabirds and coastal mammals). Commercial poultry remains H5N1-free (2024-2025 H7 outbreaks eradicated). 1 imported human case in May 2024.",
+      CAN: "Canada: ~2.92M poultry affected in 2025-2026 (CFIA), active wildlife and mammal circulation since Dec 2021, 2 cumulative human cases including a severe teenage case in British Columbia (Nov 2024, D1.1).",
+      GBR: "United Kingdom: nearly 3M poultry in 2025 and >2.1M in winter 2025-2026 (EFSA), major seabird die-offs (gannets) and coastal mammals; 6 cumulative human A(H5N1) cases.",
+      POL: "Poland: EU's largest poultry producer, heavily hit in 2025-2026 (>11M poultry Dec 2025 - May 2026, EFSA) and major feline outbreak documented in 2023 (WHO DON476: 29/47 positive cats).",
+      NLD: "Netherlands: major North Sea hotspot in poultry and wild birds; 11.8% seroprevalence in rural stray cats (Eurosurveillance 2024); 1 historical human A(H7N7) death in 2003.",
+      ESP: "Spain: poultry and wildlife outbreaks; documented mink farm outbreak in Galicia (2022) showing mammalian adaptation; 2 human detections in 2022.",
+      FIN: "Finland: major fur-farm epizootic (mink and Arctic foxes) documented in 2023, recurring wild bird circulation.",
+      CHN: "China: historical hub for multiple zoonotic avian subtypes (H5N1: 58 cases, H7N9: 1,568 cases / 616 deaths up to 2019, H5N6: 93 cases up to May 2026, H3N8, H10N8, H10N5, H9N2).",
+      KHM: "Cambodia: endemic poultry circulation (clade 2.3.2.1e) and active resurgence of human cases (96 cumulative, including 16 cases / 6 deaths in 2025 and 15 cases / 3 deaths in 2026).",
+      VNM: "Vietnam: 130 cumulative human A(H5N1) cases (65 WHO deaths), active poultry circulation and recent detections in captive big cats (zoo tigers and lions in 2024).",
+      EGY: "Egypt: highest cumulative historical human A(H5N1) tally (359 cases, 120 deaths in 2006-2017); persistent poultry endemicity, no human cases in 2024-2026.",
+      IDN: "Indonesia: 200 cumulative human A(H5N1) cases and 168 deaths (84% historical CFR), no recent human cases.",
+      JPN: "Japan: official MAFF tallies of ~17.71M poultry (2022-2023), 9.32M (2024-2025) and 5.76M (2025-2026); detections in foxes and wild carnivores.",
+      KOR: "South Korea: ~7.12M poultry affected in 2025-2026 (5-season record), documented feline shelter cases in 2023.",
+      PER: "Peru: clade 2.3.4.4b incursion in late 2022 causing mass mortality of seabirds and thousands of sea lions along the Pacific coast (OFFLU).",
+      CHL: "Chile: mass mortality of coastal birds and marine mammals since Dec 2022; 1 severe human case documented in March 2023.",
+      ARG: "Argentina: first detection in Feb 2023 followed by mass elephant seal die-off on Peninsula Valdes (late 2023, >17,000 animals per OFFLU estimates).",
+      BRA: "Brazil: first wild bird detection in May 2023, subsequently reaching poultry and marine mammals on the South Atlantic coast.",
+      MEX: "Mexico: active avian circulation, 1 human A(H5N1) case in 2025 and the world's first fatal human A(H5N2) case reported in May 2024 (WHO DON).",
+      ZAF: "South Africa: repeated outbreaks in commercial poultry, African penguins and coastal birds since 2021.",
+      ATF: "French Southern Territories (Crozet and Kerguelen): clade 2.3.4.4b confirmed in sub-Antarctic wildlife (seabirds and elephant seals) in 2024-2025.",
+      ATA: "Antarctica & Sub-Antarctic Islands: confirmed incursion in South Georgia (Oct 2023), Antarctic Peninsula (Jan 2024) and Heard & McDonald Islands (Oct 2025 - Jan 2026).",
+    };
+
+    const VARIANTS_DETAIL_EN = {
+      CHN: "6 fatal avian subtypes documented since 2003: H7N9 (1,568 cases / 616 deaths up to 2019), H5N6 (93 cases, latest May 2026), H5N1 (58 cases), H10N8 (3/2), avian H3N8 (3/1) and H10N5 (1/1).",
+      USA: "2 fatal subtypes documented in 2025-2026: A(H5N1) (2 deaths: Louisiana Jan 2025 D1.1 and Washington Nov 2026 B3.13) and A(H5N5) (1 death, Washington Nov 2025).",
+      LAO: "Fatal human cases documented for A(H5N1) (3 cumulative cases) plus 1 confirmed human A(H5N6) case.",
+      MEX: "World's first fatal human A(H5N2) case (May 2024, with comorbidities) and 1 human A(H5N1) case in 2025.",
+      EGY: "A(H5N1): 359 cumulative cases and 120 WHO deaths (2006-2017).",
+      IDN: "A(H5N1): 200 cumulative cases and 168 WHO deaths (2005-2017, 84% CFR).",
+      VNM: "A(H5N1): 130 cumulative cases and 65 WHO deaths (including recent 2024-2025 cases).",
+      KHM: "A(H5N1): 96 cumulative cases including 16 cases / 6 deaths in 2025 and 15 cases / 3 deaths in 2026 (clade 2.3.2.1e).",
+      THA: "A(H5N1): 25 cumulative cases and 17 historical WHO deaths (2004-2006).",
+      TUR: "A(H5N1): 12 cases and 4 historical WHO deaths (2006).",
+      AZE: "A(H5N1): 8 cases and 5 historical WHO deaths (2006).",
+      BGD: "A(H5N1): 16 cumulative cases (including historical WHO death and sporadic recent detections).",
+      IND: "A(H5N1): 4 cumulative cases including WHO-confirmed deaths.",
+      IRQ: "A(H5N1): 3 cases and 2 historical WHO deaths (2006).",
+      PAK: "A(H5N1): 3 cases and 1 historical WHO death (2007).",
+      CAN: "A(H5N1): 1 historical imported death (2014) and 1 surviving severe case in British Columbia (Nov 2024).",
+      NGA: "A(H5N1): 1 historical fatal WHO case (2007).",
+      NPL: "A(H5N1): 1 historical fatal WHO case (2019).",
+      NLD: "A(H7N7): 89 human infections and 1 death (veterinarian) during the 2003 poultry outbreak.",
+    };
+
+    const SOUCHES_EN = {
+      "A(H5N1)": { zone: "25 countries (global)", statut: "Active (2024-2026)" },
+      "A(H7N9)": { zone: "China (+ imported cases)", statut: "Extinct since 2019" },
+      "A(H5N6)": { zone: "China (93), Laos (1)", statut: "Sporadic (2026)" },
+      "A(H10N8)": { zone: "China (Jiangxi)", statut: "Historical (2013-2014)" },
+      "A(H3N8) aviaire": { code: "Avian A(H3N8)", zone: "China", statut: "Historical (2022-2023)" },
+      "A(H5N5)": { zone: "United States (Washington)", statut: "Recent (Nov 2025)" },
+      "A(H5N2)": { zone: "Mexico", statut: "Recent (May 2024)" },
+      "A(H10N5)": { zone: "China (Anhui / Zhejiang)", statut: "Recent (late 2023 / 2024)" },
+      "A(H7N7)": { zone: "Netherlands", statut: "Historical (2003)" },
+    };
+
+    function applyStaticLanguageStrings() {
+      const isEn = appState.lang === "en";
+      if (typeof document !== "undefined" && document.documentElement) {
+        document.documentElement.lang = isEn ? "en-GB" : "fr";
+      }
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === appState.lang));
+      });
+      const setTxt = (id, fr, en) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = isEn ? en : fr;
+      };
+      const setHtml = (id, fr, en) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = isEn ? en : fr;
+      };
+      setTxt("brandEyebrowSimple", "Sources officielles (OMS, OMSA, FAO, CDC, EFSA)", "Official sources (WHO, WOAH, FAO, CDC, EFSA)");
+      setTxt("btnJumpSources", "Sources et dates", "Sources & dates");
+      const btnExpReq = document.getElementById("btnExpertOnRequest");
+      if (btnExpReq) {
+        btnExpReq.textContent = isEn ? "Expert mode on request" : "Mode expert sur demande";
+        btnExpReq.title = isEn
+          ? "Multi-host SEIR simulator and spectral analysis available on request via LinkedIn"
+          : "Simulateur SEIR multi-populations et analyse spectrale disponibles sur demande via LinkedIn";
+      }
+      setTxt("stripObsBadge", "Données officielles observées (H5N1)", "Observed official data (H5N1)");
+      setTxt("lblStatOms", "OMS / CHP (2003-2026)", "WHO / CHP (2003-2026)");
+      setTxt("lblStatUs", "États-Unis (2024-2026)", "United States (2024-2026)");
+      setTxt("lblStatFarms", "Élevages laitiers US", "US dairy herds");
+      setHtml("lblStatR0Human", "Contagion entre humains (R<sub>0</sub> médian)", "Human-to-human transmissibility (median R<sub>0</sub>)");
+      setTxt("btnJumpSourcesStrip", "Voir toutes les sources", "View all sources");
+      setTxt("btnAtlasMap1", "1. Pays touchés (HPAI)", "1. Affected countries (HPAI)");
+      setTxt("btnAtlasMap2", "2. Variants mortels (homme)", "2. Fatal subtypes (humans)");
+      setTxt("btnAtlasMap3", "3. Cas humains A(H5N1)", "3. Human A(H5N1) cases");
+      setTxt("btnExportAtlasPng", "Exporter la carte (PNG)", "Export map (PNG)");
+      setTxt("btnAtlasFocusAll", "Tous compartiments", "All compartments");
+      setTxt("btnAtlasFocusWild", "Faune sauvage", "Wild birds");
+      setTxt("btnAtlasFocusMammals", "Mammifères", "Mammals");
+      setTxt("btnAtlasExpertRequest", "Modélisation SEIR (sur demande)", "SEIR modelling (on request)");
+      setHtml(
+        "atlasSourceFootText",
+        '<strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> <a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH / OMSA</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 N°49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.',
+        '<strong>Data type:</strong> Observed official data (non-simulated). <strong>Sources:</strong> <a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 No.49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australia.'
+      );
+      setTxt("sourcesTitle", "Origine des données, dates de vérification et registre des 25 sources officielles", "Data provenance, verification dates and register of 25 official sources");
+      setTxt("sourcesSubtitle", "Transparence intégrale sur les bulletins officiels consolidés, la cadence hebdomadaire d'actualisation et les liens vérifiables", "Full transparency on consolidated official bulletins, weekly automated updates and verifiable links");
+      setTxt("natureCard1Title", "1. Données officielles observées", "1. Observed official data");
+      setTxt("natureCard1Text", "Cette page publique consolide exclusivement des comptages et bulletins officiels vérifiés (OMS, CHP Hong Kong, OMSA/WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australie, DGAL France). Ce sont des cas et des foyers recensés, pas des prédictions.", "This public page consolidates exclusively verified official tallies and bulletins (WHO, CHP Hong Kong, WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australia, French Ministry of Agriculture). These are reported cases and outbreaks, not forecasts.");
+      setTxt("natureCard2Title", "2. Actualisation hebdomadaire et périmètre", "2. Weekly update cadence and scope");
+      setTxt("natureCard2Text", "Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi à 06h00 UTC (07h00 heure de Paris en hiver). La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.", "Global headline indicators and surveillance feeds (CDC, CHP Hong Kong, FAO 30-day outbreaks, WOAH, France DGAL) are refreshed automatically every Monday at 06:00 UTC. The country-by-country atlas breakdown and 9-subtype table are consolidated as of the date shown in the page header.");
+      setTxt("natureCard3Title", "3. Mode expert (simulateur SEIR) sur demande", "3. Expert mode (SEIR simulator) on request");
+      setTxt("natureCard3Text", "Pour garder une façade publique strictement factuelle, le simulateur compartimental SEIR multi-populations, l'analyse spectrale et la carte de flux ne sont pas exposés ici. Un accès démonstration est disponible sur demande via LinkedIn.", "To keep the public view strictly factual and evidence-based, the multi-host SEIR compartmental simulator, spectral analysis and spatial flow map are not exposed here. Demonstration access is available on request via LinkedIn.");
+      setTxt("epizooticHeading", "Repères épizootiques fiabilisés (volailles, faune sauvage et interface mammifères)", "Verified epizootic benchmarks (poultry, wild birds and mammal interface)");
+      setTxt("thSrcLink", "Source (lien cliquable)", "Source (clickable link)");
+      setTxt("thSrcPeriod", "Période couverte", "Period covered");
+      setTxt("thSrcDate", "Vérifié le", "Verified");
+      setTxt("thSrcNature", "Nature", "Type");
+      setTxt("thSrcUtility", "Pourquoi cette source est utile ici", "Why this source is used");
+      setTxt("auditSummaryTitle", "Journal d'audit et de fiabilisation des sources complémentaires (9 pièces vérifiées le 8 décembre 2026)", "Source audit and quality log (9 external items audited on 8 December 2026)");
+      setTxt("sourcesAuditSummaryBadge", "Afficher le détail", "Show details");
+      setTxt("thAuditPiece", "Pièce auditée", "Audited item");
+      setTxt("thAuditVerdict", "Verdict", "Verdict");
+      setTxt("thAuditReason", "Motif d'audit et correction appliquée", "Audit rationale and action taken");
+      setTxt("glossaryHeading", "Glossaire express (repères sans jargon médical)", "Quick glossary (plain-English definitions)");
+      setTxt("glossTerm1", "HPAI et clade 2.3.4.4b", "HPAI and clade 2.3.4.4b");
+      setTxt("glossDef1", "Grippe aviaire hautement pathogène (HPAI) provoquant une forte mortalité chez les oiseaux. La lignée 2.3.4.4b de A(H5N1) circule depuis 2020-2021 sur tous les continents, y compris l'Antarctique et l'Australie sauvage depuis juin 2026.", "Highly Pathogenic Avian Influenza (HPAI) causing high mortality in birds. The A(H5N1) clade 2.3.4.4b lineage has circulated across all continents since 2020-2021, reaching Antarctica and mainland Australian wildlife in June 2026.");
+      setTxt("glossTerm2", "Létalité observée (CFR)", "Observed case fatality rate (CFR)");
+      setTxt("glossDef2", "Part des cas confirmés qui décèdent. Sur A(H5N1), elle atteint 47,5 % dans le bilan cumulé OMS/CHP depuis 2003 (480 décès pour 1 011 cas), mais 2,6 % sur les cas A(H5N1) détectés tôt aux États-Unis (2 décès H5N1 et 1 décès H5N5 sur 76 cas A(H5)).", "Share of confirmed cases resulting in death. For A(H5N1), the cumulative WHO/CHP CFR since 2003 is 47.5% (480 deaths out of 1,011 cases), compared with 2.6% among early-detected US A(H5N1) cases (2 H5N1 deaths plus 1 H5N5 death out of 76 A(H5) cases).");
+      setHtml("glossTerm3", "R<sub>0</sub> humain (contagiosité)", "Human R<sub>0</sub> (transmissibility)");
+      setHtml("glossDef3", "Nombre moyen de personnes contaminées par un seul malade. Au-dessus de 1, une chaîne interhumaine s'entretient; aujourd'hui pour H5N1, le R<sub>0</sub> humain reste estimé très inférieur à 1 (aucune transmission interhumaine soutenue documentée).", "Average number of people infected by a single case. Above 1, sustained human chains take hold; for H5N1 today, human R<sub>0</sub> remains estimated well below 1 (no sustained human-to-human transmission documented).");
+      setTxt("authorSectionTitle", "À propos et méthode", "About & methodology");
+      setTxt("authorSectionSub", "Conception, automatisation et demande d'accès au mode expert", "Design, automation and expert mode requests");
+      setTxt("authorFrugalBadge", "Coût d'hébergement et collecte: 0 EUR", "Hosting & collection cost: 0 EUR");
+      setTxt("authorPitch", "Écouter, comprendre et traduire un sujet complexe avec l'IA pour transformer la manière de travailler en entreprise.", "Listening, understanding and translating complex domains with AI to transform how organisations work.");
+      setTxt("authorFrugalNote", "Architecture statique automatisée: collecte hebdomadaire (GitHub Actions) et hébergement à coût nul. Cette page publique présente exclusivement des données officielles observées; le simulateur SEIR multi-populations (mode expert) est disponible sur demande.", "Automated static architecture: weekly data collection (GitHub Actions) and zero-cost hosting. This public page presents observed official data only; the multi-host SEIR simulator (expert mode) is available on request.");
+      setTxt("btnAuthorLinkedin", "Contacter sur LinkedIn", "Contact on LinkedIn");
+    }
+
+    function setLang(lang) {
+      appState.lang = lang === "en" ? "en" : "fr";
+      try {
+        if (typeof localStorage !== "undefined") {
+          localStorage.setItem("h5n1_lang", appState.lang);
+        }
+      } catch (e) {}
+      applyStaticLanguageStrings();
+      renderSurveillanceStrip(appState.lastPayload || DEFAULT_STATS_PAYLOAD, appState.lastSourceLabel || "Repli embarqué");
+      if (typeof renderGlobalAtlas === "function") {
+        renderGlobalAtlas();
+      }
+    }
+
     function getAtlasCountryName(iso) {
+      if (appState.lang === "en") {
+        return COUNTRY_NAMES_EN[iso] || (WORLD_COUNTRY_MAP[iso] ? WORLD_COUNTRY_MAP[iso][0] : iso);
+      }
       if (iso === "ATA") return "Antarctique et îles subantarctiques";
       const entry = WORLD_COUNTRY_MAP[iso];
       return entry ? entry[0] : iso;
     }
 
     function getAtlasCountryInfo(iso) {
+      const isEn = appState.lang === "en";
       const d = atlasState.data || DEFAULT_STATS_PAYLOAD.atlas_mondial;
       const nom = getAtlasCountryName(iso);
       const hpai = d.hpai_presence || {};
@@ -11018,46 +11531,56 @@ for fid, jour in resultat.jours_arrivee.items():
         const isAll = (hpai.volailles_faune_mammiferes || []).includes(iso);
         const isBirds = (hpai.volailles_et_faune || []).includes(iso);
         const isWildOnly = iso === "ATA" || (hpai.faune_uniquement_h5n1 || []).includes(iso);
-        const note = (hpai.notes_pays && hpai.notes_pays[iso]) || "";
+        const note = isEn
+          ? (ATLAS_NOTES_EN[iso] || "")
+          : ((hpai.notes_pays && hpai.notes_pays[iso]) || "");
         if (isAll) {
           return {
             iso,
             nom,
-            badge: "Volailles, faune et mammifères",
+            badge: isEn ? "Poultry, wildlife & mammals" : "Volailles, faune et mammifères",
             badgeCls: "badge-danger",
             detail:
               note ||
-              `${nom}: détections HPAI H5N1 confirmées dans les élevages, la faune sauvage et chez des mammifères sur 2020-2026 (WOAH / FAO / EFSA).`,
+              (isEn
+                ? `${nom}: confirmed HPAI H5N1 detections across poultry, wild birds and mammals during 2020-2026 (WOAH / FAO / EFSA).`
+                : `${nom}: détections HPAI H5N1 confirmées dans les élevages, la faune sauvage et chez des mammifères sur 2020-2026 (WOAH / FAO / EFSA).`),
           };
         }
         if (isWildOnly) {
           return {
             iso,
             nom,
-            badge: "Faune sauvage / mammifères marins (H5N1)",
+            badge: isEn ? "Wild birds / marine mammals (H5N1)" : "Faune sauvage / mammifères marins (H5N1)",
             badgeCls: "badge-human",
             detail:
               note ||
-              `${nom}: présence confirmée du clade 2.3.4.4b en faune sauvage et/ou mammifères côtiers; élevages avicoles commerciaux indemnes de H5N1.`,
+              (isEn
+                ? `${nom}: clade 2.3.4.4b confirmed in wild birds and/or coastal mammals; commercial poultry remains H5N1-free.`
+                : `${nom}: présence confirmée du clade 2.3.4.4b en faune sauvage et/ou mammifères côtiers; élevages avicoles commerciaux indemnes de H5N1.`),
           };
         }
         if (isBirds) {
           return {
             iso,
             nom,
-            badge: "Volailles et/ou faune sauvage (HPAI)",
+            badge: isEn ? "Poultry and/or wild birds (HPAI)" : "Volailles et/ou faune sauvage (HPAI)",
             badgeCls: "badge-warn",
             detail:
               note ||
-              `${nom}: foyers de grippe aviaire hautement pathogène notifiés en volailles domestiques et/ou faune sauvage (WOAH WAHIS / FAO EMPRES-i+, 2020-2026).`,
+              (isEn
+                ? `${nom}: highly pathogenic avian influenza outbreaks notified in domestic poultry and/or wild birds (WOAH WAHIS / FAO EMPRES-i+, 2020-2026).`
+                : `${nom}: foyers de grippe aviaire hautement pathogène notifiés en volailles domestiques et/ou faune sauvage (WOAH WAHIS / FAO EMPRES-i+, 2020-2026).`),
           };
         }
         return {
           iso,
           nom,
-          badge: "Aucun foyer H5N1 notifié",
+          badge: isEn ? "No H5N1 outbreak notified" : "Aucun foyer H5N1 notifié",
           badgeCls: "badge-neutral",
-          detail: `${nom}: pas de foyer HPAI H5N1 consolidé dans les bilans internationaux 2020-2026 ou couverture de surveillance passive limitée.`,
+          detail: isEn
+            ? `${nom}: no consolidated HPAI H5N1 outbreak in international 2020-2026 reports, or limited passive surveillance coverage.`
+            : `${nom}: pas de foyer HPAI H5N1 consolidé dans les bilans internationaux 2020-2026 ou couverture de surveillance passive limitée.`,
         };
       }
 
@@ -11070,24 +11593,40 @@ for fid, jour in resultat.jours_arrivee.items():
             iso,
             nom,
             badge: isMulti
-              ? `Multi-sous-types (${vp.souches.join(", ")})`
+              ? (isEn ? `${vp.souches.length} fatal subtypes` : `${vp.souches.length} sous-types mortels`)
               : vp.souches.join(", "),
             badgeCls: isMulti ? "badge-danger" : isH7 ? "badge-warn" : "badge-danger",
-            detail: vp.detail,
+            detail: isEn ? (VARIANTS_DETAIL_EN[iso] || vp.detail) : vp.detail,
           };
         }
         return {
           iso,
           nom,
-          badge: "Aucun décès humain aviaire confirmé",
+          badge: isEn ? "No confirmed fatal avian human case" : "Aucun décès humain aviaire confirmé",
           badgeCls: "badge-neutral",
-          detail: `${nom}: aucun décès humain confirmé par un sous-type de grippe aviaire dans les registres OMS et CHP Hong Kong.`,
+          detail: isEn
+            ? `${nom}: no human death confirmed from an avian influenza subtype in WHO and CHP Hong Kong registries.`
+            : `${nom}: aucun décès humain confirmé par un sous-type de grippe aviaire dans les registres OMS et CHP Hong Kong.`,
         };
       }
 
       // Carte 3: Cas humains confirmés A(H5N1)
       const hp = (hum.pays && hum.pays[iso]) || null;
       if (hp) {
+        if (isEn) {
+          const decTxt = Number.isFinite(hp.deces)
+            ? `, ${fmtNum(hp.deces, 0)} documented death${hp.deces > 1 ? "s" : ""}`
+            : "";
+          return {
+            iso,
+            nom,
+            badge: hp.recent_2024_2026
+              ? `Recent 2024-2026 (${fmtNum(hp.cas, 0)} cumulative)`
+              : `Historical (${fmtNum(hp.cas, 0)} case${hp.cas > 1 ? "s" : ""})`,
+            badgeCls: hp.recent_2024_2026 ? "badge-danger" : "badge-warn",
+            detail: `${nom}: ${fmtNum(hp.cas, 0)} confirmed human A(H5N1) case${hp.cas > 1 ? "s" : ""} since 2003${decTxt} (CHP Hong Kong Vol. 22 No.49).`,
+          };
+        }
         const decTxt = Number.isFinite(hp.deces)
           ? `, ${fmtNum(hp.deces, 0)} décès documenté${hp.deces > 1 ? "s" : ""}`
           : "";
@@ -11104,9 +11643,11 @@ for fid, jour in resultat.jours_arrivee.items():
       return {
         iso,
         nom,
-        badge: "0 cas humain A(H5N1) confirmé",
+        badge: isEn ? "0 confirmed human A(H5N1) cases" : "0 cas humain A(H5N1) confirmé",
         badgeCls: "badge-neutral",
-        detail: `${nom}: aucun cas humain confirmé A(H5N1) notifié à l'OMS ni au CHP Hong Kong sur la période 2003-2026.`,
+        detail: isEn
+          ? `${nom}: no confirmed human A(H5N1) case reported to WHO or CHP Hong Kong across 2003-2026.`
+          : `${nom}: aucun cas humain confirmé A(H5N1) notifié à l'OMS ni au CHP Hong Kong sur la période 2003-2026.`,
       };
     }
 
@@ -11154,8 +11695,86 @@ for fid, jour in resultat.jours_arrivee.items():
     function renderAtlasThemeRibbon() {
       const ribbon = document.getElementById("atlasThemeRibbon");
       if (!ribbon) return;
-      const tab = THEMATIC_TABS.find((t) => t.id === appState.thematicTab) || THEMATIC_TABS[0];
-      ribbon.innerHTML = tab.ribbon
+      const isEn = appState.lang === "en";
+      const payload = appState.lastPayload || DEFAULT_STATS_PAYLOAD;
+      const ind = payload.indicateurs || DEFAULT_STATS_PAYLOAD.indicateurs;
+      const d = atlasState.data || DEFAULT_STATS_PAYLOAD.atlas_mondial;
+      const hum = d.cas_humains_h5n1 || {};
+      let cards = [];
+
+      if (atlasState.mapMode === "variants_mortels") {
+        cards = isEn
+          ? [
+              { label: "Fatal avian subtypes", val: "9", note: "Confirmed human deaths (WHO / CHP)" },
+              { label: "A(H7N9) historical", val: "1,568 / 616", note: "Cases / deaths (39.3%), extinct since Apr 2019" },
+              { label: "A(H5N1) active", val: `${fmtNum(ind.cas_oms_cumules, 0)} / ${fmtNum(ind.deces_oms_cumules, 0)}`, note: `Cases / deaths (${fmtNum(ind.cfr_oms_pct, 1)}%) across 25 countries` },
+              { label: "Recent non-H5N1", val: "H5N6, H5N5, H5N2", note: "China 2026, USA Nov 2025, Mexico May 2024" },
+            ]
+          : [
+              { label: "Sous-types mortels", val: "9", note: "Décès humains confirmés (OMS / CHP)" },
+              { label: "A(H7N9) historique", val: "1 568 / 616", note: "Cas / décès (39,3 %), éteint depuis avr. 2019" },
+              { label: "A(H5N1) actif", val: `${fmtNum(ind.cas_oms_cumules, 0)} / ${fmtNum(ind.deces_oms_cumules, 0)}`, note: `Cas / décès (${fmtNum(ind.cfr_oms_pct, 1)} %) dans 25 pays` },
+              { label: "Cas récents hors H5N1", val: "H5N6, H5N5, H5N2", note: "Chine 2026, USA nov. 2025, Mexique mai 2024" },
+            ];
+      } else if (atlasState.mapMode === "cas_humains") {
+        cards = isEn
+          ? [
+              { label: "Global A(H5N1) tally", val: `${fmtNum(ind.cas_oms_cumules, 0)} cases`, note: `${fmtNum(ind.deces_oms_cumules, 0)} deaths since 2003 (CHP Hong Kong)` },
+              { label: "Historical CFR", val: `${fmtNum(ind.cfr_oms_pct, 1)}%`, note: "Cumulative WHO / CHP tally (2003-2026)" },
+              { label: "Countries with human cases", val: `${fmtNum(hum.nb_pays || 25, 0)}`, note: "Recent 2024-2026 and historical outbreaks" },
+              { label: "United States (2024-2026)", val: `${fmtNum(ind.cas_us_2024_2026, 0)} / ${fmtNum(ind.deces_us_2024_2026, 0)}`, note: "A(H5) cases / H5N1 deaths (+1 H5N5, CDC)" },
+            ]
+          : [
+              { label: "Cumul mondial A(H5N1)", val: `${fmtNum(ind.cas_oms_cumules, 0)} cas`, note: `${fmtNum(ind.deces_oms_cumules, 0)} décès depuis 2003 (CHP Hong Kong)` },
+              { label: "Létalité historique (CFR)", val: `${fmtNum(ind.cfr_oms_pct, 1)} %`, note: "Bilan cumulé OMS / CHP (2003-2026)" },
+              { label: "Pays avec cas humains", val: `${fmtNum(hum.nb_pays || 25, 0)}`, note: "Distinction récents 2024-2026 et historiques" },
+              { label: "États-Unis (2024-2026)", val: `${fmtNum(ind.cas_us_2024_2026, 0)} / ${fmtNum(ind.deces_us_2024_2026, 0)}`, note: "Cas A(H5) / décès H5N1 (+1 H5N5, CDC)" },
+            ];
+      } else if (atlasState.focus === "faune") {
+        cards = isEn
+          ? [
+              { label: "Wild birds dead", val: "650,000+", note: "Recorded globally since 2020 (OFFLU / WOAH)" },
+              { label: "Wild bird outbreaks", val: "7,860", note: "Across 61 countries in 2025-2026 (WOAH)" },
+              { label: "Antarctica", val: "Since 2023-2024", note: "South Georgia then Antarctic Peninsula" },
+              { label: "Mainland Australia", val: "20 June 2026", note: "Wildlife in 6 states; poultry H5N1-free" },
+            ]
+          : [
+              { label: "Oiseaux sauvages morts", val: "650 000+", note: "Recensés depuis 2020 (OFFLU / WOAH)" },
+              { label: "Foyers faune (2025-2026)", val: "7 860", note: "Dans 61 pays et territoires (WOAH)" },
+              { label: "Antarctique", val: "Depuis 2023-2024", note: "Géorgie du Sud puis péninsule Antarctique" },
+              { label: "Australie continentale", val: "20 juin 2026", note: "Faune 6 États; élevages indemnes H5N1" },
+            ];
+      } else if (atlasState.focus === "mammiferes") {
+        cards = isEn
+          ? [
+              { label: "Mammal species", val: "70+", note: "Confirmed globally (WOAH / USDA)" },
+              { label: "US dairy herds", val: fmtNum(ind.fermes_laitieres_us, 0), note: `Across ${fmtNum(ind.etats_laitiers_us, 0)} states (USDA-APHIS)` },
+              { label: "Marine mammals", val: "24,000+", note: "Sea lions & elephant seals (South America)" },
+              { label: "Feline interface", val: "Confirmed", note: "Poland, Netherlands, France, US, Korea" },
+            ]
+          : [
+              { label: "Espèces de mammifères", val: "70+", note: "Confirmées dans le monde (WOAH / USDA)" },
+              { label: "Élevages laitiers US", val: fmtNum(ind.fermes_laitieres_us, 0), note: `Dans ${fmtNum(ind.etats_laitiers_us, 0)} États (USDA-APHIS)` },
+              { label: "Mortalité marine", val: "24 000+", note: "Otaries et éléphants de mer (Amérique du Sud)" },
+              { label: "Interface féline", val: "Confirmée", note: "Pologne, Pays-Bas, France, USA, Corée" },
+            ];
+      } else {
+        cards = isEn
+          ? [
+              { label: "Affected countries", val: "100+", note: "All continents, incl. Antarctica & Australia" },
+              { label: "Wild birds (2025-2026)", val: "7,860", note: "Notified outbreaks across 61 countries (WOAH)" },
+              { label: "Poultry (2025-2026)", val: "1,660", note: "Notified outbreaks across 47 countries (WOAH)" },
+              { label: "US dairy herds", val: fmtNum(ind.fermes_laitieres_us, 0), note: `Across ${fmtNum(ind.etats_laitiers_us, 0)} states (USDA-APHIS)` },
+            ]
+          : [
+              { label: "Pays touchés (2020-2026)", val: "100+", note: "Tous continents, dont Antarctique et Australie" },
+              { label: "Faune sauvage (2025-2026)", val: "7 860", note: "Foyers notifiés dans 61 pays (WOAH)" },
+              { label: "Volailles (2025-2026)", val: "1 660", note: "Foyers notifiés dans 47 pays (WOAH)" },
+              { label: "Élevages laitiers US", val: fmtNum(ind.fermes_laitieres_us, 0), note: `Dans ${fmtNum(ind.etats_laitiers_us, 0)} États (USDA-APHIS)` },
+            ];
+      }
+
+      ribbon.innerHTML = cards
         .map(
           (item) => `<article class="atlas-stat-card">
             <span class="atlas-stat-label">${escapeHtml(item.label)}</span>
@@ -11208,16 +11827,21 @@ for fid, jour in resultat.jours_arrivee.items():
       countriesEl.innerHTML = cHtml;
 
       if (antEl) {
+        const isEn = appState.lang === "en";
         const antFill = getAtlasCountryFill("ATA");
         const antSel = atlasState.selectedIso === "ATA" ? " is-selected" : "";
         const antTxtColor = atlasState.mapMode === "pays_touches" ? "#ffffff" : "#4c5666";
+        const antLabel = isEn
+          ? "Antarctica & Sub-Antarctic Islands (clade 2.3.4.4b confirmed since 2023-2024)"
+          : "Antarctique et îles subantarctiques (clade 2.3.4.4b confirmé depuis 2023-2024)";
         antEl.innerHTML =
           `<path class="atlas-antarctica${antSel}" data-atlas-iso="ATA" d="M 110,456 Q 290,446 460,452 Q 650,446 820,456 L 835,474 L 95,474 Z" fill="${antFill}" />` +
-          `<text x="460" y="468" text-anchor="middle" style="font-size:9.5px; font-weight:700; fill:${antTxtColor}; pointer-events:none;">Antarctique et îles subantarctiques (clade 2.3.4.4b confirmé depuis 2023-2024)</text>`;
+          `<text x="460" y="468" text-anchor="middle" style="font-size:9.5px; font-weight:700; fill:${antTxtColor}; pointer-events:none;">${escapeHtml(antLabel)}</text>`;
       }
 
       // Marqueurs discrets (zéro flèche, zéro flux) pour les cartes 2 et 3
       let mHtml = "";
+      const isEn = appState.lang === "en";
       const d = atlasState.data || DEFAULT_STATS_PAYLOAD.atlas_mondial;
       if (atlasState.mapMode === "cas_humains") {
         const paysHum = (d.cas_humains_h5n1 && d.cas_humains_h5n1.pays) || {};
@@ -11232,18 +11856,30 @@ for fid, jour in resultat.jours_arrivee.items():
           if (callout) {
             const lx = x + callout.dx;
             const ly = y + callout.dy;
-            mHtml += `<text class="atlas-marker-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">${escapeHtml(callout.short)} (${rec.cas})</text>`;
+            const shortLbl = isEn
+              ? ({ USA: "USA", CAN: "Canada", GBR: "UK", EGY: "Egypt", CHN: "China", KHM: "Cambodia", VNM: "Vietnam", IDN: "Indonesia", AUS: "Australia" }[iso] || callout.short)
+              : callout.short;
+            mHtml += `<text class="atlas-marker-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">${escapeHtml(shortLbl)} (${rec.cas})</text>`;
           }
         }
       } else if (atlasState.mapMode === "variants_mortels") {
-        const keyCallouts = [
-          { iso: "USA", label: "USA (H5N1, H5N5)", dx: 0, dy: -8 },
-          { iso: "MEX", label: "Mexique (H5N1, H5N2)", dx: -24, dy: 14 },
-          { iso: "NLD", label: "Pays-Bas (H7N7)", dx: -18, dy: -10 },
-          { iso: "EGY", label: "Égypte (H5N1)", dx: -6, dy: 14 },
-          { iso: "CHN", label: "Chine (6 sous-types)", dx: 12, dy: -10 },
-          { iso: "IDN", label: "Indonésie (H5N1)", dx: 0, dy: 14 },
-        ];
+        const keyCallouts = isEn
+          ? [
+              { iso: "USA", label: "USA (H5N1, H5N5)", dx: 0, dy: -8 },
+              { iso: "MEX", label: "Mexico (H5N1, H5N2)", dx: -24, dy: 14 },
+              { iso: "NLD", label: "Netherlands (H7N7)", dx: -18, dy: -10 },
+              { iso: "EGY", label: "Egypt (H5N1)", dx: -6, dy: 14 },
+              { iso: "CHN", label: "China (6 subtypes)", dx: 12, dy: -10 },
+              { iso: "IDN", label: "Indonesia (H5N1)", dx: 0, dy: 14 },
+            ]
+          : [
+              { iso: "USA", label: "USA (H5N1, H5N5)", dx: 0, dy: -8 },
+              { iso: "MEX", label: "Mexique (H5N1, H5N2)", dx: -24, dy: 14 },
+              { iso: "NLD", label: "Pays-Bas (H7N7)", dx: -18, dy: -10 },
+              { iso: "EGY", label: "Égypte (H5N1)", dx: -6, dy: 14 },
+              { iso: "CHN", label: "Chine (6 sous-types)", dx: 12, dy: -10 },
+              { iso: "IDN", label: "Indonésie (H5N1)", dx: 0, dy: 14 },
+            ];
         for (const item of keyCallouts) {
           const anchor = ATLAS_COUNTRY_ANCHORS[item.iso];
           if (!anchor) continue;
@@ -11252,11 +11888,17 @@ for fid, jour in resultat.jours_arrivee.items():
           mHtml += `<text class="atlas-marker-label" x="${(x + item.dx).toFixed(1)}" y="${(y + item.dy).toFixed(1)}" text-anchor="middle">${escapeHtml(item.label)}</text>`;
         }
       } else {
-        const keySpot = [
-          { iso: "FRA", label: "France", lon: 2.2, lat: 46.5, dx: -14, dy: -8 },
-          { iso: "USA", label: "États-Unis", lon: -98.5, lat: 39.5, dx: 0, dy: 3 },
-          { iso: "AUS", label: "Australie (juin 2026)", lon: 134.0, lat: -25.0, dx: 0, dy: 4 },
-        ];
+        const keySpot = isEn
+          ? [
+              { iso: "FRA", label: "France", lon: 2.2, lat: 46.5, dx: -14, dy: -8 },
+              { iso: "USA", label: "United States", lon: -98.5, lat: 39.5, dx: 0, dy: 3 },
+              { iso: "AUS", label: "Australia (June 2026)", lon: 134.0, lat: -25.0, dx: 0, dy: 4 },
+            ]
+          : [
+              { iso: "FRA", label: "France", lon: 2.2, lat: 46.5, dx: -14, dy: -8 },
+              { iso: "USA", label: "États-Unis", lon: -98.5, lat: 39.5, dx: 0, dy: 3 },
+              { iso: "AUS", label: "Australie (juin 2026)", lon: 134.0, lat: -25.0, dx: 0, dy: 4 },
+            ];
         for (const sp of keySpot) {
           const [x, y] = proj.forward(sp.lon, sp.lat);
           mHtml += `<text class="atlas-marker-label" x="${(x + sp.dx).toFixed(1)}" y="${(y + sp.dy).toFixed(1)}" text-anchor="middle">${escapeHtml(sp.label)}</text>`;
@@ -11265,41 +11907,82 @@ for fid, jour in resultat.jours_arrivee.items():
       if (markersEl) markersEl.innerHTML = mHtml;
     }
 
+    function getAtlasLegendItems() {
+      const isEn = appState.lang === "en";
+      if (atlasState.mapMode === "pays_touches") {
+        if (atlasState.focus === "mammiferes") {
+          return isEn
+            ? [
+                { color: "#9f2219", text: "Mammals + birds (dairy cattle, cats, carnivores, marine)" },
+                { color: "#236c7a", text: "Marine mammals / wild birds only (poultry H5N1-free)" },
+                { color: "#ead9bf", text: "Other affected countries (poultry / wild birds)" },
+                { color: "#e8e6de", text: "Not notified" },
+              ]
+            : [
+                { color: "#9f2219", text: "Détections mammifères + oiseaux (bovins, chats, carnivores, marins)" },
+                { color: "#236c7a", text: "Mammifères marins / faune sauvage (élevages indemnes H5N1)" },
+                { color: "#ead9bf", text: "Autres pays touchés (volailles / faune sauvage)" },
+                { color: "#e8e6de", text: "Non notifié" },
+              ];
+        }
+        return isEn
+          ? [
+              { color: "#b82e24", text: "Poultry, wild birds and mammals" },
+              { color: "#e09138", text: "Poultry and/or wild birds (HPAI)" },
+              { color: "#277987", text: "Wild birds / marine mammals only (Australia June 2026, Antarctica)" },
+              { color: "#e8e6de", text: "No H5N1 outbreak notified" },
+            ]
+          : [
+              { color: "#b82e24", text: "Volailles, faune sauvage et mammifères" },
+              { color: "#e09138", text: "Volailles et/ou faune sauvage (HPAI)" },
+              { color: "#277987", text: "Faune sauvage / marins seuls (Australie juin 2026, Antarctique, îles)" },
+              { color: "#e8e6de", text: "Aucun foyer H5N1 notifié" },
+            ];
+      }
+      if (atlasState.mapMode === "variants_mortels") {
+        return isEn
+          ? [
+              { color: "#7f1d1d", text: "Multiple fatal avian subtypes (China, USA, Laos, Mexico)" },
+              { color: "#c94132", text: "Confirmed fatal human A(H5N1)" },
+              { color: "#c47a12", text: "Historical fatal A(H7N7) (Netherlands 2003)" },
+              { color: "#e8e6de", text: "No confirmed fatal avian human case" },
+            ]
+          : [
+              { color: "#7f1d1d", text: "Multi-sous-types aviaires mortels (Chine, USA, Laos, Mexique)" },
+              { color: "#c94132", text: "A(H5N1) mortel confirmé chez l'homme" },
+              { color: "#c47a12", text: "A(H7N7) mortel historique (Pays-Bas 2003)" },
+              { color: "#e8e6de", text: "Aucun décès humain aviaire confirmé" },
+            ];
+      }
+      return isEn
+        ? [
+            { color: "#b82e24", text: "Countries with recent human A(H5N1) cases (2024-2026)" },
+            { color: "#d98b32", text: "Historical human outbreaks only (2003-2023)" },
+            { color: "#e8e6de", text: "0 confirmed human A(H5N1) cases" },
+          ]
+        : [
+            { color: "#b82e24", text: "Pays avec cas humains A(H5N1) récents (2024-2026)" },
+            { color: "#d98b32", text: "Foyers humains historiques uniquement (2003-2023)" },
+            { color: "#e8e6de", text: "0 cas humain A(H5N1) confirmé" },
+          ];
+    }
+
     function renderAtlasLegend() {
       const el = document.getElementById("atlasLegend");
       if (!el) return;
-      if (atlasState.mapMode === "pays_touches") {
-        if (atlasState.focus === "mammiferes") {
-          el.innerHTML =
-            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#9f2219"></span>Détections mammifères + oiseaux (bovins, chats, carnivores, marins)</span>` +
-            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#236c7a"></span>Mammifères marins / faune sauvage (élevages indemnes H5N1)</span>` +
-            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#ead9bf"></span>Autres pays touchés (volailles / faune sauvage)</span>` +
-            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#e8e6de"></span>Non notifié</span>`;
-        } else {
-          el.innerHTML =
-            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#b82e24"></span>Volailles, faune sauvage et mammifères</span>` +
-            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#e09138"></span>Volailles et/ou faune sauvage (HPAI)</span>` +
-            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#277987"></span>Faune sauvage / marins seuls (Australie juin 2026, Antarctique, îles)</span>` +
-            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#e8e6de"></span>Aucun foyer H5N1 notifié</span>`;
-        }
-      } else if (atlasState.mapMode === "variants_mortels") {
-        el.innerHTML =
-          `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#7f1d1d"></span>Multi-sous-types aviaires mortels (Chine, USA, Laos, Mexique)</span>` +
-          `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#c94132"></span>A(H5N1) mortel confirmé chez l'homme</span>` +
-          `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#c47a12"></span>A(H7N7) mortel historique (Pays-Bas 2003)</span>` +
-          `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#e8e6de"></span>Aucun décès humain aviaire confirmé</span>`;
-      } else {
-        el.innerHTML =
-          `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#b82e24"></span>Pays avec cas humains A(H5N1) récents (2024-2026)</span>` +
-          `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#d98b32"></span>Foyers humains historiques uniquement (2003-2023)</span>` +
-          `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:#e8e6de"></span>0 cas humain A(H5N1) confirmé</span>`;
-      }
+      el.innerHTML = getAtlasLegendItems()
+        .map(
+          (it) =>
+            `<span class="atlas-legend-item"><span class="atlas-swatch" style="background:${it.color}"></span>${escapeHtml(it.text)}</span>`
+        )
+        .join("");
     }
 
     function renderAtlasSidebar() {
       const card = document.getElementById("atlasCountryCard");
       const box = document.getElementById("atlasContextBox");
       if (!card || !box) return;
+      const isEn = appState.lang === "en";
 
       const info = getAtlasCountryInfo(atlasState.selectedIso);
       card.innerHTML = `
@@ -11312,8 +11995,13 @@ for fid, jour in resultat.jours_arrivee.items():
 
       const d = atlasState.data || DEFAULT_STATS_PAYLOAD.atlas_mondial;
       if (atlasState.mapMode === "pays_touches") {
-        const tab = THEMATIC_TABS.find((t) => t.id === appState.thematicTab) || THEMATIC_TABS[0];
-        const chipsHtml = tab.chips
+        const keyIsos =
+          atlasState.focus === "mammiferes"
+            ? ["USA", "FRA", "POL", "NLD", "ARG", "PER", "FIN", "AUS"]
+            : atlasState.focus === "faune"
+              ? ["AUS", "ATA", "ATF", "GBR", "PER", "CHL", "FRA", "USA"]
+              : ["FRA", "USA", "AUS", "GBR", "POL", "JPN", "CAN", "ATA"];
+        const chipsHtml = keyIsos
           .map(
             (iso) =>
               `<button type="button" class="atlas-chip" data-select-iso="${iso}" aria-pressed="${String(
@@ -11321,24 +12009,63 @@ for fid, jour in resultat.jours_arrivee.items():
               )}">${escapeHtml(getAtlasCountryName(iso))}</button>`
           )
           .join("");
-        const factsHtml = tab.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join("");
+        const facts = isEn
+          ? (atlasState.focus === "mammiferes"
+            ? [
+                "Over 70 mammal species confirmed globally, including 1,238 US dairy herds across 22 states (USDA-APHIS).",
+                "More than 24,000 sea lions and elephant seals died in South America (Peru, Chile, Argentina, OFFLU).",
+                "Feline detections documented in Poland (29/47 cats), the Netherlands (11.8% rural strays), France (1.8%) and the US.",
+              ]
+            : atlasState.focus === "faune"
+              ? [
+                  "Over 650,000 wild bird deaths reported globally since 2020 (OFFLU / WOAH).",
+                  "Clade 2.3.4.4b reached South Georgia (Oct 2023), Antarctic Peninsula (Jan 2024) and mainland Australia (20 June 2026).",
+                  "Commercial Australian poultry remains free of H5N1 (2024-2025 H7 outbreaks eradicated).",
+                ]
+              : [
+                  "Over 100 countries and territories affected across all continents since 2020 (WOAH WAHIS / FAO).",
+                  "2025-2026 seasonal wave: 7,860 wild bird outbreaks (61 countries) and 1,660 poultry outbreaks (47 countries).",
+                  "France mandatory duck vaccination (55-61M/yr since Oct 2023) cut poultry outbreaks from ~22M birds culled (2021-2022) to 9 as of Dec 2026.",
+                ])
+          : (atlasState.focus === "mammiferes"
+            ? [
+                "Plus de 70 espèces de mammifères confirmées dans le monde, dont 1 238 troupeaux laitiers US dans 22 États (USDA-APHIS).",
+                "Plus de 24 000 otaries et éléphants de mer morts en Amérique du Sud (Pérou, Chili, Argentine, OFFLU).",
+                "Détections félines documentées en Pologne (29/47 chats), aux Pays-Bas (11,8 % chats errants ruraux), en France (1,8 %) et aux USA.",
+              ]
+            : atlasState.focus === "faune"
+              ? [
+                  "Plus de 650 000 oiseaux sauvages morts recensés depuis 2020 (OFFLU / WOAH).",
+                  "Le clade 2.3.4.4b a atteint la Géorgie du Sud (oct. 2023), la péninsule Antarctique (janv. 2024) et l'Australie continentale (20 juin 2026).",
+                  "Les élevages avicoles commerciaux australiens restent indemnes de H5N1 (foyers H7 2024-2025 éradiqués).",
+                ]
+              : [
+                  "Plus de 100 pays et territoires touchés sur tous les continents depuis 2020 (WOAH WAHIS / FAO).",
+                  "Vague 2025-2026: 7 860 foyers en faune sauvage (61 pays) et 1 660 foyers en volailles (47 pays).",
+                  "Vaccination obligatoire des canards en France (55-61 M/an depuis oct. 2023): de ~22 M de volailles abattues (2021-2022) à 9 foyers fin 2026.",
+                ]);
+        const factsHtml = facts.map((f) => `<li>${escapeHtml(f)}</li>`).join("");
         box.innerHTML = `
-          <h4 class="atlas-context-title">Pays clés à explorer</h4>
+          <h4 class="atlas-context-title">${isEn ? "Key countries to explore" : "Pays clés à explorer"}</h4>
           <div class="atlas-chip-row">${chipsHtml}</div>
-          <h4 class="atlas-context-title" style="margin-top:6px;">Repères vérifiés: ${escapeHtml(tab.label)}</h4>
+          <h4 class="atlas-context-title" style="margin-top:6px;">${isEn ? "Verified official benchmarks" : "Repères officiels vérifiés"}</h4>
           <ul class="atlas-facts-list">${factsHtml}</ul>
         `;
       } else if (atlasState.mapMode === "variants_mortels") {
         const souches = (d.variants_mortels && d.variants_mortels.souches) || [];
         const rowsHtml = souches
-          .map(
-            (s) => `<tr>
-              <td><strong>${escapeHtml(s.code)}</strong><div style="font-size:0.7rem;color:var(--ink-muted);">${escapeHtml(s.zone)}</div></td>
+          .map((s) => {
+            const tr = isEn ? (SOUCHES_EN[s.code] || {}) : {};
+            const codeDisp = tr.code || s.code;
+            const zoneDisp = tr.zone || s.zone;
+            const statDisp = tr.statut || s.statut;
+            return `<tr>
+              <td><strong>${escapeHtml(codeDisp)}</strong><div style="font-size:0.7rem;color:var(--ink-muted);">${escapeHtml(zoneDisp)}</div></td>
               <td class="num">${fmtNum(s.cas, 0)}</td>
               <td class="num">${fmtNum(s.deces, 0)}</td>
-              <td>${escapeHtml(s.statut)}</td>
-            </tr>`
-          )
+              <td>${escapeHtml(statDisp)}</td>
+            </tr>`;
+          })
           .join("");
         const chipsHtml = ["CHN", "USA", "MEX", "LAO", "NLD", "EGY", "IDN", "KHM"]
           .map(
@@ -11348,16 +12075,19 @@ for fid, jour in resultat.jours_arrivee.items():
               )}">${escapeHtml(getAtlasCountryName(iso))}</button>`
           )
           .join("");
+        const rectifNote = isEn
+          ? "Verified WHO / CHP Hong Kong registry: only these 9 avian influenza subtypes have caused confirmed human deaths (A(H9N2) causes mostly mild infections)."
+          : ((d.variants_mortels && d.variants_mortels.note_rectificative) || "");
         box.innerHTML = `
-          <h4 class="atlas-context-title">9 sous-types aviaires mortels vérifiés (OMS / CHP)</h4>
+          <h4 class="atlas-context-title">${isEn ? "9 verified fatal avian subtypes (WHO / CHP)" : "9 sous-types aviaires mortels vérifiés (OMS / CHP)"}</h4>
           <div class="atlas-chip-row">${chipsHtml}</div>
-          <table class="atlas-mini-table" aria-label="Bilan mondial des sous-types aviaires mortels pour l'homme">
+          <table class="atlas-mini-table" aria-label="${isEn ? "Global tally of fatal avian influenza subtypes in humans" : "Bilan mondial des sous-types aviaires mortels pour l'homme"}">
             <thead>
-              <tr><th>Sous-type</th><th class="num">Cas</th><th class="num">Décès</th><th>Statut</th></tr>
+              <tr><th>${isEn ? "Subtype" : "Sous-type"}</th><th class="num">${isEn ? "Cases" : "Cas"}</th><th class="num">${isEn ? "Deaths" : "Décès"}</th><th>${isEn ? "Status" : "Statut"}</th></tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
-          <p class="helper-note" style="margin-top:4px;">${escapeHtml((d.variants_mortels && d.variants_mortels.note_rectificative) || "")}</p>
+          <p class="helper-note" style="margin-top:4px;">${escapeHtml(rectifNote)}</p>
         `;
       } else {
         const paysHum = (d.cas_humains_h5n1 && d.cas_humains_h5n1.pays) || {};
@@ -11372,7 +12102,7 @@ for fid, jour in resultat.jours_arrivee.items():
             const selCls = iso === atlasState.selectedIso ? " is-selected" : "";
             const badge = rec.recent_2024_2026
               ? `<span class="badge badge-danger">2024-2026</span>`
-              : `<span class="badge badge-neutral">Historique</span>`;
+              : `<span class="badge badge-neutral">${isEn ? "Historical" : "Historique"}</span>`;
             return `<tr class="clickable-row${selCls}" data-select-iso="${iso}">
               <td>${escapeHtml(getAtlasCountryName(iso))}</td>
               <td class="num">${fmtNum(rec.cas, 0)}</td>
@@ -11380,11 +12110,12 @@ for fid, jour in resultat.jours_arrivee.items():
             </tr>`;
           })
           .join("");
+        const totalCas = (d.cas_humains_h5n1 && d.cas_humains_h5n1.total_cas) || 1011;
         box.innerHTML = `
-          <h4 class="atlas-context-title">25 pays avec cas humains A(H5N1) (total: ${fmtNum((d.cas_humains_h5n1 && d.cas_humains_h5n1.total_cas) || 1011, 0)})</h4>
-          <table class="atlas-mini-table" aria-label="Cas humains confirmés A(H5N1) par pays">
+          <h4 class="atlas-context-title">${isEn ? `25 countries with human A(H5N1) cases (total: ${fmtNum(totalCas, 0)})` : `25 pays avec cas humains A(H5N1) (total: ${fmtNum(totalCas, 0)})`}</h4>
+          <table class="atlas-mini-table" aria-label="${isEn ? "Confirmed human A(H5N1) cases by country" : "Cas humains confirmés A(H5N1) par pays"}">
             <thead>
-              <tr><th>Pays</th><th class="num">Cas</th><th>Fenêtre</th></tr>
+              <tr><th>${isEn ? "Country" : "Pays"}</th><th class="num">${isEn ? "Cases" : "Cas"}</th><th>${isEn ? "Window" : "Fenêtre"}</th></tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
@@ -11393,6 +12124,7 @@ for fid, jour in resultat.jours_arrivee.items():
     }
 
     function renderGlobalAtlas() {
+      const isEn = appState.lang === "en";
       const titleEl = document.getElementById("atlasTitle");
       const subEl = document.getElementById("atlasSubtitle");
       const filterBar = document.getElementById("atlasFilterBar");
@@ -11406,32 +12138,57 @@ for fid, jour in resultat.jours_arrivee.items():
       });
 
       if (atlasState.mapMode === "pays_touches") {
-        if (titleEl) titleEl.textContent = "Atlas mondial: pays touchés par la grippe aviaire (2020-2026)";
+        if (titleEl) {
+          titleEl.textContent = isEn
+            ? "Global atlas: countries affected by avian influenza (2020-2026)"
+            : "Atlas mondial: pays touchés par la grippe aviaire (2020-2026)";
+        }
         if (subEl) {
-          subEl.textContent =
-            "Plus de 100 pays et territoires touchés sur tous les continents (y compris l'Antarctique et la faune sauvage australienne depuis juin 2026). Cliquez sur un pays.";
+          subEl.textContent = isEn
+            ? "Over 100 countries and territories affected across all continents (including Antarctica and Australian wildlife since June 2026). Click any country."
+            : "Plus de 100 pays et territoires touchés sur tous les continents (y compris l'Antarctique et la faune sauvage australienne depuis juin 2026). Cliquez sur un pays.";
         }
         if (filterBar) filterBar.hidden = false;
         if (filterHint) {
-          filterHint.textContent =
-            atlasState.focus === "mammiferes"
-              ? "Mise en évidence des pays avec détections confirmées chez les mammifères (plus de 70 espèces mondiales)"
-              : atlasState.focus === "faune"
-                ? "Mise en évidence de la diffusion panzootique en faune sauvage (7 860 foyers dans 61 pays en 2025-2026)"
-                : "Vue complète: volailles d'élevage, faune sauvage et mammifères (données officielles WOAH / FAO / EFSA / USDA / DAFF)";
+          if (isEn) {
+            filterHint.textContent =
+              atlasState.focus === "mammiferes"
+                ? "Highlighting countries with confirmed mammal detections (over 70 species globally)"
+                : atlasState.focus === "faune"
+                  ? "Highlighting panzootic wild bird spread (7,860 outbreaks across 61 countries in 2025-2026)"
+                  : "Full view: domestic poultry, wild birds and mammals (official WOAH / FAO / EFSA / USDA / DAFF data)";
+          } else {
+            filterHint.textContent =
+              atlasState.focus === "mammiferes"
+                ? "Mise en évidence des pays avec détections confirmées chez les mammifères (plus de 70 espèces mondiales)"
+                : atlasState.focus === "faune"
+                  ? "Mise en évidence de la diffusion panzootique en faune sauvage (7 860 foyers dans 61 pays en 2025-2026)"
+                  : "Vue complète: volailles d'élevage, faune sauvage et mammifères (données officielles WOAH / FAO / EFSA / USDA / DAFF)";
+          }
         }
       } else if (atlasState.mapMode === "variants_mortels") {
-        if (titleEl) titleEl.textContent = "Atlas mondial: présence des sous-types aviaires mortels pour l'homme";
+        if (titleEl) {
+          titleEl.textContent = isEn
+            ? "Global atlas: avian influenza subtypes fatal to humans"
+            : "Atlas mondial: présence des sous-types aviaires mortels pour l'homme";
+        }
         if (subEl) {
-          subEl.textContent =
-            "Registre officiel OMS et CHP Hong Kong (au 8 déc. 2026): A(H5N1), A(H7N9), A(H5N6), A(H10N8), A(H3N8), A(H5N5), A(H5N2), A(H10N5) et A(H7N7).";
+          subEl.textContent = isEn
+            ? "Official WHO and CHP Hong Kong registry (as of 8 Dec 2026): A(H5N1), A(H7N9), A(H5N6), A(H10N8), A(H3N8), A(H5N5), A(H5N2), A(H10N5) and A(H7N7)."
+            : "Registre officiel OMS et CHP Hong Kong (au 8 déc. 2026): A(H5N1), A(H7N9), A(H5N6), A(H10N8), A(H3N8), A(H5N5), A(H5N2), A(H10N5) et A(H7N7).";
         }
         if (filterBar) filterBar.hidden = true;
       } else {
-        if (titleEl) titleEl.textContent = "Atlas mondial: localisation des cas humains confirmés A(H5N1)";
+        if (titleEl) {
+          titleEl.textContent = isEn
+            ? "Global atlas: confirmed human A(H5N1) cases by country"
+            : "Atlas mondial: localisation des cas humains confirmés A(H5N1)";
+        }
         if (subEl) {
-          subEl.textContent =
-            "Tableau 4 officiel CHP Hong Kong Vol. 22 N°49 (8 déc. 2026): 1 011 cas cumulés et 480 décès dans 25 pays (distinction récents 2024-2026 vs historiques).";
+          const ind = (appState.lastPayload && appState.lastPayload.indicateurs) || DEFAULT_STATS_PAYLOAD.indicateurs;
+          subEl.textContent = isEn
+            ? `Official CHP Hong Kong Vol. 22 No.49 Table 4 (8 Dec 2026): ${fmtNum(ind.cas_oms_cumules, 0)} cumulative cases and ${fmtNum(ind.deces_oms_cumules, 0)} deaths across 25 countries (2024-2026 recent vs historical).`
+            : `Tableau 4 officiel CHP Hong Kong Vol. 22 N°49 (8 déc. 2026): ${fmtNum(ind.cas_oms_cumules, 0)} cas cumulés et ${fmtNum(ind.deces_oms_cumules, 0)} décès dans 25 pays (distinction récents 2024-2026 vs historiques).`;
         }
         if (filterBar) filterBar.hidden = true;
       }
@@ -11442,6 +12199,113 @@ for fid, jour in resultat.jours_arrivee.items():
       renderAtlasSidebar();
     }
 
+    function exportAtlasToPng() {
+      const svgEl = document.getElementById("globalAtlasSvg");
+      if (!svgEl || typeof document === "undefined" || typeof XMLSerializer === "undefined") return;
+      const isEn = appState.lang === "en";
+      const dateStr = appState.lastDateCoupure || DEFAULT_STATS_PAYLOAD.date_coupure;
+      const niceDate = formatDisplayDate(dateStr, appState.lang);
+      const titleTxt = (document.getElementById("atlasTitle") && document.getElementById("atlasTitle").textContent) || "";
+      const subTxt = (document.getElementById("atlasSubtitle") && document.getElementById("atlasSubtitle").textContent) || "";
+
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("width", "1520");
+      clone.setAttribute("height", "790");
+      const styleNode = document.createElementNS("http://www.w3.org/2000/svg", "style");
+      styleNode.textContent =
+        ".map-graticule-line{fill:none;stroke:#d6e1ea;stroke-width:0.75;stroke-dasharray:2 3;}" +
+        ".atlas-country{stroke:#ffffff;stroke-width:0.7;}" +
+        ".atlas-country.is-selected{stroke:#151921;stroke-width:1.4;}" +
+        ".atlas-antarctica{stroke:#ffffff;stroke-width:0.7;}" +
+        ".atlas-marker-dot{stroke:#ffffff;stroke-width:1.2;}" +
+        ".atlas-marker-label{font-family:Segoe UI,Arial,sans-serif;font-size:10.5px;font-weight:700;fill:#151921;paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round;}";
+      clone.insertBefore(styleNode, clone.firstChild);
+
+      const svgXml = new XMLSerializer().serializeToString(clone);
+      const svgBlob = new Blob([svgXml], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        const W = 1600;
+        const H = 980;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fbfbf9";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "#dfddd3";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(1, 1, W - 2, H - 2);
+
+        // En-tête éditorial
+        ctx.fillStyle = "#0e5a8a";
+        ctx.font = "700 14px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(
+          isEn
+            ? `AVIAN INFLUENZA: CONSOLIDATED OFFICIAL DATA - ${niceDate.toUpperCase()}`
+            : `GRIPPE AVIAIRE: DONNÉES OFFICIELLES CONSOLIDÉES - ${niceDate.toUpperCase()}`,
+          40,
+          38
+        );
+        ctx.fillStyle = "#151921";
+        ctx.font = "700 26px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(titleTxt, 40, 72);
+        ctx.fillStyle = "#4c5666";
+        ctx.font = "400 15px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(subTxt.slice(0, 145), 40, 98);
+
+        // Cadre carte + océan
+        ctx.fillStyle = "#eef4f8";
+        ctx.fillRect(40, 114, 1520, 760);
+        ctx.strokeStyle = "#cfd9e2";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(40, 114, 1520, 760);
+        ctx.drawImage(img, 40, 114, 1520, 760);
+
+        // Légende horizontale
+        const items = getAtlasLegendItems();
+        let lx = 44;
+        const ly = 906;
+        ctx.font = "600 13px 'Segoe UI', Arial, sans-serif";
+        for (const it of items) {
+          ctx.fillStyle = it.color;
+          ctx.fillRect(lx, ly - 11, 15, 13);
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(lx, ly - 11, 15, 13);
+          ctx.fillStyle = "#1f2937";
+          const txt = it.text.length > 64 ? `${it.text.slice(0, 62)}...` : it.text;
+          ctx.fillText(txt, lx + 21, ly);
+          lx += ctx.measureText(txt).width + 36;
+          if (lx > W - 200) break;
+        }
+
+        // Pied d'attribution officiel
+        ctx.fillStyle = "#64748b";
+        ctx.font = "500 13px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(
+          isEn
+            ? "Official sources: WHO, WOAH, FAO EMPRES-i+, CDC, USDA-APHIS, EFSA, DAFF Australia, CHP Hong Kong | Updated every Monday | caroheymes.github.io/simulateur-seir-h5n1"
+            : "Sources officielles: OMS, OMSA/WOAH, FAO EMPRES-i+, CDC, USDA-APHIS, EFSA, DAFF Australie, CHP Hong Kong | Actualisé chaque lundi | caroheymes.github.io/simulateur-seir-h5n1",
+          40,
+          952
+        );
+
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        const prefix = isEn ? "avian-influenza" : "grippe-aviaire";
+        a.download = `${prefix}-${atlasState.mapMode}-${dateStr}.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
+
     function selectAtlasCountry(iso) {
       if (!iso) return;
       atlasState.selectedIso = iso;
@@ -11450,6 +12314,13 @@ for fid, jour in resultat.jours_arrivee.items():
     }
 
     function initGlobalAtlasUI() {
+      const btnPng = document.getElementById("btnExportAtlasPng");
+      if (btnPng) {
+        btnPng.addEventListener("click", () => {
+          exportAtlasToPng();
+        });
+      }
+
       document.querySelectorAll("[data-atlas-map]").forEach((btn) => {
         btn.addEventListener("click", () => {
           atlasState.mapMode = btn.dataset.atlasMap;
@@ -11568,13 +12439,32 @@ for fid, jour in resultat.jours_arrivee.items():
       });
     }
 
-    // Initialisation au chargement (mode Lecture généraliste sur grippe aviaire / Volailles d'élevage par défaut)
+    // Initialisation au chargement (façade publique 100 % données observées; ?mode=expert pour le simulateur SEIR; ?lang=en pour UK)
     initStaticUI();
     initSpatialMapUI();
     initGlobalAtlasUI();
     initStatsControls();
+
+    const initParams =
+      typeof window !== "undefined" && window.location && window.location.search
+        ? new URLSearchParams(window.location.search)
+        : null;
+    let initLang = "fr";
+    if (initParams && (initParams.get("lang") === "en" || initParams.get("lang") === "fr")) {
+      initLang = initParams.get("lang");
+    } else {
+      try {
+        const stored = typeof localStorage !== "undefined" ? localStorage.getItem("h5n1_lang") : null;
+        if (stored === "en" || stored === "fr") initLang = stored;
+      } catch (e) {}
+    }
+    appState.lang = initLang;
+    applyStaticLanguageStrings();
     renderSurveillanceStrip(DEFAULT_STATS_PAYLOAD, "Repli embarqué");
     selectThematicTab("volailles");
+    if (initParams && initParams.get("mode") === "expert") {
+      setUiMode("expert");
+    }
     loadLiveStats(false);
   </script>
 </body>

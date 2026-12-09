@@ -2,8 +2,8 @@ name: Refresh H5N1 statistics
 
 on:
   schedule:
-    # Lundi 07h00 UTC (08h00 hiver / 09h00 été heure de Paris)
-    - cron: "0 7 * * 1"
+    # Lundi 06h00 UTC (07h00 hiver / 08h00 été heure de Paris)
+    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:
