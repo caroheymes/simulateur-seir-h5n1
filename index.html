@@ -1942,16 +1942,34 @@
       margin-top: 2px;
     }
 
-    .author-card {
+    .authors-grid {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .author-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-inset);
+    }
+
+    .author-top {
+      display: flex;
       align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
 
     .author-avatar {
-      width: 84px;
-      height: 84px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--border-strong);
@@ -1962,7 +1980,7 @@
     .author-meta {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
     }
 
@@ -1980,9 +1998,16 @@
       color: var(--ink-primary);
     }
 
+    .author-role-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
     .author-pitch {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       line-height: 1.48;
       color: var(--ink-primary);
       font-weight: 500;
@@ -1990,28 +2015,22 @@
 
     .author-frugal {
       margin: 0;
-      font-size: 0.8rem;
-      line-height: 1.45;
+      font-size: 0.79rem;
+      line-height: 1.46;
       color: var(--ink-secondary);
     }
 
     .author-actions {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       gap: 8px;
-      align-items: stretch;
-      flex-shrink: 0;
+      align-items: center;
+      padding-top: 4px;
     }
 
-    @media (max-width: 780px) {
-      .author-card {
+    @media (max-width: 900px) {
+      .authors-grid {
         grid-template-columns: minmax(0, 1fr);
-        text-align: left;
-      }
-
-      .author-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
       }
     }
 
@@ -3899,30 +3918,57 @@
           </div>
         </section>
 
-        <!-- Bloc 5A: À propos de l'autrice, frugalité technique et contact LinkedIn -->
-        <section class="panel author-panel" id="authorAboutPanel" aria-label="À propos de l'autrice et contact">
+        <!-- Bloc 5A: À propos du projet, du binôme (Caroline Heymes & Olivier J. ROC) et contact LinkedIn -->
+        <section class="panel author-panel" id="authorAboutPanel" aria-label="À propos du projet et de l'équipe">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title" id="authorSectionTitle">À propos et méthode</h2>
-              <p class="panel-subtitle" id="authorSectionSub">Conception, automatisation et demande d'accès au mode expert</p>
+              <h2 class="panel-title" id="authorSectionTitle">À propos du projet et de l'équipe</h2>
+              <p class="panel-subtitle" id="authorSectionSub">Cadrage de veille stratégique, ingénierie IA et demande d'accès au mode expert</p>
             </div>
             <span class="badge badge-neutral mono" id="authorFrugalBadge">Coût d'hébergement et collecte: 0 EUR</span>
           </div>
           <div class="panel-body">
-            <div class="author-card">
-              <img class="author-avatar" src="avatar_caroline.png" alt="Caroline Heymes" width="84" height="84" loading="lazy">
-              <div class="author-meta">
-                <div class="author-headline">
-                  <h3 class="author-name">Caroline Heymes</h3>
-                  <span class="badge badge-human">AI Forward Engineer</span>
+            <div class="authors-grid">
+              <article class="author-card">
+                <div class="author-meta">
+                  <div class="author-top">
+                    <img class="author-avatar" src="avatar_caroline.png" alt="Caroline Heymes" width="78" height="78" loading="lazy">
+                    <div class="author-meta">
+                      <div class="author-headline">
+                        <h3 class="author-name">Caroline Heymes</h3>
+                        <span class="badge badge-human">AI Forward Deployed Engineer</span>
+                      </div>
+                      <p class="author-role-sub" id="carolineRoleSub">Conception technique, collecte automatisée et interface</p>
+                    </div>
+                  </div>
+                  <p class="author-pitch" id="authorPitch">Écouter, comprendre et traduire un sujet complexe avec l'IA pour transformer la manière de travailler en entreprise.</p>
+                  <p class="author-frugal" id="authorFrugalNote">Architecture statique automatisée: collecte hebdomadaire (GitHub Actions) et hébergement à coût nul. Cette page publique présente exclusivement des données officielles observées; le simulateur SEIR multi-populations (mode expert) est disponible sur demande.</p>
                 </div>
-                <p class="author-pitch" id="authorPitch">Écouter, comprendre et traduire un sujet complexe avec l'IA pour transformer la manière de travailler en entreprise.</p>
-                <p class="author-frugal" id="authorFrugalNote">Architecture statique automatisée: collecte hebdomadaire (GitHub Actions) et hébergement à coût nul. Cette page publique présente exclusivement des données officielles observées; le simulateur SEIR multi-populations (mode expert) est disponible sur demande.</p>
-              </div>
-              <div class="author-actions">
-                <a class="btn btn-primary btn-link-cta" id="btnAuthorLinkedin" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer">Contacter sur LinkedIn</a>
-                <a class="btn btn-sm btn-link-cta" id="btnAuthorGithub" href="https://github.com/caroheymes" target="_blank" rel="noopener noreferrer">GitHub</a>
-              </div>
+                <div class="author-actions">
+                  <a class="btn btn-primary btn-sm btn-link-cta" id="btnAuthorLinkedin" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer">Contacter sur LinkedIn</a>
+                  <a class="btn btn-sm btn-link-cta" id="btnAuthorGithub" href="https://github.com/caroheymes" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </article>
+
+              <article class="author-card">
+                <div class="author-meta">
+                  <div class="author-top">
+                    <img class="author-avatar" src="avatar_olivier.png" alt="Olivier J. ROC" width="78" height="78" loading="lazy">
+                    <div class="author-meta">
+                      <div class="author-headline">
+                        <h3 class="author-name">Olivier J. ROC</h3>
+                        <span class="badge badge-safe" id="olivierBadge">Veille stratégique · Ph.D.</span>
+                      </div>
+                      <p class="author-role-sub" id="olivierRoleSub">Cadrage veille stratégique, santé et environnement</p>
+                    </div>
+                  </div>
+                  <p class="author-pitch" id="olivierPitch">Organiser votre veille stratégique par l'identification des menaces et des opportunités, dans un rôle de facilitateur au service des équipes et réseaux territoriaux.</p>
+                  <p class="author-frugal" id="olivierBioNote">Senior Competitive Intelligence Manager et docteur (Ph.D.) en innovation et prise de décision. Expérience internationale en études de marché, communication et affaires publiques sur les secteurs santé et environnement, guidée par la bienveillance, l'écoute et le respect.</p>
+                </div>
+                <div class="author-actions">
+                  <a class="btn btn-primary btn-sm btn-link-cta" id="btnOlivierLinkedin" href="https://www.linkedin.com/in/olivier-j-r-a8804616/" target="_blank" rel="noopener noreferrer">Contacter sur LinkedIn</a>
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -11488,12 +11534,18 @@ for fid, jour in resultat.jours_arrivee.items():
       setTxt("glossDef2", "Part des cas confirmés qui décèdent. Sur A(H5N1), elle atteint 47,5 % dans le bilan cumulé OMS/CHP depuis 2003 (480 décès pour 1 011 cas), mais 2,6 % sur les cas A(H5N1) détectés tôt aux États-Unis (2 décès H5N1 et 1 décès H5N5 sur 76 cas A(H5)).", "Share of confirmed cases resulting in death. For A(H5N1), the cumulative WHO/CHP CFR since 2003 is 47.5% (480 deaths out of 1,011 cases), compared with 2.6% among early-detected US A(H5N1) cases (2 H5N1 deaths plus 1 H5N5 death out of 76 A(H5) cases).");
       setHtml("glossTerm3", "R<sub>0</sub> humain (contagiosité)", "Human R<sub>0</sub> (transmissibility)");
       setHtml("glossDef3", "Nombre moyen de personnes contaminées par un seul malade. Au-dessus de 1, une chaîne interhumaine s'entretient; aujourd'hui pour H5N1, le R<sub>0</sub> humain reste estimé très inférieur à 1 (aucune transmission interhumaine soutenue documentée).", "Average number of people infected by a single case. Above 1, sustained human chains take hold; for H5N1 today, human R<sub>0</sub> remains estimated well below 1 (no sustained human-to-human transmission documented).");
-      setTxt("authorSectionTitle", "À propos et méthode", "About & methodology");
-      setTxt("authorSectionSub", "Conception, automatisation et demande d'accès au mode expert", "Design, automation and expert mode requests");
+      setTxt("authorSectionTitle", "À propos du projet et de l'équipe", "About the project & team");
+      setTxt("authorSectionSub", "Cadrage de veille stratégique, ingénierie IA et demande d'accès au mode expert", "Strategic monitoring scoping, AI engineering and expert mode requests");
       setTxt("authorFrugalBadge", "Coût d'hébergement et collecte: 0 EUR", "Hosting & collection cost: 0 EUR");
+      setTxt("carolineRoleSub", "Conception technique, collecte automatisée et interface", "Technical architecture, automated collection & interface");
       setTxt("authorPitch", "Écouter, comprendre et traduire un sujet complexe avec l'IA pour transformer la manière de travailler en entreprise.", "Listening, understanding and translating complex domains with AI to transform how organisations work.");
       setTxt("authorFrugalNote", "Architecture statique automatisée: collecte hebdomadaire (GitHub Actions) et hébergement à coût nul. Cette page publique présente exclusivement des données officielles observées; le simulateur SEIR multi-populations (mode expert) est disponible sur demande.", "Automated static architecture: weekly data collection (GitHub Actions) and zero-cost hosting. This public page presents observed official data only; the multi-host SEIR simulator (expert mode) is available on request.");
       setTxt("btnAuthorLinkedin", "Contacter sur LinkedIn", "Contact on LinkedIn");
+      setTxt("olivierBadge", "Veille stratégique · Ph.D.", "Strategic Monitoring · Ph.D.");
+      setTxt("olivierRoleSub", "Cadrage veille stratégique, santé et environnement", "Strategic monitoring scoping, healthcare & environment");
+      setTxt("olivierPitch", "Organiser votre veille stratégique par l'identification des menaces et des opportunités, dans un rôle de facilitateur au service des équipes et réseaux territoriaux.", "Monitoring your environment through threat and opportunity identification, acting as a facilitator across industrial steps, teams and territorial networks.");
+      setTxt("olivierBioNote", "Senior Competitive Intelligence Manager et docteur (Ph.D.) en innovation et prise de décision. Expérience internationale en études de marché, communication et affaires publiques sur les secteurs santé et environnement, guidée par la bienveillance, l'écoute et le respect.", "Experienced Senior Competitive Intelligence Manager with a Ph.D. in Innovation and Decision Making. International background in market research, communication and public affairs across healthcare and environment businesses, guided by benevolence, listening and respect.");
+      setTxt("btnOlivierLinkedin", "Contacter sur LinkedIn", "Contact on LinkedIn");
     }
 
     function setLang(lang) {
