@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "description": "Série chronologique hebdomadaire des indicateurs observés H5N1/IAHP (mode ajout dédupliqué par date_coupure).",
+  "updated_at": "2026-12-14T15:03:18Z",
+  "snapshots": [
+    {
+      "date": "2026-12-09",
+      "updated_at": "2026-12-09T09:55:32Z",
+      "indicateurs": {
+        "cas_oms_cumules": 1011,
+        "deces_oms_cumules": 480,
+        "cfr_oms_pct": 47.5,
+        "cas_us_2024_2026": 76,
+        "deces_us_2024_2026": 2,
+        "cfr_us_estime_pct": 2.6,
+        "fermes_laitieres_us": 1238,
+        "etats_laitiers_us": 22,
+        "r0_humain_median": 0.046,
+        "publications_europepmc_2024_2026": 7563
+      },
+      "fao_30j": {
+        "fenetre_debut": "2026-11-08",
+        "fenetre_fin": "2026-12-08",
+        "foyers_total": 331,
+        "foyers_domestiques": 108,
+        "foyers_faune_sauvage": 221,
+        "foyers_captifs": 1,
+        "pays_touches": 31,
+        "pays_liste": []
+      },
+      "france": {
+        "date_maj": "04 décembre 2026",
+        "niveau_risque": "élevé",
+        "foyers_commerciaux_saison": 4,
+        "foyers_basse_cour_saison": 5,
+        "foyers_total_saison": 9
+      },
+      "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
+      "sources_statut": {
+        "cdc": "actualise",
+        "ecdc": "actualise",
+        "fao": "actualise",
+        "europepmc": "actualise",
+        "chp_hk": "actualise",
+        "woah_wahis": "actualise",
+        "agriculture_fr": "actualise"
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "updated_at": "2026-12-14T15:03:18Z",
+      "indicateurs": {
+        "cas_oms_cumules": 1011,
+        "deces_oms_cumules": 480,
+        "cfr_oms_pct": 47.5,
+        "cas_us_2024_2026": 76,
+        "deces_us_2024_2026": 2,
+        "cfr_us_estime_pct": 2.6,
+        "fermes_laitieres_us": 1238,
+        "etats_laitiers_us": 22,
+        "r0_humain_median": 0.046,
+        "publications_europepmc_2024_2026": 7563
+      },
+      "fao_30j": {
+        "fenetre_debut": "2026-11-14",
+        "fenetre_fin": "2026-12-14",
+        "foyers_total": 258,
+        "foyers_domestiques": 84,
+        "foyers_faune_sauvage": 172,
+        "foyers_captifs": 0,
+        "pays_touches": 31,
+        "pays_liste": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "China, Taiwan Province of",
+          "Colombia",
+          "Denmark",
+          "Estonia",
+          "Finland",
+          "France",
+          "Germany",
+          "Honduras",
+          "Hungary",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Latvia",
+          "Lithuania",
+          "Mexico",
+          "Netherlands (Kingdom of the)",
+          "Norway",
+          "Poland",
+          "Portugal",
+          "Republic of Korea",
+          "Sweden",
+          "United States of America",
+          "Viet Nam",
+          "the United Kingdom of Great Britain and Northern Ireland"
+        ]
+      },
+      "france": {
+        "date_maj": "04 décembre 2026",
+        "niveau_risque": "élevé",
+        "foyers_commerciaux_saison": 4,
+        "foyers_basse_cour_saison": 5,
+        "foyers_total_saison": 9
+      },
+      "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
+      "sources_statut": {
+        "cdc": "actualise",
+        "ecdc": "actualise",
+        "fao": "actualise",
+        "europepmc": "conserve_precedent",
+        "chp_hk": "actualise",
+        "woah_wahis": "actualise",
+        "agriculture_fr": "actualise"
+      }
+    }
+  ]
+}

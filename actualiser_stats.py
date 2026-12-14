@@ -46,6 +46,7 @@ from seuils_surveillance import (
 
 RACINE = Path(__file__).resolve().parent
 FICHIER_STATS_DEFAUT = RACINE / "stats_h5n1.json"
+FICHIER_HISTORIQUE_DEFAUT = RACINE / "historique_stats.json"
 
 USER_AGENT = "SEIR-H5N1-Updater/1.2 (+https://github.com/caroheymes/simulateur-seir-h5n1)"
 TIMEOUT_HTTP_SEC = 12
@@ -813,12 +814,115 @@ def lire_depuis_gcs(
         return resp.read()
 
 
+def construire_snapshot_historique(donnees: dict[str, Any]) -> dict[str, Any]:
+    """Extrait un point chronologique compact depuis stats_h5n1.json."""
+    ind = donnees.get("indicateurs") or {}
+    veille = donnees.get("veille_automatisee") or {}
+    fao = veille.get("fao_empresi_30j") or {}
+    fr = veille.get("france_agriculture") or {}
+
+    sources_cibles = {
+        "cdc",
+        "chp_hk",
+        "woah_wahis",
+        "fao",
+        "agriculture_fr",
+        "europepmc",
+        "ecdc",
+    }
+    sources_statut: dict[str, str] = {}
+    for src in donnees.get("sources") or []:
+        sid = src.get("id")
+        if sid in sources_cibles:
+            sources_statut[str(sid)] = str(src.get("statut") or "inconnu")
+
+    return {
+        "date": str(donnees.get("date_coupure") or (donnees.get("updated_at") or "")[:10]),
+        "updated_at": str(donnees.get("updated_at") or ""),
+        "indicateurs": {
+            "cas_oms_cumules": ind.get("cas_oms_cumules"),
+            "deces_oms_cumules": ind.get("deces_oms_cumules"),
+            "cfr_oms_pct": ind.get("cfr_oms_pct"),
+            "cas_us_2024_2026": ind.get("cas_us_2024_2026"),
+            "deces_us_2024_2026": ind.get("deces_us_2024_2026"),
+            "cfr_us_estime_pct": ind.get("cfr_us_estime_pct"),
+            "fermes_laitieres_us": ind.get("fermes_laitieres_us"),
+            "etats_laitiers_us": ind.get("etats_laitiers_us"),
+            "r0_humain_median": ind.get("r0_humain_median"),
+            "publications_europepmc_2024_2026": ind.get("publications_europepmc_2024_2026"),
+        },
+        "fao_30j": {
+            "fenetre_debut": fao.get("fenetre_debut"),
+            "fenetre_fin": fao.get("fenetre_fin"),
+            "foyers_total": fao.get("foyers_total"),
+            "foyers_domestiques": fao.get("foyers_domestiques"),
+            "foyers_faune_sauvage": fao.get("foyers_faune_sauvage"),
+            "foyers_captifs": fao.get("foyers_captifs"),
+            "pays_touches": fao.get("pays_touches"),
+            "pays_liste": list(fao.get("pays_liste") or []),
+        },
+        "france": {
+            "date_maj": fr.get("date_maj"),
+            "niveau_risque": fr.get("niveau_risque"),
+            "foyers_commerciaux_saison": fr.get("foyers_commerciaux_saison"),
+            "foyers_basse_cour_saison": fr.get("foyers_basse_cour_saison"),
+            "foyers_total_saison": fr.get("foyers_total_saison"),
+        },
+        "statut_interhumain": str(donnees.get("statut_interhumain") or ""),
+        "sources_statut": sources_statut,
+    }
+
+
+def mettre_a_jour_historique(
+    donnees: dict[str, Any],
+    chemin_historique: Path = FICHIER_HISTORIQUE_DEFAUT,
+) -> dict[str, Any]:
+    """Ajoute ou met à jour le snapshot du jour dans historique_stats.json."""
+    if chemin_historique.exists():
+        historique = json.loads(chemin_historique.read_text(encoding="utf-8"))
+        if not isinstance(historique, dict) or not isinstance(historique.get("snapshots"), list):
+            historique = {}
+    else:
+        historique = {}
+
+    snapshots: list[dict[str, Any]] = list(historique.get("snapshots") or [])
+    point = construire_snapshot_historique(donnees)
+    date_point = point["date"]
+
+    remplace = False
+    for idx, existant in enumerate(snapshots):
+        if existant.get("date") == date_point:
+            snapshots[idx] = point
+            remplace = True
+            break
+    if not remplace:
+        snapshots.append(point)
+
+    snapshots.sort(key=lambda s: str(s.get("date") or ""))
+
+    sortie = {
+        "schema_version": "1.0",
+        "description": (
+            "Série chronologique hebdomadaire des indicateurs observés H5N1/IAHP "
+            "(mode ajout dédupliqué par date_coupure)."
+        ),
+        "updated_at": str(donnees.get("updated_at") or ""),
+        "snapshots": snapshots,
+    }
+    contenu = json.dumps(sortie, ensure_ascii=False, indent=2) + "\n"
+    chemin_tmp = chemin_historique.with_suffix(".json.tmp")
+    chemin_tmp.write_text(contenu, encoding="utf-8")
+    os.replace(chemin_tmp, chemin_historique)
+    return sortie
+
+
 def actualiser(
     chemin_fichier: Path = FICHIER_STATS_DEFAUT,
     en_ligne: bool = True,
     surcharges: dict[str, Any] | None = None,
     gcs_bucket: str | None = None,
     gcs_objet: str = "stats_h5n1.json",
+    chemin_historique: Path | None = None,
 ) -> dict[str, Any]:
     """Met à jour stats_h5n1.json, valide les scénarios et synchronise optionnellement GCS."""
     donnees = json.loads(chemin_fichier.read_text(encoding="utf-8"))
@@ -957,6 +1061,13 @@ def actualiser(
     chemin_tmp.write_text(contenu_texte, encoding="utf-8")
     os.replace(chemin_tmp, chemin_fichier)
 
+    cible_historique = (
+        chemin_historique
+        if chemin_historique is not None
+        else chemin_fichier.parent / "historique_stats.json"
+    )
+    historique = mettre_a_jour_historique(donnees, chemin_historique=cible_historique)
+
     if gcs_bucket:
         televerser_vers_gcs(contenu_texte.encode("utf-8"), bucket=gcs_bucket, objet=gcs_objet)
 
@@ -964,6 +1075,7 @@ def actualiser(
         "updated_at": horodatage_iso,
         "indicateurs": donnees["indicateurs"],
         "collecte": journal_collecte,
+        "historique_points": len(historique["snapshots"]),
         "gcs_synchronise": bool(gcs_bucket),
     }
 

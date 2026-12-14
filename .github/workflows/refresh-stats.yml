@@ -42,16 +42,16 @@ jobs:
       - name: Run unit tests after update
         run: pytest -q test_seir_multihote.py test_seir_spatial.py test_seuils_surveillance.py
 
-      - name: Commit updated stats_h5n1.json if changed
+      - name: Commit updated stats_h5n1.json and historique_stats.json if changed
         id: commit
         run: |
-          if git diff --quiet stats_h5n1.json; then
+          if git diff --quiet stats_h5n1.json historique_stats.json && [ -z "$(git ls-files --others --exclude-standard historique_stats.json)" ]; then
             echo "updated=false" >> "$GITHUB_OUTPUT"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add stats_h5n1.json
-            git commit -m "chore(stats): actualisation hebdomadaire stats_h5n1.json"
+            git add stats_h5n1.json historique_stats.json
+            git commit -m "chore(stats): actualisation hebdomadaire stats_h5n1.json et historique"
             git push
             echo "updated=true" >> "$GITHUB_OUTPUT"
             echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

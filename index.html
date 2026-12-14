@@ -3037,6 +3037,195 @@
       }
     }
 
+    /* === Suivi chronologique hebdomadaire (historique_stats.json) === */
+    .history-panel {
+      margin-bottom: 18px;
+    }
+
+    .history-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-deltas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .history-delta-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .history-delta-label {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .history-delta-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-delta-val {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .history-delta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+    }
+
+    .history-delta-pill.up {
+      background: var(--status-danger-bg);
+      border-color: var(--status-danger-border);
+      color: var(--status-danger-ink);
+    }
+
+    .history-delta-pill.down {
+      background: var(--status-safe-bg);
+      border-color: var(--status-safe-border);
+      color: var(--status-safe-ink);
+    }
+
+    .history-delta-pill.flat {
+      background: var(--bg-subtle);
+      border-color: var(--border-hairline);
+      color: var(--ink-secondary);
+    }
+
+    .history-delta-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .history-changelog {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .history-changelog strong {
+      color: var(--ink-primary);
+    }
+
+    .history-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .history-chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-chart-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .history-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .history-chart-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin: 2px 0 0;
+    }
+
+    .history-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      align-items: center;
+    }
+
+    .history-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .history-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .history-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    @media (max-width: 960px) {
+      .history-deltas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .history-charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .history-chart-card.wide {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .history-deltas-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -3167,6 +3356,69 @@
         <div class="panel-source-foot" id="atlasSourceFoot">
           <span id="atlasSourceFootText"><strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> <a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH / OMSA</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 N°49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.</span>
           <a class="btn btn-sm btn-link-cta" id="btnAtlasExpertRequest" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer">Modélisation SEIR (sur demande)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suivi chronologique hebdomadaire des indicateurs observés (historique_stats.json) -->
+    <section class="panel history-panel" id="historyTrendsPanel" aria-label="Évolution hebdomadaire des indicateurs observés">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="historyTitle">Évolution dans le temps: suivi hebdomadaire des données observées</h2>
+          <p class="panel-subtitle" id="historySubtitle">Journal cumulatif enrichi chaque lundi (FAO EMPRES-i 30 jours, bilan saisonnier France, USDA/CDC et OMS/CHP).</p>
+        </div>
+        <div class="history-header-actions">
+          <div class="segmented" role="group" aria-label="Fenêtre temporelle de l'historique">
+            <button type="button" class="seg-btn" data-history-range="4w" id="btnHist4w" aria-pressed="false">4 sem.</button>
+            <button type="button" class="seg-btn" data-history-range="3m" id="btnHist3m" aria-pressed="false">3 mois</button>
+            <button type="button" class="seg-btn" data-history-range="6m" id="btnHist6m" aria-pressed="false">6 mois</button>
+            <button type="button" class="seg-btn" data-history-range="all" id="btnHistAll" aria-pressed="true">Tout</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnExportHistoryCsv" title="Télécharger la série hebdomadaire complète au format CSV">Exporter CSV</button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div class="history-deltas-grid" id="historyDeltasGrid" aria-label="Variations depuis le relevé précédent"></div>
+        <div class="history-changelog" id="historyChangelog" aria-live="polite"></div>
+
+        <div class="history-charts-grid">
+          <article class="history-chart-card wide">
+            <div class="history-chart-head">
+              <div>
+                <h3 class="history-chart-title" id="histChartFaoTitle">Pression épizootique mondiale FAO EMPRES-i (fenêtre glissante 30 jours)</h3>
+                <p class="history-chart-sub" id="histChartFaoSub">Foyers déclarés sur les 30 derniers jours à chaque relevé (faune sauvage vs élevages domestiques) et nombre de pays touchés.</p>
+              </div>
+              <div class="history-legend" id="histLegendFao"></div>
+            </div>
+            <svg class="history-svg" id="histSvgFao" viewBox="0 0 820 220" role="img" aria-label="Graphique de l'évolution des foyers FAO sur 30 jours glissants"></svg>
+          </article>
+
+          <article class="history-chart-card">
+            <div class="history-chart-head">
+              <div>
+                <h3 class="history-chart-title" id="histChartFrTitle">Bilan saisonnier France (ministère de l'Agriculture)</h3>
+                <p class="history-chart-sub" id="histChartFrSub">Cumul de la saison en cours (élevages commerciaux et basse-cour) et niveau de risque national.</p>
+              </div>
+              <div class="history-legend" id="histLegendFr"></div>
+            </div>
+            <svg class="history-svg" id="histSvgFr" viewBox="0 0 400 205" role="img" aria-label="Graphique de l'évolution du bilan saisonnier France"></svg>
+          </article>
+
+          <article class="history-chart-card">
+            <div class="history-chart-head">
+              <div>
+                <h3 class="history-chart-title" id="histChartDeltaTitle">Variations entre relevés (fermes laitières US et cas humains)</h3>
+                <p class="history-chart-sub" id="histChartDeltaSub">Écarts nets d'un relevé à l'autre pour éviter l'écrasement des cumuls historiques.</p>
+              </div>
+              <div class="history-legend" id="histLegendDelta"></div>
+            </div>
+            <svg class="history-svg" id="histSvgDelta" viewBox="0 0 400 205" role="img" aria-label="Graphique des variations hebdomadaires aux États-Unis et dans le monde"></svg>
+          </article>
+        </div>
+
+        <div class="panel-source-foot" id="historySourceFoot">
+          <span id="historyFootNote">Série alimentée automatiquement dans <code>historique_stats.json</code> chaque lundi. Les échelles glissantes (FAO 30 j), saisonnières (France) et cumulées (OMS/USDA) sont séparées pour éviter toute lecture trompeuse.</span>
         </div>
       </div>
     </section>
@@ -7652,6 +7904,9 @@
       if (typeof renderGlobalAtlas === "function") {
         renderGlobalAtlas();
       }
+      if (typeof renderHistoryTrendsPanel === "function") {
+        renderHistoryTrendsPanel();
+      }
     }
 
     function renderScenarioTabs() {
@@ -11519,7 +11774,7 @@ for fid, jour in resultat.jours_arrivee.items():
       setTxt("natureCard1Title", "1. Données officielles observées", "1. Observed official data");
       setTxt("natureCard1Text", "Cette page publique consolide exclusivement des comptages et bulletins officiels vérifiés (OMS, CHP Hong Kong, OMSA/WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australie, DGAL France). Ce sont des cas et des foyers recensés, pas des prédictions.", "This public page consolidates exclusively verified official tallies and bulletins (WHO, CHP Hong Kong, WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australia, French Ministry of Agriculture). These are reported cases and outbreaks, not forecasts.");
       setTxt("natureCard2Title", "2. Actualisation hebdomadaire et périmètre", "2. Weekly update cadence and scope");
-      setTxt("natureCard2Text", "Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi à 06h00 UTC (07h00 heure de Paris en hiver). La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.", "Global headline indicators and surveillance feeds (CDC, CHP Hong Kong, FAO 30-day outbreaks, WOAH, France DGAL) are refreshed automatically every Monday at 06:00 UTC. The country-by-country atlas breakdown and 9-subtype table are consolidated as of the date shown in the page header.");
+      setTxt("natureCard2Text", "Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi à 06h17 UTC (07h17 heure de Paris en hiver) et archivés dans historique_stats.json. La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.", "Global headline indicators and surveillance feeds (CDC, CHP Hong Kong, FAO 30-day outbreaks, WOAH, France DGAL) are refreshed automatically every Monday at 06:17 UTC and archived in historique_stats.json. The country-by-country atlas breakdown and 9-subtype table are consolidated as of the date shown in the page header.");
       setTxt("natureCard3Title", "3. Mode expert (simulateur SEIR) sur demande", "3. Expert mode (SEIR simulator) on request");
       setTxt("natureCard3Text", "Pour garder une façade publique strictement factuelle, le simulateur compartimental SEIR multi-populations, l'analyse spectrale et la carte de flux ne sont pas exposés ici. Un accès démonstration est disponible sur demande via LinkedIn.", "To keep the public view strictly factual and evidence-based, the multi-host SEIR compartmental simulator, spectral analysis and spatial flow map are not exposed here. Demonstration access is available on request via LinkedIn.");
       setTxt("epizooticHeading", "Repères épizootiques fiabilisés (volailles, faune sauvage et interface mammifères)", "Verified epizootic benchmarks (poultry, wild birds and mammal interface)");
@@ -11568,6 +11823,9 @@ for fid, jour in resultat.jours_arrivee.items():
       renderSurveillanceStrip(appState.lastPayload || DEFAULT_STATS_PAYLOAD, appState.lastSourceLabel || "Repli embarqué");
       if (typeof renderGlobalAtlas === "function") {
         renderGlobalAtlas();
+      }
+      if (typeof renderHistoryTrendsPanel === "function") {
+        renderHistoryTrendsPanel();
       }
     }
 
@@ -12471,6 +12729,7 @@ for fid, jour in resultat.jours_arrivee.items():
       const inputFile = document.getElementById("inputImportStats");
       btnReload.addEventListener("click", () => {
         loadLiveStats(true);
+        loadHistoryStats();
       });
       btnImport.addEventListener("click", () => {
         inputFile.click();
@@ -12500,11 +12759,619 @@ for fid, jour in resultat.jours_arrivee.items():
       });
     }
 
+    // === Suivi chronologique hebdomadaire (historique_stats.json) ===
+    const DEFAULT_HISTORY_PAYLOAD = {
+      schema_version: "1.0",
+      updated_at: "2026-12-14T15:03:18Z",
+      snapshots: [
+        {
+          date: "2026-12-09",
+          updated_at: "2026-12-09T09:55:32Z",
+          indicateurs: {
+            cas_oms_cumules: 1011,
+            deces_oms_cumules: 480,
+            cfr_oms_pct: 47.5,
+            cas_us_2024_2026: 76,
+            deces_us_2024_2026: 2,
+            cfr_us_estime_pct: 2.6,
+            fermes_laitieres_us: 1238,
+            etats_laitiers_us: 22,
+            r0_humain_median: 0.046,
+            publications_europepmc_2024_2026: 7563,
+          },
+          fao_30j: {
+            fenetre_debut: "2026-11-08",
+            fenetre_fin: "2026-12-08",
+            foyers_total: 331,
+            foyers_domestiques: 108,
+            foyers_faune_sauvage: 221,
+            foyers_captifs: 1,
+            pays_touches: 31,
+            pays_liste: [],
+          },
+          france: {
+            date_maj: "2026-12-04",
+            niveau_risque: "élevé",
+            foyers_commerciaux_saison: 8,
+            foyers_basse_cour_saison: 1,
+            foyers_total_saison: 9,
+          },
+          sources_statut: {},
+        },
+        {
+          date: "2026-12-14",
+          updated_at: "2026-12-14T15:03:18Z",
+          indicateurs: {
+            cas_oms_cumules: 1011,
+            deces_oms_cumules: 480,
+            cfr_oms_pct: 47.5,
+            cas_us_2024_2026: 76,
+            deces_us_2024_2026: 2,
+            cfr_us_estime_pct: 2.6,
+            fermes_laitieres_us: 1238,
+            etats_laitiers_us: 22,
+            r0_humain_median: 0.046,
+            publications_europepmc_2024_2026: 7563,
+          },
+          fao_30j: {
+            fenetre_debut: "2026-11-14",
+            fenetre_fin: "2026-12-14",
+            foyers_total: 258,
+            foyers_domestiques: 84,
+            foyers_faune_sauvage: 172,
+            foyers_captifs: 0,
+            pays_touches: 31,
+            pays_liste: [],
+          },
+          france: {
+            date_maj: "2026-12-04",
+            niveau_risque: "élevé",
+            foyers_commerciaux_saison: 8,
+            foyers_basse_cour_saison: 1,
+            foyers_total_saison: 9,
+          },
+          sources_statut: {},
+        },
+      ],
+    };
+
+    const historyState = {
+      payload: DEFAULT_HISTORY_PAYLOAD,
+      range: "all",
+    };
+
+    function formatShortDate(isoDate, lang) {
+      if (!isoDate) return "-";
+      const parts = String(isoDate).split("-");
+      if (parts.length !== 3) return isoDate;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (Number.isNaN(d.getTime())) return isoDate;
+      return d.toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", {
+        day: "numeric",
+        month: "short",
+      });
+    }
+
+    function filterHistorySnapshots(snapshots, rangeKey) {
+      const sorted = (snapshots || [])
+        .filter((s) => s && s.date)
+        .slice()
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      if (rangeKey === "all" || sorted.length <= 2) return sorted;
+      const daysMap = { "4w": 28, "3m": 92, "6m": 185 };
+      const limitDays = daysMap[rangeKey];
+      if (!limitDays) return sorted;
+      const lastDate = new Date(sorted[sorted.length - 1].date + "T00:00:00Z");
+      const cutoff = new Date(lastDate.getTime() - limitDays * 86400000);
+      const filtered = sorted.filter((s) => new Date(s.date + "T00:00:00Z") >= cutoff);
+      return filtered.length >= 2 ? filtered : sorted.slice(-2);
+    }
+
+    function fmtSignedDelta(delta, isEn) {
+      if (delta === null || delta === undefined || Number.isNaN(delta)) return "-";
+      if (delta === 0) return isEn ? "stable" : "stable";
+      const prefix = delta > 0 ? "+" : "";
+      return `${prefix}${fmtNum(delta, 0)}`;
+    }
+
+    function deltaTone(delta) {
+      if (!delta) return "flat";
+      return delta > 0 ? "up" : "down";
+    }
+
+    function renderHistoryFaoSvg(snaps, isEn) {
+      const svg = document.getElementById("histSvgFao");
+      const legend = document.getElementById("histLegendFao");
+      if (!svg) return;
+      if (legend) {
+        legend.innerHTML = isEn
+          ? `<span class="history-legend-item"><span class="history-swatch" style="background:var(--color-s)"></span>Wild birds</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-e)"></span>Domestic poultry</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-i)"></span>Total 30d outbreaks</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-r)"></span>Countries (label)</span>`
+          : `<span class="history-legend-item"><span class="history-swatch" style="background:var(--color-s)"></span>Faune sauvage</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-e)"></span>Élevages domestiques</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-i)"></span>Total foyers 30 j</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-r)"></span>Pays touchés (repère)</span>`;
+      }
+
+      const W = 820;
+      const H = 220;
+      const padL = 46;
+      const padR = 24;
+      const padT = 22;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const totals = snaps.map((s) => Number((s.fao_30j && s.fao_30j.foyers_total) || 0));
+      const maxVal = Math.max(50, Math.ceil(Math.max(...totals, 10) * 1.18 / 25) * 25);
+
+      const xFor = (i) =>
+        snaps.length === 1
+          ? padL + plotW / 2
+          : padL + (plotW * (i + 0.5)) / snaps.length;
+      const yFor = (v) => padT + plotH - (Math.max(0, v) / maxVal) * plotH;
+
+      let html = "";
+      for (let t = 0; t <= 4; t++) {
+        const val = Math.round((maxVal * t) / 4);
+        const y = yFor(val);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e4e2d8" stroke-width="1" />`;
+        html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#6e7785" font-family="var(--font-mono)">${val}</text>`;
+      }
+
+      const barW = Math.max(14, Math.min(48, (plotW / Math.max(snaps.length, 1)) * 0.42));
+      const ptsTotal = [];
+      const maPts = [];
+
+      snaps.forEach((s, i) => {
+        const fao = s.fao_30j || {};
+        const wild = Number(fao.foyers_faune_sauvage || 0);
+        const dom = Number(fao.foyers_domestiques || 0);
+        const tot = Number(fao.foyers_total || 0);
+        const pays = Number(fao.pays_touches || 0);
+        const cx = xFor(i);
+        const yWildTop = yFor(wild);
+        const hWild = padT + plotH - yWildTop;
+        const yDomTop = yFor(wild + dom);
+        const hDom = yWildTop - yDomTop;
+        const yTot = yFor(tot);
+        ptsTotal.push(`${cx.toFixed(1)},${yTot.toFixed(1)}`);
+
+        if (i >= 3) {
+          const avg4 = (totals[i] + totals[i - 1] + totals[i - 2] + totals[i - 3]) / 4;
+          maPts.push(`${cx.toFixed(1)},${yFor(avg4).toFixed(1)}`);
+        }
+
+        const tip = isEn
+          ? `${s.date}: ${tot} outbreaks (wild: ${wild}, domestic: ${dom}, ${pays} countries)`
+          : `${s.date}: ${tot} foyers (faune: ${wild}, domestiques: ${dom}, ${pays} pays)`;
+
+        html += `<g>`;
+        html += `<title>${tip}</title>`;
+        html += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yWildTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, hWild).toFixed(1)}" fill="var(--color-s)" opacity="0.82" rx="2" />`;
+        html += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yDomTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, hDom).toFixed(1)}" fill="var(--color-e)" opacity="0.88" rx="2" />`;
+        html += `<circle cx="${cx.toFixed(1)}" cy="${yTot.toFixed(1)}" r="4.2" fill="var(--color-i)" stroke="#ffffff" stroke-width="1.5" />`;
+        html += `<text x="${cx.toFixed(1)}" y="${(yTot - 9).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-primary)" font-family="var(--font-mono)">${tot}</text>`;
+        if (snaps.length <= 12 || i === snaps.length - 1 || i % Math.ceil(snaps.length / 8) === 0) {
+          html += `<text x="${cx.toFixed(1)}" y="${H - 15}" text-anchor="middle" font-size="10.5" fill="#4c5666">${formatShortDate(s.date, appState.lang)}</text>`;
+          html += `<text x="${cx.toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="9.5" fill="var(--color-r)" font-family="var(--font-mono)">${pays} ${isEn ? "c." : "p."}</text>`;
+        }
+        html += `</g>`;
+      });
+
+      if (ptsTotal.length >= 2) {
+        html += `<polyline points="${ptsTotal.join(" ")}" fill="none" stroke="var(--color-i)" stroke-width="2" stroke-linejoin="round" />`;
+      }
+      if (maPts.length >= 2) {
+        html += `<polyline points="${maPts.join(" ")}" fill="none" stroke="#151921" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.7" />`;
+      }
+      svg.innerHTML = html;
+    }
+
+    function renderHistoryFranceSvg(snaps, isEn) {
+      const svg = document.getElementById("histSvgFr");
+      const legend = document.getElementById("histLegendFr");
+      if (!svg) return;
+      if (legend) {
+        legend.innerHTML = isEn
+          ? `<span class="history-legend-item"><span class="history-swatch" style="background:var(--color-i)"></span>Commercial farms</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-e)"></span>Backyard</span>`
+          : `<span class="history-legend-item"><span class="history-swatch" style="background:var(--color-i)"></span>Élevages commerciaux</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-e)"></span>Basse-cour</span>`;
+      }
+      const W = 400;
+      const H = 205;
+      const padL = 36;
+      const padR = 14;
+      const padT = 24;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = snaps.map((s) => Number((s.france && s.france.foyers_total_saison) || 0));
+      const maxVal = Math.max(12, Math.ceil(Math.max(...vals, 5) * 1.3 / 5) * 5);
+      const xFor = (i) =>
+        snaps.length === 1 ? padL + plotW / 2 : padL + (plotW * (i + 0.5)) / snaps.length;
+      const yFor = (v) => padT + plotH - (Math.max(0, v) / maxVal) * plotH;
+
+      let html = "";
+      for (let t = 0; t <= 4; t++) {
+        const val = Math.round((maxVal * t) / 4);
+        const y = yFor(val);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e4e2d8" stroke-width="1" />`;
+        html += `<text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#6e7785" font-family="var(--font-mono)">${val}</text>`;
+      }
+
+      const barW = Math.max(12, Math.min(38, (plotW / Math.max(snaps.length, 1)) * 0.45));
+      snaps.forEach((s, i) => {
+        const fr = s.france || {};
+        const comm = Number(fr.foyers_commerciaux_saison || 0);
+        const bc = Number(fr.foyers_basse_cour_saison || 0);
+        const tot = Number(fr.foyers_total_saison || comm + bc);
+        const risk = String(fr.niveau_risque || "-");
+        const cx = xFor(i);
+        const yCommTop = yFor(comm);
+        const hComm = padT + plotH - yCommTop;
+        const yBcTop = yFor(comm + bc);
+        const hBc = yCommTop - yBcTop;
+        const tip = isEn
+          ? `${s.date}: ${tot} outbreaks (${comm} commercial, ${bc} backyard), risk level: ${risk}`
+          : `${s.date}: ${tot} foyers (${comm} commerciaux, ${bc} basse-cour), risque: ${risk}`;
+
+        html += `<g><title>${tip}</title>`;
+        html += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yCommTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, hComm).toFixed(1)}" fill="var(--color-i)" opacity="0.82" rx="2" />`;
+        html += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yBcTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, hBc).toFixed(1)}" fill="var(--color-e)" opacity="0.9" rx="2" />`;
+        html += `<text x="${cx.toFixed(1)}" y="${(yBcTop - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-primary)" font-family="var(--font-mono)">${tot}</text>`;
+        if (snaps.length <= 8 || i === snaps.length - 1 || i % Math.ceil(snaps.length / 6) === 0) {
+          html += `<text x="${cx.toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="10" fill="#4c5666">${formatShortDate(s.date, appState.lang)}</text>`;
+          html += `<text x="${cx.toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9" fill="var(--status-danger-ink)">${risk}</text>`;
+        }
+        html += `</g>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    function renderHistoryDeltasSvg(snaps, isEn) {
+      const svg = document.getElementById("histSvgDelta");
+      const legend = document.getElementById("histLegendDelta");
+      if (!svg) return;
+      if (legend) {
+        legend.innerHTML = isEn
+          ? `<span class="history-legend-item"><span class="history-swatch" style="background:var(--color-s)"></span>Δ US dairy herds</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-i)"></span>Δ WHO human cases</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-e)"></span>Δ US human cases</span>`
+          : `<span class="history-legend-item"><span class="history-swatch" style="background:var(--color-s)"></span>Δ fermes US</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-i)"></span>Δ cas OMS</span>
+             <span class="history-legend-item"><span class="history-swatch" style="background:var(--color-e)"></span>Δ cas US</span>`;
+      }
+      const W = 400;
+      const H = 205;
+      const padL = 36;
+      const padR = 14;
+      const padT = 24;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const diffs = [];
+      for (let i = 1; i < snaps.length; i++) {
+        const cur = snaps[i].indicateurs || {};
+        const prev = snaps[i - 1].indicateurs || {};
+        diffs.push({
+          date: snaps[i].date,
+          dFarms: Number(cur.fermes_laitieres_us || 0) - Number(prev.fermes_laitieres_us || 0),
+          dOms: Number(cur.cas_oms_cumules || 0) - Number(prev.cas_oms_cumules || 0),
+          dUs: Number(cur.cas_us_2024_2026 || 0) - Number(prev.cas_us_2024_2026 || 0),
+        });
+      }
+
+      if (diffs.length === 0) {
+        svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="12" fill="#6e7785">${isEn ? "Waiting for next weekly snapshot to plot deltas." : "En attente d'un deuxième relevé pour tracer les variations."}</text>`;
+        return;
+      }
+
+      const maxAbs = Math.max(
+        5,
+        ...diffs.flatMap((d) => [Math.abs(d.dFarms), Math.abs(d.dOms), Math.abs(d.dUs)])
+      );
+      const scaleMax = Math.ceil((maxAbs * 1.25) / 5) * 5;
+      const baseY = padT + plotH;
+      const yFor = (v) => baseY - (Math.max(0, v) / scaleMax) * plotH;
+
+      let html = "";
+      for (let t = 0; t <= 4; t++) {
+        const val = Math.round((scaleMax * t) / 4);
+        const y = yFor(val);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e4e2d8" stroke-width="1" />`;
+        html += `<text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#6e7785" font-family="var(--font-mono)">+${val}</text>`;
+      }
+
+      const groupW = plotW / diffs.length;
+      const subW = Math.max(8, Math.min(20, groupW * 0.22));
+      diffs.forEach((d, i) => {
+        const cx = padL + groupW * (i + 0.5);
+        const series = [
+          { val: d.dFarms, color: "var(--color-s)", offset: -subW - 2, lbl: isEn ? "US dairy herds" : "Fermes US" },
+          { val: d.dOms, color: "var(--color-i)", offset: 0, lbl: isEn ? "WHO cases" : "Cas OMS" },
+          { val: d.dUs, color: "var(--color-e)", offset: subW + 2, lbl: isEn ? "US cases" : "Cas US" },
+        ];
+        series.forEach((s) => {
+          const h = Math.max(2, baseY - yFor(Math.max(0, s.val)));
+          const y = baseY - h;
+          const x = cx + s.offset - subW / 2;
+          html += `<g><title>${d.date} - ${s.lbl}: ${fmtSignedDelta(s.val, isEn)}</title>`;
+          html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${subW.toFixed(1)}" height="${h.toFixed(1)}" fill="${s.color}" opacity="${s.val === 0 ? "0.28" : "0.88"}" rx="2" />`;
+          if (diffs.length <= 6) {
+            html += `<text x="${(x + subW / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#4c5666" font-family="var(--font-mono)">${s.val === 0 ? "0" : `+${s.val}`}</text>`;
+          }
+          html += `</g>`;
+        });
+        if (diffs.length <= 8 || i === diffs.length - 1 || i % Math.ceil(diffs.length / 6) === 0) {
+          html += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#4c5666">${formatShortDate(d.date, appState.lang)}</text>`;
+        }
+      });
+      svg.innerHTML = html;
+    }
+
+    function renderHistoryTrendsPanel() {
+      const panel = document.getElementById("historyTrendsPanel");
+      if (!panel) return;
+      const isEn = appState.lang === "en";
+
+      const setTxt = (id, fr, en) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = isEn ? en : fr;
+      };
+
+      setTxt("historyTitle", "Évolution dans le temps: suivi hebdomadaire des données observées", "Over time: weekly tracking of observed official data");
+      setTxt("historySubtitle", "Journal cumulatif enrichi chaque lundi (FAO EMPRES-i 30 jours, bilan saisonnier France, USDA/CDC et OMS/CHP).", "Cumulative log updated every Monday (FAO EMPRES-i 30-day window, France seasonal tally, USDA/CDC and WHO/CHP).");
+      setTxt("btnHist4w", "4 sem.", "4 wks");
+      setTxt("btnHist3m", "3 mois", "3 mos");
+      setTxt("btnHist6m", "6 mois", "6 mos");
+      setTxt("btnHistAll", "Tout", "All");
+      setTxt("btnExportHistoryCsv", "Exporter CSV", "Export CSV");
+      setTxt("histChartFaoTitle", "Pression épizootique mondiale FAO EMPRES-i (fenêtre glissante 30 jours)", "Global FAO EMPRES-i epizootic pressure (rolling 30-day window)");
+      setTxt("histChartFaoSub", "Foyers déclarés sur les 30 derniers jours à chaque relevé (faune sauvage vs élevages domestiques) et nombre de pays touchés.", "Outbreaks reported over the trailing 30 days at each snapshot (wild birds vs domestic poultry) and affected countries.");
+      setTxt("histChartFrTitle", "Bilan saisonnier France (ministère de l'Agriculture)", "France seasonal tally (Ministry of Agriculture)");
+      setTxt("histChartFrSub", "Cumul de la saison en cours (élevages commerciaux et basse-cour) et niveau de risque national.", "Current season cumulative outbreaks (commercial farms and backyard flocks) and national risk level.");
+      setTxt("histChartDeltaTitle", "Variations entre relevés (fermes laitières US et cas humains)", "Snapshot-to-snapshot changes (US dairy herds and human cases)");
+      setTxt("histChartDeltaSub", "Écarts nets d'un relevé à l'autre pour éviter l'écrasement des cumuls historiques.", "Net changes between snapshots to avoid flattening large cumulative totals.");
+
+      document.querySelectorAll("[data-history-range]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.historyRange === historyState.range ? "true" : "false");
+      });
+
+      const allSnaps = (historyState.payload && historyState.payload.snapshots) || [];
+      const snaps = filterHistorySnapshots(allSnaps, historyState.range);
+      if (snaps.length === 0) return;
+
+      const latest = snaps[snaps.length - 1];
+      const prev = snaps.length >= 2 ? snaps[snaps.length - 2] : null;
+      const indCur = latest.indicateurs || {};
+      const indPrev = (prev && prev.indicateurs) || {};
+      const faoCur = latest.fao_30j || {};
+      const faoPrev = (prev && prev.fao_30j) || {};
+      const frCur = latest.france || {};
+      const frPrev = (prev && prev.france) || {};
+
+      const dFao = prev ? Number(faoCur.foyers_total || 0) - Number(faoPrev.foyers_total || 0) : null;
+      const dFr = prev ? Number(frCur.foyers_total_saison || 0) - Number(frPrev.foyers_total_saison || 0) : null;
+      const dFarms = prev ? Number(indCur.fermes_laitieres_us || 0) - Number(indPrev.fermes_laitieres_us || 0) : null;
+      const dOms = prev ? Number(indCur.cas_oms_cumules || 0) - Number(indPrev.cas_oms_cumules || 0) : null;
+
+      const vsLabel = prev
+        ? (isEn ? `vs ${formatShortDate(prev.date, "en")}` : `vs ${formatShortDate(prev.date, "fr")}`)
+        : (isEn ? "1st snapshot" : "1er relevé");
+
+      const cards = [
+        {
+          label: isEn ? "FAO 30-day outbreaks (world)" : "Foyers FAO 30 jours (monde)",
+          val: fmtNum(faoCur.foyers_total || 0, 0),
+          delta: dFao,
+          sub: isEn
+            ? `${fmtNum(faoCur.foyers_faune_sauvage || 0, 0)} wild, ${fmtNum(faoCur.foyers_domestiques || 0, 0)} domestic (${faoCur.pays_touches || 0} countries) - ${vsLabel}`
+            : `${fmtNum(faoCur.foyers_faune_sauvage || 0, 0)} faune, ${fmtNum(faoCur.foyers_domestiques || 0, 0)} domestiques (${faoCur.pays_touches || 0} pays) - ${vsLabel}`,
+        },
+        {
+          label: isEn ? "France seasonal outbreaks" : "Foyers France (saison en cours)",
+          val: fmtNum(frCur.foyers_total_saison || 0, 0),
+          delta: dFr,
+          sub: isEn
+            ? `Risk level: ${frCur.niveau_risque || "-"} (${frCur.foyers_commerciaux_saison || 0} commercial) - ${vsLabel}`
+            : `Niveau de risque: ${frCur.niveau_risque || "-"} (${frCur.foyers_commerciaux_saison || 0} commerciaux) - ${vsLabel}`,
+        },
+        {
+          label: isEn ? "US dairy herds (USDA)" : "Élevages laitiers US (USDA)",
+          val: fmtNum(indCur.fermes_laitieres_us || 0, 0),
+          delta: dFarms,
+          sub: isEn
+            ? `${indCur.etats_laitiers_us || 0} affected states - ${vsLabel}`
+            : `${indCur.etats_laitiers_us || 0} États touchés - ${vsLabel}`,
+        },
+        {
+          label: isEn ? "WHO cumulative human cases" : "Cas humains cumulés (OMS/CHP)",
+          val: fmtNum(indCur.cas_oms_cumules || 0, 0),
+          delta: dOms,
+          sub: isEn
+            ? `${fmtNum(indCur.deces_oms_cumules || 0, 0)} deaths (CFR ${fmtNum(indCur.cfr_oms_pct || 0, 1)}%), US: ${indCur.cas_us_2024_2026 || 0} cases - ${vsLabel}`
+            : `${fmtNum(indCur.deces_oms_cumules || 0, 0)} décès (CFR ${fmtNum(indCur.cfr_oms_pct || 0, 1)} %), US: ${indCur.cas_us_2024_2026 || 0} cas - ${vsLabel}`,
+        },
+      ];
+
+      const grid = document.getElementById("historyDeltasGrid");
+      if (grid) {
+        grid.innerHTML = cards
+          .map(
+            (c) => `<div class="history-delta-card">
+              <div class="history-delta-label">${c.label}</div>
+              <div class="history-delta-row">
+                <span class="history-delta-val">${c.val}</span>
+                <span class="history-delta-pill ${deltaTone(c.delta)}">${fmtSignedDelta(c.delta, isEn)}</span>
+              </div>
+              <div class="history-delta-sub">${c.sub}</div>
+            </div>`
+          )
+          .join("");
+      }
+
+      const changelog = document.getElementById("historyChangelog");
+      if (changelog) {
+        const parts = [];
+        const nTotal = allSnaps.length;
+        if (prev) {
+          const prevPays = new Set(faoPrev.pays_liste || []);
+          const curPays = new Set(faoCur.pays_liste || []);
+          const added = [...curPays].filter((p) => !prevPays.has(p));
+          const removed = [...prevPays].filter((p) => !curPays.has(p));
+
+          parts.push(
+            isEn
+              ? `<strong>Latest comparison (${formatShortDate(prev.date, "en")} to ${formatShortDate(latest.date, "en")}, ${nTotal} recorded snapshots):</strong> FAO 30-day outbreaks moved by <strong>${fmtSignedDelta(dFao, true)}</strong> (${faoPrev.foyers_total || 0} to ${faoCur.foyers_total || 0}).`
+              : `<strong>Dernière comparaison (${formatShortDate(prev.date, "fr")} au ${formatShortDate(latest.date, "fr")}, ${nTotal} relevés archivés):</strong> les foyers FAO sur 30 jours glissants ont évolué de <strong>${fmtSignedDelta(dFao, false)}</strong> (${faoPrev.foyers_total || 0} à ${faoCur.foyers_total || 0}).`
+          );
+
+          if (prevPays.size > 0 && curPays.size > 0 && (added.length > 0 || removed.length > 0)) {
+            parts.push(
+              isEn
+                ? `FAO 30-day country list: ${added.length ? `+${added.length} entered (${added.slice(0, 4).join(", ")})` : "no new entry"}${removed.length ? `, ${removed.length} exited (${removed.slice(0, 4).join(", ")})` : ""}.`
+                : `Fenêtre FAO 30 jours par pays: ${added.length ? `+${added.length} entré(s) (${added.slice(0, 4).join(", ")})` : "aucune entrée"}${removed.length ? `, ${removed.length} sorti(s) (${removed.slice(0, 4).join(", ")})` : ""}.`
+            );
+          }
+
+          const staleSources = Object.entries(latest.sources_statut || {})
+            .filter(([, st]) => st === "conserve_precedent")
+            .map(([k]) => k);
+          if (staleSources.length > 0) {
+            parts.push(
+              isEn
+                ? `Note: ${staleSources.join(", ")} timed out on this run and kept previous values.`
+                : `Note de collecte: ${staleSources.join(", ")} n'a pas répondu lors de ce relevé (valeur précédente conservée).`
+            );
+          }
+        } else {
+          parts.push(
+            isEn
+              ? `<strong>Series initialized (${latest.date}):</strong> weekly snapshots are automatically appended every Monday.`
+              : `<strong>Série initialisée (${latest.date}):</strong> un nouveau point est ajouté automatiquement chaque lundi.`
+          );
+        }
+        changelog.innerHTML = parts.join(" ");
+      }
+
+      renderHistoryFaoSvg(snaps, isEn);
+      renderHistoryFranceSvg(snaps, isEn);
+      renderHistoryDeltasSvg(snaps, isEn);
+
+      const foot = document.getElementById("historyFootNote");
+      if (foot) {
+        foot.innerHTML = isEn
+          ? `Series automatically appended in <code>historique_stats.json</code> every Monday (06:17 UTC). Rolling (FAO 30d), seasonal (France) and cumulative (WHO/USDA) scales are kept separate for methodological accuracy.`
+          : `Série alimentée automatiquement dans <code>historique_stats.json</code> chaque lundi (06h17 UTC). Les échelles glissantes (FAO 30 j), saisonnières (France) et cumulées (OMS/USDA) sont séparées pour éviter toute lecture trompeuse.`;
+      }
+    }
+
+    function exportHistoryCsv() {
+      const snaps = (historyState.payload && historyState.payload.snapshots) || [];
+      const headers = [
+        "date",
+        "updated_at",
+        "cas_oms_cumules",
+        "deces_oms_cumules",
+        "cfr_oms_pct",
+        "cas_us_2024_2026",
+        "deces_us_2024_2026",
+        "fermes_laitieres_us",
+        "etats_laitiers_us",
+        "publications_europepmc_2024_2026",
+        "fao_30j_foyers_total",
+        "fao_30j_domestiques",
+        "fao_30j_faune_sauvage",
+        "fao_30j_captifs",
+        "fao_30j_pays_touches",
+        "france_niveau_risque",
+        "france_foyers_commerciaux",
+        "france_foyers_basse_cour",
+        "france_foyers_total",
+      ];
+      const rows = snaps.map((s) => {
+        const ind = s.indicateurs || {};
+        const fao = s.fao_30j || {};
+        const fr = s.france || {};
+        return [
+          s.date || "",
+          s.updated_at || "",
+          ind.cas_oms_cumules ?? "",
+          ind.deces_oms_cumules ?? "",
+          ind.cfr_oms_pct ?? "",
+          ind.cas_us_2024_2026 ?? "",
+          ind.deces_us_2024_2026 ?? "",
+          ind.fermes_laitieres_us ?? "",
+          ind.etats_laitiers_us ?? "",
+          ind.publications_europepmc_2024_2026 ?? "",
+          fao.foyers_total ?? "",
+          fao.foyers_domestiques ?? "",
+          fao.foyers_faune_sauvage ?? "",
+          fao.foyers_captifs ?? "",
+          fao.pays_touches ?? "",
+          fr.niveau_risque || "",
+          fr.foyers_commerciaux_saison ?? "",
+          fr.foyers_basse_cour_saison ?? "",
+          fr.foyers_total_saison ?? "",
+        ]
+          .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+          .join(",");
+      });
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n") + "\n";
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `historique_h5n1_${(snaps[snaps.length - 1] && snaps[snaps.length - 1].date) || "serie"}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    async function loadHistoryStats() {
+      if (typeof fetch !== "function" || (typeof window !== "undefined" && window.location && window.location.protocol === "file:")) {
+        renderHistoryTrendsPanel();
+        return;
+      }
+      try {
+        const resp = await fetch(`./historique_stats.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        if (data && Array.isArray(data.snapshots) && data.snapshots.length > 0) {
+          historyState.payload = data;
+        }
+      } catch (err) {
+        // Conserve le repli embarqué
+      }
+      renderHistoryTrendsPanel();
+    }
+
+    function initHistoryControls() {
+      document.querySelectorAll("[data-history-range]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          historyState.range = btn.dataset.historyRange || "all";
+          renderHistoryTrendsPanel();
+        });
+      });
+      const btnCsv = document.getElementById("btnExportHistoryCsv");
+      if (btnCsv) {
+        btnCsv.addEventListener("click", exportHistoryCsv);
+      }
+    }
+
     // Initialisation au chargement (façade publique 100 % données observées; ?mode=expert pour le simulateur SEIR; ?lang=en pour UK)
     initStaticUI();
     initSpatialMapUI();
     initGlobalAtlasUI();
     initStatsControls();
+    initHistoryControls();
 
     const initParams =
       typeof window !== "undefined" && window.location && window.location.search
@@ -12527,6 +13394,7 @@ for fid, jour in resultat.jours_arrivee.items():
       setUiMode("expert");
     }
     loadLiveStats(false);
+    loadHistoryStats();
   </script>
 </body>
 </html>
