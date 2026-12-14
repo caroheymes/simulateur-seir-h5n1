@@ -2,8 +2,8 @@ name: Refresh H5N1 statistics
 
 on:
   schedule:
-    # Lundi 06h00 UTC (07h00 hiver / 08h00 été heure de Paris)
-    - cron: "0 6 * * 1"
+    # Lundi 06h17 UTC (07h17 hiver / 08h17 été heure de Paris), décalé hors minute :00
+    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       updated: ${{ steps.commit.outputs.updated }}
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -53,12 +54,15 @@ jobs:
             git commit -m "chore(stats): actualisation hebdomadaire stats_h5n1.json"
             git push
             echo "updated=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
 
   redeploy_pages:
     needs: refresh
     if: needs.refresh.outputs.updated == 'true'
     uses: ./.github/workflows/deploy-pages.yml
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}
     permissions:
       contents: read
       pages: write
