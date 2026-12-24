@@ -2574,6 +2574,191 @@
       margin-bottom: 0;
     }
 
+    /* Verrouillage visuel des sources en vue publique (disponible sur demande via LinkedIn) */
+    .sources-locked-wrap {
+      position: relative;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    body.mode-simple .sources-locked-wrap {
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-inset);
+    }
+
+    body.mode-simple .sources-locked-content {
+      filter: blur(6.5px);
+      -webkit-user-select: none;
+      user-select: none;
+      pointer-events: none;
+      max-height: 430px;
+      overflow: hidden;
+      opacity: 0.72;
+    }
+
+    body.mode-simple .sources-locked-content .sources-table-wrap,
+    body.mode-simple .sources-locked-content .audit-details {
+      margin-bottom: 0;
+      border: none;
+      border-radius: 0;
+    }
+
+    body.mode-simple .sources-locked-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(
+        to bottom,
+        rgba(249, 248, 244, 0.14) 0%,
+        rgba(249, 248, 244, 0.56) 55%,
+        rgba(249, 248, 244, 0.92) 100%
+      );
+    }
+
+    .sources-lock-overlay {
+      display: none;
+    }
+
+    body.mode-simple .sources-lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(249, 248, 244, 0.18);
+      backdrop-filter: blur(1.5px);
+      -webkit-backdrop-filter: blur(1.5px);
+    }
+
+    .sources-lock-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--accent-primary);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 32px rgba(21, 25, 33, 0.12);
+      max-width: 440px;
+      width: 100%;
+      padding: 26px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .sources-lock-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: #eef4f8;
+      border: 1px solid #c9dce9;
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sources-lock-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .sources-lock-text {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      text-wrap: pretty;
+    }
+
+    .sources-lock-card .btn-primary {
+      margin-top: 4px;
+      min-height: 38px;
+      padding: 0 16px;
+    }
+
+    body.mode-simple .source-ref-blur {
+      filter: blur(4.5px);
+      opacity: 0.78;
+      -webkit-user-select: none;
+      user-select: none;
+      pointer-events: none;
+      display: inline-block;
+      padding: 0 2px;
+      vertical-align: middle;
+    }
+
+    body.mode-simple .epizootic-source,
+    body.mode-simple .live-feed-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+    }
+
+    body.mode-simple .epizootic-source .source-lock-inline,
+    body.mode-simple .live-feed-meta .source-lock-inline {
+      margin-left: 0;
+    }
+
+    body.mode-simple #atlasSourceFootText .source-ref-blur {
+      max-width: 220px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .source-lock-inline {
+      display: none;
+    }
+
+    body.mode-simple .source-lock-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #c9dce9;
+      background-color: #eef4f8;
+      color: var(--accent-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      vertical-align: middle;
+      white-space: nowrap;
+      transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    body.mode-simple .source-lock-inline:hover {
+      background-color: #dfebf3;
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-hover);
+    }
+
+    body.mode-simple .source-lock-inline:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 640px) {
+      body.mode-simple .sources-locked-content {
+        max-height: 360px;
+      }
+
+      .sources-lock-card {
+        padding: 20px 16px;
+      }
+    }
+
     /* Atlas mondial de présence (Lecture généraliste, sans flux complexes) */
     .atlas-panel {
       border-top: 3px solid var(--accent-primary);
@@ -3354,7 +3539,7 @@
         </div>
 
         <div class="panel-source-foot" id="atlasSourceFoot">
-          <span id="atlasSourceFootText"><strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> <a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH / OMSA</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 N°49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.</span>
+          <span id="atlasSourceFootText"><strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> <span class="source-ref-blur" aria-hidden="true">WOAH / OMSA, CHP Hong Kong Vol. 22 N°49, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.</span><a class="source-lock-inline" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer" title="Sources complètes disponibles sur demande via LinkedIn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Disponible sur demande</a></span>
           <a class="btn btn-sm btn-link-cta" id="btnAtlasExpertRequest" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer">Modélisation SEIR (sur demande)</a>
         </div>
       </div>
@@ -4078,12 +4263,12 @@
           </section>
         </div>
 
-        <!-- Bloc 4: Transparence complète des sources, dates et glossaire (visible dans tous les modes, zéro floutage) -->
+        <!-- Bloc 4: Origine des données, dates, sources (floutées en vue publique, disponibles sur demande) et glossaire -->
         <section class="panel" id="sourcesTransparencyPanel" aria-label="Origine des données, dates, sources scientifiques et glossaire">
           <div class="panel-header">
             <div>
               <h2 class="panel-title" id="sourcesTitle">Origine des données, dates de vérification et registre des 25 sources officielles</h2>
-              <p class="panel-subtitle" id="sourcesSubtitle">Transparence intégrale sur les bulletins officiels consolidés, la cadence hebdomadaire d'actualisation et les liens vérifiables</p>
+              <p class="panel-subtitle" id="sourcesSubtitle">Le registre détaillé des 25 sources officielles et le journal d'audit sont disponibles sur demande via LinkedIn</p>
             </div>
             <span class="badge badge-safe mono" id="sourcesLastCheckedBadge">Dernière vérification: 2026-12-09</span>
           </div>
@@ -4108,41 +4293,64 @@
             <div class="live-feeds-grid" id="liveFeedsGrid" aria-label="Flux hebdomadaires automatisés"></div>
             <div class="epizootic-grid" id="epizooticCardsGrid"></div>
 
-            <div class="sources-table-wrap">
-              <table class="sources-table" aria-label="Liste complète des sources scientifiques et officielles avec périodes et dates de vérification">
-                <thead>
-                  <tr>
-                    <th id="thSrcLink">Source (lien cliquable)</th>
-                    <th id="thSrcPeriod">Période couverte</th>
-                    <th id="thSrcDate">Vérifié le</th>
-                    <th id="thSrcNature">Nature</th>
-                    <th id="thSrcUtility">Pourquoi cette source est utile ici</th>
-                  </tr>
-                </thead>
-                <tbody id="sourcesTableBody"></tbody>
-              </table>
-            </div>
-
-            <details class="audit-details" id="sourcesAuditDetails">
-              <summary>
-                <span id="auditSummaryTitle">Journal d'audit et de fiabilisation des sources complémentaires (9 pièces vérifiées le 8 décembre 2026)</span>
-                <span class="badge badge-neutral" id="sourcesAuditSummaryBadge">Afficher le détail</span>
-              </summary>
-              <div class="audit-details-body">
+            <div class="sources-locked-wrap" id="sourcesLockedWrap">
+              <div class="sources-locked-content" id="sourcesLockedContent" inert aria-hidden="true">
                 <div class="sources-table-wrap">
-                  <table class="sources-table" aria-label="Bilan d'audit des neuf pièces examinées lors de la fiabilisation">
+                  <table class="sources-table" aria-label="Liste complète des sources scientifiques et officielles avec périodes et dates de vérification">
                     <thead>
                       <tr>
-                        <th id="thAuditPiece">Pièce auditée</th>
-                        <th id="thAuditVerdict">Verdict</th>
-                        <th id="thAuditReason">Motif d'audit et correction appliquée</th>
+                        <th id="thSrcLink">Source (lien cliquable)</th>
+                        <th id="thSrcPeriod">Période couverte</th>
+                        <th id="thSrcDate">Vérifié le</th>
+                        <th id="thSrcNature">Nature</th>
+                        <th id="thSrcUtility">Pourquoi cette source est utile ici</th>
                       </tr>
                     </thead>
-                    <tbody id="sourcesAuditTableBody"></tbody>
+                    <tbody id="sourcesTableBody"></tbody>
                   </table>
                 </div>
+
+                <details class="audit-details" id="sourcesAuditDetails">
+                  <summary>
+                    <span id="auditSummaryTitle">Journal d'audit et de fiabilisation des sources complémentaires (9 pièces vérifiées le 8 décembre 2026)</span>
+                    <span class="badge badge-neutral" id="sourcesAuditSummaryBadge">Afficher le détail</span>
+                  </summary>
+                  <div class="audit-details-body">
+                    <div class="sources-table-wrap">
+                      <table class="sources-table" aria-label="Bilan d'audit des neuf pièces examinées lors de la fiabilisation">
+                        <thead>
+                          <tr>
+                            <th id="thAuditPiece">Pièce auditée</th>
+                            <th id="thAuditVerdict">Verdict</th>
+                            <th id="thAuditReason">Motif d'audit et correction appliquée</th>
+                          </tr>
+                        </thead>
+                        <tbody id="sourcesAuditTableBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
               </div>
-            </details>
+              <div class="sources-lock-overlay" id="sourcesLockOverlay" role="region" aria-label="Sources disponibles sur demande">
+                <div class="sources-lock-card">
+                  <span class="sources-lock-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                    </svg>
+                  </span>
+                  <h3 class="sources-lock-title" id="sourcesLockTitle">Sources disponibles sur demande</h3>
+                  <p class="sources-lock-text" id="sourcesLockText">Le registre complet des 25 sources officielles, leurs liens directs et le journal d'audit sont transmis sur simple demande via LinkedIn.</p>
+                  <a class="btn btn-primary btn-link-cta" id="btnSourcesLinkedin" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                    </svg>
+                    <span id="btnSourcesLinkedinLabel">Demander l'accès sur LinkedIn</span>
+                  </a>
+                </div>
+              </div>
+            </div>
 
             <h3 class="glossary-heading" id="glossaryHeading">Glossaire express (repères sans jargon médical)</h3>
             <div class="glossary-grid">
@@ -7988,10 +8196,47 @@
       appendGroup("Grippe humaine", humaine, true);
     }
 
+    function syncSourcesLockState() {
+      const isSimple = document.body ? document.body.classList.contains("mode-simple") : true;
+      const isEn = appState.lang === "en";
+      const content = document.getElementById("sourcesLockedContent");
+      if (content) {
+        if (isSimple) {
+          content.setAttribute("inert", "");
+          content.setAttribute("aria-hidden", "true");
+        } else {
+          content.removeAttribute("inert");
+          content.setAttribute("aria-hidden", "false");
+        }
+      }
+      document.querySelectorAll(".source-ref-blur").forEach((el) => {
+        if (isSimple) {
+          el.setAttribute("inert", "");
+          el.setAttribute("aria-hidden", "true");
+        } else {
+          el.removeAttribute("inert");
+          el.removeAttribute("aria-hidden");
+        }
+      });
+      const subEl = document.getElementById("sourcesSubtitle");
+      if (subEl) {
+        if (isSimple) {
+          subEl.textContent = isEn
+            ? "The full register of 25 official sources and audit log are available on request via LinkedIn"
+            : "Le registre détaillé des 25 sources officielles et le journal d'audit sont disponibles sur demande via LinkedIn";
+        } else {
+          subEl.textContent = isEn
+            ? "Full transparency on consolidated official bulletins, weekly automated updates and verifiable links"
+            : "Transparence intégrale sur les bulletins officiels consolidés, la cadence hebdomadaire d'actualisation et les liens vérifiables";
+        }
+      }
+    }
+
     function setUiMode(mode) {
       const isSimple = mode === "simple";
       appState.uiMode = isSimple ? "simple" : "expert";
       document.body.classList.toggle("mode-simple", isSimple);
+      syncSourcesLockState();
       document.querySelectorAll("[data-ui-mode]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.uiMode === appState.uiMode));
       });
@@ -9348,6 +9593,21 @@
       renderEpizooticAndAudit(payload);
     }
 
+    const AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/caroline-heymes";
+    const LOCK_ICON_SM =
+      '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+
+    function wrapLockedSourceInline(innerHtml, isEn) {
+      const label = isEn ? "Available on request" : "Disponible sur demande";
+      const title = isEn
+        ? "Full sources available on request via LinkedIn"
+        : "Sources complètes disponibles sur demande via LinkedIn";
+      return (
+        `<span class="source-ref-blur">${innerHtml}</span>` +
+        `<a class="source-lock-inline" href="${AUTHOR_LINKEDIN_URL}" target="_blank" rel="noopener noreferrer" title="${title}">${LOCK_ICON_SM}${label}</a>`
+      );
+    }
+
     function renderEpizooticAndAudit(payload) {
       const isEn = appState.lang === "en";
       const reperes =
@@ -9366,9 +9626,10 @@
         const srcTag = srcUrl
           ? `<a class="source-link" href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(bh.source || "CHP Hong Kong")}</a>`
           : escapeHtml(bh.source || "CHP Hong Kong");
+        const lockedSrcTag = wrapLockedSourceInline(srcTag, isEn);
         if (isEn) {
           noteEl.innerHTML =
-            `<strong>Consolidated global human A(H5N1) tally (${srcTag}):</strong> ` +
+            `<strong>Consolidated global human A(H5N1) tally (${lockedSrcTag}):</strong> ` +
             `${fmtNum(cum.cas, 0)} cases and ${fmtNum(cum.deces, 0)} deaths since 2003 (CFR ${fmtNum(cum.cfr_pct, 1)}%), ` +
             `including ${fmtNum(a24.cas, 0)} cases / ${fmtNum(a24.deces, 0)} deaths in 2024 (${fmtNum(a24.cfr_pct, 1)}%), ` +
             `${fmtNum(a25.cas, 0)} cases / ${fmtNum(a25.deces, 0)} deaths in 2025 (${fmtNum(a25.cfr_pct, 1)}%) and ` +
@@ -9376,7 +9637,7 @@
             `United States total: 2 A(H5N1) deaths plus 1 A(H5N5) death (Washington, Nov 2025, outside WHO H5N1 count).`;
         } else {
           noteEl.innerHTML =
-            `<strong>Bilan humain mondial A(H5N1) consolidé (${srcTag}):</strong> ` +
+            `<strong>Bilan humain mondial A(H5N1) consolidé (${lockedSrcTag}):</strong> ` +
             `${fmtNum(cum.cas, 0)} cas et ${fmtNum(cum.deces, 0)} décès depuis 2003 (CFR ${fmtNum(cum.cfr_pct, 1)} %), ` +
             `dont ${fmtNum(a24.cas, 0)} cas / ${fmtNum(a24.deces, 0)} décès en 2024 (${fmtNum(a24.cfr_pct, 1)} %), ` +
             `${fmtNum(a25.cas, 0)} cas / ${fmtNum(a25.deces, 0)} décès en 2025 (${fmtNum(a25.cfr_pct, 1)} %) et ` +
@@ -9400,7 +9661,7 @@
           cardsHtml.push(`<article class="live-feed-card">
             <div class="live-feed-head"><span>${isEn ? "Global human tally (CHP Hong Kong)" : "Cumul humain (CHP Hong Kong)"}</span><span class="badge badge-safe">Auto</span></div>
             <div>${isEn ? `${fmtNum(chp.cas_cumules, 0)} cases / ${fmtNum(chp.deces_cumules, 0)} deaths (CFR ${fmtNum(chp.cfr_pct, 1)}%)` : `${fmtNum(chp.cas_cumules, 0)} cas / ${fmtNum(chp.deces_cumules, 0)} décès (CFR ${fmtNum(chp.cfr_pct, 1)} %)`}</div>
-            <div class="live-feed-meta">${chpLink}${chp.date_publication ? " (" + escapeHtml(chp.date_publication) + ")" : ""}</div>
+            <div class="live-feed-meta">${wrapLockedSourceInline(`${chpLink}${chp.date_publication ? " (" + escapeHtml(chp.date_publication) + ")" : ""}`, isEn)}</div>
           </article>`);
         }
         const woah = veille.woah_sitrep;
@@ -9417,7 +9678,7 @@
           cardsHtml.push(`<article class="live-feed-card">
             <div class="live-feed-head"><span>${isEn ? "Global seasonal waves (WOAH)" : "Vagues mondiales (WOAH / OMSA)"}</span><span class="badge badge-safe">Auto</span></div>
             <div>${woahBody}</div>
-            <div class="live-feed-meta">${woahLink}${woah.periode_couverte ? " (" + escapeHtml(woah.periode_couverte) + ")" : ""}</div>
+            <div class="live-feed-meta">${wrapLockedSourceInline(`${woahLink}${woah.periode_couverte ? " (" + escapeHtml(woah.periode_couverte) + ")" : ""}`, isEn)}</div>
           </article>`);
         }
         const fao = veille.fao_empresi_30j;
@@ -9433,7 +9694,7 @@
           cardsHtml.push(`<article class="live-feed-card">
             <div class="live-feed-head"><span>${isEn ? "30-day animal outbreaks (FAO / WOAH)" : "Foyers animaux 30 j (FAO / WOAH)"}</span><span class="badge badge-safe">Auto</span></div>
             <div>${faoBody}</div>
-            <div class="live-feed-meta">${faoLink}${fao.derniere_observation ? (isEn ? " | latest obs. " : " | dernière obs. ") + escapeHtml(fao.derniere_observation) : ""}</div>
+            <div class="live-feed-meta">${wrapLockedSourceInline(`${faoLink}${fao.derniere_observation ? (isEn ? " | latest obs. " : " | dernière obs. ") + escapeHtml(fao.derniere_observation) : ""}`, isEn)}</div>
           </article>`);
         }
         const fr = veille.france_agriculture;
@@ -9455,7 +9716,7 @@
           cardsHtml.push(`<article class="live-feed-card">
             <div class="live-feed-head"><span>${isEn ? "France (Ministry of Agriculture)" : "France (DGAL)"}</span><span class="badge ${rBadge}">${isEn ? `Risk: ${risqueEn}` : `Risque ${escapeHtml(risqueTxt)}`}</span></div>
             <div>${detailFoyers}${fr.depuis_le ? (isEn ? ` | ${risqueEn} risk since ` : ` | risque ${escapeHtml(risqueTxt)} depuis le `) + escapeHtml(fr.depuis_le) : ""}</div>
-            <div class="live-feed-meta">${frLink}${fr.date_maj ? (isEn ? " (updated " : " (maj ") + escapeHtml(fr.date_maj) + ")" : ""}</div>
+            <div class="live-feed-meta">${wrapLockedSourceInline(`${frLink}${fr.date_maj ? (isEn ? " (updated " : " (maj ") + escapeHtml(fr.date_maj) + ")" : ""}`, isEn)}</div>
           </article>`);
         }
         liveGrid.innerHTML = cardsHtml.join("");
@@ -9509,7 +9770,7 @@
             return `<article class="epizootic-card">
               <h4>${escapeHtml(card.titre || "")}</h4>
               <ul class="epizootic-list">${items}</ul>
-              <div class="epizootic-source">${isEn ? "Source" : "Source"}: ${srcHtml}</div>
+              <div class="epizootic-source">${isEn ? "Source" : "Source"}: ${wrapLockedSourceInline(srcHtml, isEn)}</div>
             </article>`;
           })
           .join("");
@@ -9537,6 +9798,7 @@
           })
           .join("");
       }
+      syncSourcesLockState();
     }
 
     function setDeltaPill(elId, diff, suffix = "", lowerIsBetter = true, digits = 2) {
@@ -11766,11 +12028,18 @@ for fid, jour in resultat.jours_arrivee.items():
       setTxt("btnAtlasExpertRequest", "Modélisation SEIR (sur demande)", "SEIR modelling (on request)");
       setHtml(
         "atlasSourceFootText",
-        '<strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> <a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH / OMSA</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 N°49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.',
-        '<strong>Data type:</strong> Observed official data (non-simulated). <strong>Sources:</strong> <a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 No.49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australia.'
+        `<strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> ${wrapLockedSourceInline('<a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH / OMSA</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 N°49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.', false)}`,
+        `<strong>Data type:</strong> Observed official data (non-simulated). <strong>Sources:</strong> ${wrapLockedSourceInline('<a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 No.49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australia.', true)}`
       );
       setTxt("sourcesTitle", "Origine des données, dates de vérification et registre des 25 sources officielles", "Data provenance, verification dates and register of 25 official sources");
-      setTxt("sourcesSubtitle", "Transparence intégrale sur les bulletins officiels consolidés, la cadence hebdomadaire d'actualisation et les liens vérifiables", "Full transparency on consolidated official bulletins, weekly automated updates and verifiable links");
+      setTxt("sourcesLockTitle", "Sources disponibles sur demande", "Sources available on request");
+      setTxt("sourcesLockText", "Le registre complet des 25 sources officielles, leurs liens directs et le journal d'audit sont transmis sur simple demande via LinkedIn.", "The full register of 25 official sources, direct links and audit log are available on request via LinkedIn.");
+      setTxt("btnSourcesLinkedinLabel", "Demander l'accès sur LinkedIn", "Request access on LinkedIn");
+      const lockOverlay = document.getElementById("sourcesLockOverlay");
+      if (lockOverlay) {
+        lockOverlay.setAttribute("aria-label", isEn ? "Sources available on request" : "Sources disponibles sur demande");
+      }
+      syncSourcesLockState();
       setTxt("natureCard1Title", "1. Données officielles observées", "1. Observed official data");
       setTxt("natureCard1Text", "Cette page publique consolide exclusivement des comptages et bulletins officiels vérifiés (OMS, CHP Hong Kong, OMSA/WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australie, DGAL France). Ce sont des cas et des foyers recensés, pas des prédictions.", "This public page consolidates exclusively verified official tallies and bulletins (WHO, CHP Hong Kong, WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australia, French Ministry of Agriculture). These are reported cases and outbreaks, not forecasts.");
       setTxt("natureCard2Title", "2. Actualisation hebdomadaire et périmètre", "2. Weekly update cadence and scope");
