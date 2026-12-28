@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T15:45:44Z",
-  "date_coupure": "2026-12-21",
+  "updated_at": "2026-12-28T16:56:47Z",
+  "date_coupure": "2026-12-28",
   "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
   "indicateurs": {
     "cas_oms_cumules": 1011,
@@ -13,7 +13,7 @@
     "fermes_laitieres_us": 1238,
     "etats_laitiers_us": 22,
     "r0_humain_median": 0.046,
-    "publications_europepmc_2024_2026": 7637
+    "publications_europepmc_2024_2026": 7655
   },
   "sources": [
     {
@@ -21,7 +21,7 @@
       "label": "OMS et CHP Hong Kong: bilan humain mondial consolidé A(H5N1)",
       "url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
       "periode": "2003-2026",
-      "date_verif": "2026-12-21",
+      "date_verif": "2026-12-28",
       "type_donnee": "Données officielles observées",
       "utilite": "Consolide les 1 011 cas humains confirmés et 480 décès (CFR 47,5 %) notifiés entre 2003 et le 5 décembre 2026 (OMS, NHC et autorités nationales).",
       "statut": "actualise"
@@ -31,7 +31,7 @@
       "label": "CDC et USDA: épizootie bovine et cas humains aux États-Unis",
       "url": "https://www.cdc.gov/bird-flu/situation-summary/index.html",
       "periode": "2024-2026",
-      "date_verif": "2026-12-21",
+      "date_verif": "2026-12-28",
       "type_donnee": "Données officielles observées",
       "utilite": "Suit la propagation active dans les élevages laitiers américains (1 238 fermes, 22 États) et les 76 cas humains américains (2 décès A(H5N1) et 1 décès A(H5N5), soit 3 décès A(H5)).",
       "statut": "actualise"
@@ -41,7 +41,7 @@
       "label": "ECDC: veille européenne grippe aviaire et seuil virologique 10 %",
       "url": "https://www.ecdc.europa.eu/sites/default/files/documents/Operational-considerations-respiratory-virus-surveillance-in-Europe-July-2022.pdf",
       "periode": "2022-2026",
-      "date_verif": "2026-12-21",
+      "date_verif": "2026-12-28",
       "type_donnee": "Protocole et surveillance officiels",
       "utilite": "Confirme l'absence de contagion soutenue entre humains pour H5N1 et fixe la positivité virologique (>= 10 %) pour éviter les fausses alertes syndromiques.",
       "statut": "actualise"
@@ -51,7 +51,7 @@
       "label": "FAO EMPRES-i+: foyers animaux mondiaux (API ouverte CC BY 4.0) et couloirs migratoires",
       "url": "https://data.apps.fao.org/catalog/iso/4849cca2-a2bf-4f1a-8348-ea01a692ff30",
       "periode": "2024-2026",
-      "date_verif": "2026-12-21",
+      "date_verif": "2026-12-28",
       "type_donnee": "Veille vétérinaire officielle",
       "utilite": "Agrège en CSV public les notifications WOAH WAHIS (foyers domestiques et faune sauvage sur 30 jours glissants) et documente les couloirs migratoires.",
       "statut": "actualise"
@@ -121,7 +121,7 @@
       "label": "Europe PMC: veille bibliographique H5N1",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
       "periode": "2024-2026",
-      "date_verif": "2026-12-21",
+      "date_verif": "2026-12-28",
       "type_donnee": "API bibliographique publique",
       "utilite": "Suit le volume des publications scientifiques récentes sur la grippe aviaire lors des actualisations hebdomadaires.",
       "statut": "actualise"
@@ -129,9 +129,9 @@
     {
       "id": "chp_hk",
       "label": "CHP Hong Kong: Avian Influenza Report Vol. 22 N°49 (semaine 49)",
-      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk50.pdf",
+      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk51.pdf",
       "periode": "2003-2026 (au 5 déc. 2026)",
-      "date_verif": "2026-12-21",
+      "date_verif": "2026-12-28",
       "type_donnee": "Données officielles observées",
       "utilite": "Actualise le cumul mondial A(H5N1) (1 011 cas, 480 décès, dont 17 cas et 3 décès en 2026), les bilans H5N6/H7N9/H9N2 et confirme 0 foyer d'élevage avicole à Hong Kong sur 2020-2026.",
       "statut": "actualise"
@@ -141,7 +141,7 @@
       "label": "WOAH / OMSA: portail WAHIS et HPAI Situation Reports 87-88",
       "url": "https://wahis.woah.org/#/dashboards/qd-dashboard",
       "periode": "2005-2026 (SitRep oct. 2026)",
-      "date_verif": "2026-12-21",
+      "date_verif": "2026-12-28",
       "type_donnee": "Veille vétérinaire officielle",
       "utilite": "Référentiel mondial des foyers animaux notifiés: 1 660 foyers volailles et 7 860 foyers en faune sauvage (61 pays) sur la saison 2025-2026 (quadruplement en faune sauvage).",
       "statut": "actualise"
@@ -211,7 +211,7 @@
       "label": "Ministère de l'Agriculture (DGAL France): niveau de risque IAHP et foyers saisonniers",
       "url": "https://agriculture.gouv.fr/influenza-aviaire-la-situation-en-france",
       "periode": "Saisons 2025-2026 et 2026-2027",
-      "date_verif": "2026-12-21",
+      "date_verif": "2026-12-28",
       "type_donnee": "Veille vétérinaire officielle",
       "utilite": "Suit automatiquement le niveau de risque national en France (élevé, modéré ou négligeable) et le décompte des foyers commerciaux et basses-cours de la saison en cours.",
       "statut": "actualise"
@@ -2195,8 +2195,8 @@
   "reperes_epizootie_fiabilises": {
     "date_audit": "2026-12-08",
     "bilan_humain_annuel": {
-      "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°50 (December 15, 2026)",
-      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk50.pdf",
+      "source": "CHP Hong Kong, Avian Influenza Report Vol. 22 N°51 (December 22, 2026)",
+      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk51.pdf",
       "annee_2024": {
         "cas": 81,
         "deces": 4,
@@ -2317,9 +2317,9 @@
   "veille_automatisee": {
     "chp_hk_bulletin": {
       "volume": 22,
-      "numero": 50,
-      "date_publication": "December 15, 2026",
-      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk50.pdf",
+      "numero": 51,
+      "date_publication": "December 22, 2026",
+      "url": "https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk51.pdf",
       "cas_cumules": 1011,
       "deces_cumules": 480,
       "cfr_pct": 47.5
@@ -2327,11 +2327,11 @@
     "fao_empresi_30j": {
       "source": "FAO EMPRES-i+ (API publique CSV agrégeant WOAH WAHIS, CC BY 4.0)",
       "url": "https://data.apps.fao.org/catalog/iso/4849cca2-a2bf-4f1a-8348-ea01a692ff30",
-      "fenetre_debut": "2026-11-21",
-      "fenetre_fin": "2026-12-21",
-      "foyers_total": 219,
-      "foyers_domestiques": 71,
-      "foyers_faune_sauvage": 148,
+      "fenetre_debut": "2026-11-28",
+      "fenetre_fin": "2026-12-28",
+      "foyers_total": 169,
+      "foyers_domestiques": 68,
+      "foyers_faune_sauvage": 102,
       "foyers_captifs": 0,
       "pays_touches": 30,
       "pays_liste": [
@@ -2343,10 +2343,10 @@
         "Canada",
         "China, Taiwan Province of",
         "Estonia",
-        "France",
+        "Finland",
         "Germany",
-        "Honduras",
         "Hungary",
+        "India",
         "Indonesia",
         "Ireland",
         "Israel",
@@ -2354,19 +2354,19 @@
         "Japan",
         "Latvia",
         "Lithuania",
-        "Mexico",
         "Netherlands (Kingdom of the)",
-        "New Zealand",
         "Norway",
         "Poland",
         "Portugal",
         "Republic of Korea",
+        "Suriname",
         "Sweden",
         "Switzerland",
         "United States of America",
+        "Viet Nam",
         "the United Kingdom of Great Britain and Northern Ireland"
       ],
-      "derniere_observation": "2026-12-17",
+      "derniere_observation": "2026-12-19",
       "tronque_limite_1000": false
     },
     "france_agriculture": {
@@ -2381,11 +2381,11 @@
     },
     "ecdc_derniere_date": "2026-11-10",
     "woah_sitrep": {
-      "source": "WOAH / OMSA, HPAI Situation Report 88 (October 2026)",
-      "url": "https://www.woah.org/app/uploads/2026/11/hpai-situation-report-88.pdf",
+      "source": "WOAH / OMSA, HPAI Situation Report 89 (November 202 6)",
+      "url": "https://www.woah.org/app/uploads/2026/12/hpai-situation-report-89.pdf",
       "page_index": "https://www.woah.org/en/disease/avian-influenza/",
-      "numero_rapport": 88,
-      "periode_couverte": "October 2026",
+      "numero_rapport": 89,
+      "periode_couverte": "November 202 6",
       "vagues": [
         {
           "periode": "01 Oct 2024 - 30 Sep 2025",
@@ -2398,15 +2398,15 @@
           "periode": "01 Oct 2025 - 30 Sep 2026",
           "pays_volailles": 47,
           "foyers_volailles": 1660,
-          "pays_faune_sauvage": 61,
-          "foyers_faune_sauvage": 7860
+          "pays_faune_sauvage": 62,
+          "foyers_faune_sauvage": 7911
         },
         {
-          "periode": "01 Oct 2026 - 31 Oct 2026",
-          "pays_volailles": 11,
-          "foyers_volailles": 45,
-          "pays_faune_sauvage": 21,
-          "foyers_faune_sauvage": 182
+          "periode": "01 Oct 2026 - 30 Nov 2026",
+          "pays_volailles": 20,
+          "foyers_volailles": 160,
+          "pays_faune_sauvage": 32,
+          "foyers_faune_sauvage": 558
         }
       ]
     }
