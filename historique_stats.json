@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "description": "Série chronologique hebdomadaire des indicateurs observés H5N1/IAHP (mode ajout dédupliqué par date_coupure).",
-  "updated_at": "2026-12-28T16:56:47Z",
+  "updated_at": "2026-12-28T18:35:39Z",
   "snapshots": [
     {
       "date": "2026-12-09",
@@ -197,7 +197,7 @@
     },
     {
       "date": "2026-12-28",
-      "updated_at": "2026-12-28T16:56:47Z",
+      "updated_at": "2026-12-28T18:35:39Z",
       "indicateurs": {
         "cas_oms_cumules": 1011,
         "deces_oms_cumules": 480,
@@ -258,6 +258,18 @@
         "foyers_basse_cour_saison": 5,
         "foyers_total_saison": 9
       },
+      "france_adis": {
+        "date_creation": "2026-12-25",
+        "periode_fin": "2026-12-23",
+        "annee_volailles": 24,
+        "annee_captifs": 23,
+        "annee_faune_sauvage": 45,
+        "annee_total": 92,
+        "semaine_volailles": 0,
+        "semaine_captifs": 0,
+        "semaine_faune_sauvage": 4,
+        "semaine_total": 4
+      },
       "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
       "sources_statut": {
         "cdc": "actualise",
@@ -266,7 +278,8 @@
         "europepmc": "actualise",
         "chp_hk": "actualise",
         "woah_wahis": "actualise",
-        "agriculture_fr": "actualise"
+        "agriculture_fr": "actualise",
+        "adis_eu": "actualise"
       }
     }
   ]

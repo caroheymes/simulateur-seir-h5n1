@@ -4267,8 +4267,8 @@
         <section class="panel" id="sourcesTransparencyPanel" aria-label="Origine des données, dates, sources scientifiques et glossaire">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title" id="sourcesTitle">Origine des données, dates de vérification et registre des 25 sources officielles</h2>
-              <p class="panel-subtitle" id="sourcesSubtitle">Le registre détaillé des 25 sources officielles et le journal d'audit sont disponibles sur demande via LinkedIn</p>
+              <h2 class="panel-title" id="sourcesTitle">Origine des données, dates de vérification et registre des 26 sources officielles</h2>
+              <p class="panel-subtitle" id="sourcesSubtitle">Le registre détaillé des 26 sources officielles et le journal d'audit sont disponibles sur demande via LinkedIn</p>
             </div>
             <span class="badge badge-safe mono" id="sourcesLastCheckedBadge">Dernière vérification: 2026-12-09</span>
           </div>
@@ -4280,7 +4280,7 @@
               </article>
               <article class="nature-card nature-ref">
                 <h3 id="natureCard2Title">2. Actualisation hebdomadaire et périmètre</h3>
-                <p id="natureCard2Text">Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi matin (avec créneau de rattrapage en journée) et archivés dans historique_stats.json. La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.</p>
+                <p id="natureCard2Text">Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France, ADIS UE) sont collectés automatiquement chaque lundi matin (avec créneau de rattrapage en journée) et archivés dans historique_stats.json. La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.</p>
               </article>
               <article class="nature-card nature-sim">
                 <h3 id="natureCard3Title">3. Mode expert (simulateur SEIR) sur demande</h3>
@@ -4340,7 +4340,7 @@
                     </svg>
                   </span>
                   <h3 class="sources-lock-title" id="sourcesLockTitle">Sources disponibles sur demande</h3>
-                  <p class="sources-lock-text" id="sourcesLockText">Le registre complet des 25 sources officielles, leurs liens directs et le journal d'audit sont transmis sur simple demande via LinkedIn.</p>
+                  <p class="sources-lock-text" id="sourcesLockText">Le registre complet des 26 sources officielles, leurs liens directs et le journal d'audit sont transmis sur simple demande via LinkedIn.</p>
                   <a class="btn btn-primary btn-link-cta" id="btnSourcesLinkedin" href="https://www.linkedin.com/in/caroline-heymes" target="_blank" rel="noopener noreferrer">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="4" y="11" width="16" height="10" rx="2"></rect>
@@ -8222,8 +8222,8 @@
       if (subEl) {
         if (isSimple) {
           subEl.textContent = isEn
-            ? "The full register of 25 official sources and audit log are available on request via LinkedIn"
-            : "Le registre détaillé des 25 sources officielles et le journal d'audit sont disponibles sur demande via LinkedIn";
+            ? "The full register of 26 official sources and audit log are available on request via LinkedIn"
+            : "Le registre détaillé des 26 sources officielles et le journal d'audit sont disponibles sur demande via LinkedIn";
         } else {
           subEl.textContent = isEn
             ? "Full transparency on consolidated official bulletins, weekly automated updates and verifiable links"
@@ -9698,25 +9698,51 @@
           </article>`);
         }
         const fr = veille.france_agriculture;
-        if (fr && typeof fr === "object") {
-          const frUrl = safeHttpUrl(fr.url);
+        const adis = veille.france_adis;
+        if ((fr && typeof fr === "object") || (adis && typeof adis === "object")) {
+          const frUrl = fr && safeHttpUrl(fr.url);
           const frLink = frUrl
             ? `<a class="source-link" href="${escapeHtml(frUrl)}" target="_blank" rel="noopener noreferrer">agriculture.gouv.fr</a>`
             : "agriculture.gouv.fr";
-          const risqueTxt = fr.niveau_risque ? String(fr.niveau_risque) : "-";
+          const risqueTxt = fr && fr.niveau_risque ? String(fr.niveau_risque) : "-";
           const risqueEn = risqueTxt.includes("élevé") ? "high" : risqueTxt.includes("modéré") ? "moderate" : "negligible";
           const rBadge = risqueTxt.includes("élevé") ? "badge-danger" : risqueTxt.includes("modéré") ? "badge-warn" : "badge-safe";
-          const detailFoyers = isEn
-            ? (Number.isFinite(fr.foyers_commerciaux_saison) && Number.isFinite(fr.foyers_basse_cour_saison)
-              ? `${fmtNum(fr.foyers_total_saison, 0)} seasonal outbreaks (${fmtNum(fr.foyers_commerciaux_saison, 0)} farms, ${fmtNum(fr.foyers_basse_cour_saison, 0)} backyard)`
-              : `${fmtNum(fr.foyers_total_saison, 0)} seasonal outbreaks`)
-            : (Number.isFinite(fr.foyers_commerciaux_saison) && Number.isFinite(fr.foyers_basse_cour_saison)
-              ? `${fmtNum(fr.foyers_total_saison, 0)} foyers saison (${fmtNum(fr.foyers_commerciaux_saison, 0)} élevages, ${fmtNum(fr.foyers_basse_cour_saison, 0)} basses-cours)`
-              : `${fmtNum(fr.foyers_total_saison, 0)} foyers saison en cours`);
+          const detailFoyers = fr
+            ? (isEn
+              ? (Number.isFinite(fr.foyers_commerciaux_saison) && Number.isFinite(fr.foyers_basse_cour_saison)
+                ? `${fmtNum(fr.foyers_total_saison, 0)} seasonal outbreaks (${fmtNum(fr.foyers_commerciaux_saison, 0)} farms, ${fmtNum(fr.foyers_basse_cour_saison, 0)} backyard)`
+                : `${fmtNum(fr.foyers_total_saison, 0)} seasonal outbreaks`)
+              : (Number.isFinite(fr.foyers_commerciaux_saison) && Number.isFinite(fr.foyers_basse_cour_saison)
+                ? `${fmtNum(fr.foyers_total_saison, 0)} foyers saison (${fmtNum(fr.foyers_commerciaux_saison, 0)} élevages, ${fmtNum(fr.foyers_basse_cour_saison, 0)} basses-cours)`
+                : `${fmtNum(fr.foyers_total_saison, 0)} foyers saison en cours`))
+            : "";
+
+          let adisLine = "";
+          let adisMeta = "";
+          if (adis && typeof adis === "object" && adis.annee_en_cours) {
+            const an = adis.annee_en_cours;
+            const sem = adis.semaine || {};
+            const yrLabel = String(an.periode_fin || an.periode_debut || "").slice(0, 4) || "2026";
+            const endShort = an.periode_fin ? formatShortDate(an.periode_fin, appState.lang) : "-";
+            const semTot = Number.isFinite(sem.total) ? sem.total : 0;
+            adisLine = isEn
+              ? `<div style="margin-top:3px;"><strong>EU ADIS (${escapeHtml(yrLabel)} to ${escapeHtml(endShort)}):</strong> ${fmtNum(an.volailles || 0, 0)} poultry, ${fmtNum(an.oiseaux_captifs || 0, 0)} captive, ${fmtNum(an.faune_sauvage || 0, 0)} wild birds (${semTot > 0 ? `+${fmtNum(semTot, 0)}` : "0"} over last 7d)</div>`
+              : `<div style="margin-top:3px;"><strong>ADIS UE (${escapeHtml(yrLabel)} au ${escapeHtml(endShort)}):</strong> ${fmtNum(an.volailles || 0, 0)} volailles, ${fmtNum(an.oiseaux_captifs || 0, 0)} captifs, ${fmtNum(an.faune_sauvage || 0, 0)} faune sauvage (${semTot > 0 ? `+${fmtNum(semTot, 0)}` : "0"} sur 7 j)</div>`;
+            const adisUrl = safeHttpUrl(adis.url_portail || adis.url_annuel);
+            const adisLink = adisUrl
+              ? `<a class="source-link" href="${escapeHtml(adisUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? "EU ADIS" : "ADIS UE"}</a>`
+              : (isEn ? "EU ADIS" : "ADIS UE");
+            adisMeta = ` | ${adisLink}${adis.date_creation ? " (" + escapeHtml(adis.date_creation) + ")" : ""}`;
+          }
+
+          const frMeta = fr
+            ? `${frLink}${fr.date_maj ? (isEn ? " (updated " : " (maj ") + escapeHtml(fr.date_maj) + ")" : ""}`
+            : "";
           cardsHtml.push(`<article class="live-feed-card">
-            <div class="live-feed-head"><span>${isEn ? "France (Ministry of Agriculture)" : "France (DGAL)"}</span><span class="badge ${rBadge}">${isEn ? `Risk: ${risqueEn}` : `Risque ${escapeHtml(risqueTxt)}`}</span></div>
-            <div>${detailFoyers}${fr.depuis_le ? (isEn ? ` | ${risqueEn} risk since ` : ` | risque ${escapeHtml(risqueTxt)} depuis le `) + escapeHtml(fr.depuis_le) : ""}</div>
-            <div class="live-feed-meta">${wrapLockedSourceInline(`${frLink}${fr.date_maj ? (isEn ? " (updated " : " (maj ") + escapeHtml(fr.date_maj) + ")" : ""}`, isEn)}</div>
+            <div class="live-feed-head"><span>${isEn ? "France (Ministry of Agriculture & EU ADIS)" : "France (DGAL et ADIS UE)"}</span><span class="badge ${rBadge}">${isEn ? `Risk: ${risqueEn}` : `Risque ${escapeHtml(risqueTxt)}`}</span></div>
+            <div>${detailFoyers}${fr && fr.depuis_le ? (isEn ? ` | ${risqueEn} risk since ` : ` | risque ${escapeHtml(risqueTxt)} depuis le `) + escapeHtml(fr.depuis_le) : ""}</div>
+            ${adisLine}
+            <div class="live-feed-meta">${wrapLockedSourceInline(`${frMeta}${adisMeta}`, isEn)}</div>
           </article>`);
         }
         liveGrid.innerHTML = cardsHtml.join("");
@@ -12031,9 +12057,9 @@ for fid, jour in resultat.jours_arrivee.items():
         `<strong>Nature:</strong> Données officielles observées (non simulées). <strong>Sources:</strong> ${wrapLockedSourceInline('<a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH / OMSA</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 N°49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australie.', false)}`,
         `<strong>Data type:</strong> Observed official data (non-simulated). <strong>Sources:</strong> ${wrapLockedSourceInline('<a class="source-link" href="https://www.woah.org/en/disease/avian-influenza/" target="_blank" rel="noopener noreferrer">WOAH</a>, <a class="source-link" href="https://www.chp.gov.hk/files/pdf/2026_avian_influenza_report_vol22_wk49.pdf" target="_blank" rel="noopener noreferrer">CHP Hong Kong Vol. 22 No.49</a>, FAO EMPRES-i+, USDA-APHIS, EFSA, DAFF Australia.', true)}`
       );
-      setTxt("sourcesTitle", "Origine des données, dates de vérification et registre des 25 sources officielles", "Data provenance, verification dates and register of 25 official sources");
+      setTxt("sourcesTitle", "Origine des données, dates de vérification et registre des 26 sources officielles", "Data provenance, verification dates and register of 26 official sources");
       setTxt("sourcesLockTitle", "Sources disponibles sur demande", "Sources available on request");
-      setTxt("sourcesLockText", "Le registre complet des 25 sources officielles, leurs liens directs et le journal d'audit sont transmis sur simple demande via LinkedIn.", "The full register of 25 official sources, direct links and audit log are available on request via LinkedIn.");
+      setTxt("sourcesLockText", "Le registre complet des 26 sources officielles, leurs liens directs et le journal d'audit sont transmis sur simple demande via LinkedIn.", "The full register of 26 official sources, direct links and audit log are available on request via LinkedIn.");
       setTxt("btnSourcesLinkedinLabel", "Demander l'accès sur LinkedIn", "Request access on LinkedIn");
       const lockOverlay = document.getElementById("sourcesLockOverlay");
       if (lockOverlay) {
@@ -12043,7 +12069,7 @@ for fid, jour in resultat.jours_arrivee.items():
       setTxt("natureCard1Title", "1. Données officielles observées", "1. Observed official data");
       setTxt("natureCard1Text", "Cette page publique consolide exclusivement des comptages et bulletins officiels vérifiés (OMS, CHP Hong Kong, OMSA/WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australie, DGAL France). Ce sont des cas et des foyers recensés, pas des prédictions.", "This public page consolidates exclusively verified official tallies and bulletins (WHO, CHP Hong Kong, WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australia, French Ministry of Agriculture). These are reported cases and outbreaks, not forecasts.");
       setTxt("natureCard2Title", "2. Actualisation hebdomadaire et périmètre", "2. Weekly update cadence and scope");
-      setTxt("natureCard2Text", "Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi matin (avec créneau de rattrapage en journée) et archivés dans historique_stats.json. La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.", "Global headline indicators and surveillance feeds (CDC, CHP Hong Kong, FAO 30-day outbreaks, WOAH, France DGAL) are refreshed automatically every Monday morning (with a midday fallback slot) and archived in historique_stats.json. The country-by-country atlas breakdown and 9-subtype table are consolidated as of the date shown in the page header.");
+      setTxt("natureCard2Text", "Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France, ADIS UE) sont collectés automatiquement chaque lundi matin (avec créneau de rattrapage en journée) et archivés dans historique_stats.json. La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.", "Global headline indicators and surveillance feeds (CDC, CHP Hong Kong, FAO 30-day outbreaks, WOAH, France DGAL, EU ADIS) are refreshed automatically every Monday morning (with a midday fallback slot) and archived in historique_stats.json. The country-by-country atlas breakdown and 9-subtype table are consolidated as of the date shown in the page header.");
       setTxt("natureCard3Title", "3. Mode expert (simulateur SEIR) sur demande", "3. Expert mode (SEIR simulator) on request");
       setTxt("natureCard3Text", "Pour garder une façade publique strictement factuelle, le simulateur compartimental SEIR multi-populations, l'analyse spectrale et la carte de flux ne sont pas exposés ici. Un accès démonstration est disponible sur demande via LinkedIn.", "To keep the public view strictly factual and evidence-based, the multi-host SEIR compartmental simulator, spectral analysis and spatial flow map are not exposed here. Demonstration access is available on request via LinkedIn.");
       setTxt("epizooticHeading", "Repères épizootiques fiabilisés (volailles, faune sauvage et interface mammifères)", "Verified epizootic benchmarks (poultry, wild birds and mammal interface)");
@@ -13447,9 +13473,17 @@ for fid, jour in resultat.jours_arrivee.items():
           label: isEn ? "France seasonal outbreaks" : "Foyers France (saison en cours)",
           val: fmtNum(frCur.foyers_total_saison || 0, 0),
           delta: dFr,
-          sub: isEn
-            ? `Risk level: ${frCur.niveau_risque || "-"} (${frCur.foyers_commerciaux_saison || 0} commercial) - ${vsLabel}`
-            : `Niveau de risque: ${frCur.niveau_risque || "-"} (${frCur.foyers_commerciaux_saison || 0} commerciaux) - ${vsLabel}`,
+          sub: (() => {
+            const adisCur = latest.france_adis || {};
+            const adisNote = Number.isFinite(adisCur.annee_total)
+              ? (isEn
+                ? ` | EU ADIS: ${fmtNum(adisCur.annee_total, 0)} YTD (${adisCur.semaine_total > 0 ? `+${adisCur.semaine_total}` : "0"}/wk)`
+                : ` | ADIS UE: ${fmtNum(adisCur.annee_total, 0)} sur l'année (${adisCur.semaine_total > 0 ? `+${adisCur.semaine_total}` : "0"}/sem.)`)
+              : "";
+            return isEn
+              ? `Risk level: ${frCur.niveau_risque || "-"} (${frCur.foyers_commerciaux_saison || 0} commercial)${adisNote} - ${vsLabel}`
+              : `Niveau de risque: ${frCur.niveau_risque || "-"} (${frCur.foyers_commerciaux_saison || 0} commerciaux)${adisNote} - ${vsLabel}`;
+          })(),
         },
         {
           label: isEn ? "US dairy herds (USDA)" : "Élevages laitiers US (USDA)",
@@ -13563,11 +13597,17 @@ for fid, jour in resultat.jours_arrivee.items():
         "france_foyers_commerciaux",
         "france_foyers_basse_cour",
         "france_foyers_total",
+        "france_adis_annee_volailles",
+        "france_adis_annee_captifs",
+        "france_adis_annee_faune_sauvage",
+        "france_adis_annee_total",
+        "france_adis_semaine_total",
       ];
       const rows = snaps.map((s) => {
         const ind = s.indicateurs || {};
         const fao = s.fao_30j || {};
         const fr = s.france || {};
+        const adis = s.france_adis || {};
         return [
           s.date || "",
           s.updated_at || "",
@@ -13588,6 +13628,11 @@ for fid, jour in resultat.jours_arrivee.items():
           fr.foyers_commerciaux_saison ?? "",
           fr.foyers_basse_cour_saison ?? "",
           fr.foyers_total_saison ?? "",
+          adis.annee_volailles ?? "",
+          adis.annee_captifs ?? "",
+          adis.annee_faune_sauvage ?? "",
+          adis.annee_total ?? "",
+          adis.semaine_total ?? "",
         ]
           .map((v) => `"${String(v).replace(/"/g, '""')}"`)
           .join(",");

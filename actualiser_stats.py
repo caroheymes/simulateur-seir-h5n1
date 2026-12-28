@@ -70,6 +70,9 @@ URL_FAO_EMPRESI_BASE = (
     "avian-influenza-parameterized-query.sql"
 )
 URL_AGRICULTURE_FR = "https://agriculture.gouv.fr/influenza-aviaire-la-situation-en-france"
+URL_ADIS_PORTAL = "https://food.ec.europa.eu/animals/animal-diseases/animal-disease-information-system-adis_en"
+URL_ADIS_WEEKLY_PDF = "https://webgate.ec.europa.eu/tracesnt/adis/public/notification/outbreaks-weekly-report"
+URL_ADIS_YEAR_PDF = "https://webgate.ec.europa.eu/tracesnt/adis/public/notification/outbreaks-current-year-report"
 URL_WOAH_AI_INDEX = "https://www.woah.org/en/disease/avian-influenza/"
 URL_METADATA_TOKEN = (
     "http://metadata.google.internal/computeMetadata/v1/"
@@ -451,6 +454,194 @@ def collecter_agriculture_fr() -> dict[str, Any]:
     return parser_html_agriculture_fr(_requete_http_texte(URL_AGRICULTURE_FR))
 
 
+_RE_CELLULE_ADIS = re.compile(r"(\d+)\s+(\d{2}/\d{2}/\d{2})|(?<!\d)/(?!\d)")
+_RE_LIGNE_HPAI_ADIS = re.compile(
+    r"(HPAI\(NON-P\)\s+in\s+(?:Captive|Wild)\s+Birds\s*/\s*"
+    r"(?:H\d+N\d+|H\d+\s*\(N\s+untyped\)|Untyped\s+or\s+partially\s+typed)"
+    r"|High\s+pathogenicity\s+avian\s+influenza\s+viruses\s*\(Inf\.\s*with\)\s*\(poultry\)\s*/\s*"
+    r"(?:H\d+N\d+|H\d+\s*\(N\s+untyped\)|Untyped\s+or\s+partially\s+typed))",
+    flags=re.IGNORECASE,
+)
+
+
+def _date_adis_vers_iso(tok: str | None) -> str | None:
+    """Convertit une date ADIS ('dd/mm/yy' ou 'dd/mm/yyyy') en ISO 'YYYY-MM-DD'."""
+    if not tok:
+        return None
+    m = re.match(r"^(\d{2})/(\d{2})/(\d{2,4})$", tok.strip())
+    if not m:
+        return None
+    jour, mois, an = m.group(1), m.group(2), m.group(3)
+    if len(an) == 2:
+        an = f"20{an}"
+    return f"{an}-{mois}-{jour}"
+
+
+def parser_pages_adis_france(
+    pages_texte: list[str],
+    code_pays: str = "FR",
+    est_hebdo: bool = False,
+) -> dict[str, Any]:
+    """Extrait les foyers IAHP notifiés par un État membre depuis les pages de synthèse d'un PDF ADIS."""
+    complet = "\n".join(pages_texte)
+    m_per = re.search(
+        r"Reporting\s+period\s*:\s*(\d{2}/\d{2}/\d{4})\s*-\s*(\d{2}/\d{2}/\d{4})",
+        complet,
+        flags=re.IGNORECASE,
+    )
+    m_crea = re.search(r"created\s+on\s+(\d{2}/\d{2}/\d{4})", complet, flags=re.IGNORECASE)
+
+    codes_pays: list[str] = []
+    for page in pages_texte:
+        m_hdr = re.search(r"Disease\s*/\s*Disease\s+type[ \t]+([A-Z]{2}(?:[ \t]+[A-Z]{2})+)(?=\s|$)", page)
+        if m_hdr:
+            codes_pays = m_hdr.group(1).split()
+            break
+    if not codes_pays:
+        raise ValueError("En-tête des pays introuvable dans la synthèse ADIS.")
+
+    periode_debut = _date_adis_vers_iso(m_per.group(1)) if m_per else None
+    periode_fin = _date_adis_vers_iso(m_per.group(2)) if m_per else None
+    date_creation = _date_adis_vers_iso(m_crea.group(1)) if m_crea else None
+
+    # Sur le rapport hebdomadaire, un pays sans aucune notification sur 7 jours n'a pas de colonne
+    if code_pays not in codes_pays:
+        if est_hebdo:
+            return {
+                "periode_debut": periode_debut,
+                "periode_fin": periode_fin,
+                "date_creation": date_creation,
+                "volailles": 0,
+                "oiseaux_captifs": 0,
+                "faune_sauvage": 0,
+                "total": 0,
+                "derniere_notification": None,
+                "derniere_date_volailles": None,
+                "derniere_date_captifs": None,
+                "derniere_date_faune": None,
+            }
+        raise ValueError(f"Code pays '{code_pays}' absent de la synthèse annuelle ADIS.")
+
+    idx_pays = codes_pays.index(code_pays)
+    nb_cols = len(codes_pays)
+
+    pages_propres: list[str] = []
+    for page in pages_texte:
+        p = re.sub(r"Total of outbreaks by disease / disease type and country.*", "", page)
+        p = re.sub(r"Reporting period:.*", "", p)
+        p = re.sub(r"Disease\s*/\s*Disease\s+type[ \t]+[A-Z]{2}(?:[ \t]+[A-Z]{2})+(?=\s|$)", "", p)
+        p = re.sub(r"Legend[\s\S]*$", "", p)
+        p = re.sub(r"\n\d+\s*\nAdis\s+(?:Weekly|current\s+year)\s+notification:.*", "", p, flags=re.IGNORECASE)
+        p = re.sub(r"Adis\s+(?:Weekly|current\s+year)\s+notification:.*", "", p, flags=re.IGNORECASE)
+        p = re.sub(r"The data in this report reflect.*", "", p, flags=re.IGNORECASE)
+        pages_propres.append(p)
+
+    bloc = "\n".join(pages_propres)
+    compteurs = {"volailles": 0, "oiseaux_captifs": 0, "faune_sauvage": 0}
+    dates_cat: dict[str, list[str]] = {"volailles": [], "oiseaux_captifs": [], "faune_sauvage": []}
+
+    for m in _RE_LIGNE_HPAI_ADIS.finditer(bloc):
+        lib = re.sub(r"\s+", " ", m.group(1)).strip().lower()
+        suite = bloc[m.end() :]
+        cellules: list[tuple[int, str | None]] = []
+        for cm in _RE_CELLULE_ADIS.finditer(suite):
+            if cm.group(1) is not None:
+                cellules.append((int(cm.group(1)), _date_adis_vers_iso(cm.group(2))))
+            else:
+                cellules.append((0, None))
+            if len(cellules) == nb_cols:
+                break
+        if len(cellules) != nb_cols:
+            continue
+
+        nb, dt_iso = cellules[idx_pays]
+        if "(poultry)" in lib:
+            cat = "volailles"
+        elif "captive" in lib:
+            cat = "oiseaux_captifs"
+        else:
+            cat = "faune_sauvage"
+        compteurs[cat] += nb
+        if nb > 0 and dt_iso:
+            dates_cat[cat].append(dt_iso)
+
+    toutes_dates = [d for liste in dates_cat.values() for d in liste]
+    return {
+        "periode_debut": periode_debut,
+        "periode_fin": periode_fin,
+        "date_creation": date_creation,
+        "volailles": compteurs["volailles"],
+        "oiseaux_captifs": compteurs["oiseaux_captifs"],
+        "faune_sauvage": compteurs["faune_sauvage"],
+        "total": compteurs["volailles"] + compteurs["oiseaux_captifs"] + compteurs["faune_sauvage"],
+        "derniere_notification": max(toutes_dates) if toutes_dates else None,
+        "derniere_date_volailles": max(dates_cat["volailles"]) if dates_cat["volailles"] else None,
+        "derniere_date_captifs": max(dates_cat["oiseaux_captifs"]) if dates_cat["oiseaux_captifs"] else None,
+        "derniere_date_faune": max(dates_cat["faune_sauvage"]) if dates_cat["faune_sauvage"] else None,
+    }
+
+
+def _lire_pages_synthese_adis(url_pdf: str) -> list[str]:
+    """Télécharge un rapport PDF ADIS et extrait uniquement ses premières pages de synthèse."""
+    try:
+        import pypdf  # type: ignore[import-not-found]
+    except ImportError as exc:
+        raise RuntimeError("Dépendance optionnelle 'pypdf' absente pour collecter ADIS.") from exc
+
+    octets = _requete_http_octets(url_pdf, timeout=TIMEOUT_FAO_SEC)
+    if not octets.startswith(b"%PDF"):
+        raise ValueError(f"Réponse non PDF depuis {url_pdf}.")
+    lecteur = pypdf.PdfReader(io.BytesIO(octets))
+    pages: list[str] = []
+    for i in range(min(5, len(lecteur.pages))):
+        txt = lecteur.pages[i].extract_text() or ""
+        if i == 0 or "Total of outbreaks by disease" in txt:
+            pages.append(txt)
+    if not pages:
+        raise ValueError(f"Aucune page de synthèse lisible dans {url_pdf}.")
+    return pages
+
+
+def collecter_adis_france() -> dict[str, Any]:
+    """Collecte les bilans officiels ADIS (Commission européenne) pour la France (année civile et semaine)."""
+    pages_an = _lire_pages_synthese_adis(URL_ADIS_YEAR_PDF)
+    pages_hebdo = _lire_pages_synthese_adis(URL_ADIS_WEEKLY_PDF)
+    an = parser_pages_adis_france(pages_an, code_pays="FR", est_hebdo=False)
+    sem = parser_pages_adis_france(pages_hebdo, code_pays="FR", est_hebdo=True)
+    return {
+        "source": "adis_eu",
+        "statut": "ok",
+        "france_adis": {
+            "source": "Commission européenne ADIS (Animal Disease Information System)",
+            "url_portail": URL_ADIS_PORTAL,
+            "url_annuel": URL_ADIS_YEAR_PDF,
+            "url_hebdo": URL_ADIS_WEEKLY_PDF,
+            "date_creation": an.get("date_creation") or sem.get("date_creation"),
+            "annee_en_cours": {
+                "periode_debut": an.get("periode_debut"),
+                "periode_fin": an.get("periode_fin"),
+                "volailles": an["volailles"],
+                "oiseaux_captifs": an["oiseaux_captifs"],
+                "faune_sauvage": an["faune_sauvage"],
+                "total": an["total"],
+                "derniere_notification": an.get("derniere_notification"),
+                "derniere_date_volailles": an.get("derniere_date_volailles"),
+                "derniere_date_captifs": an.get("derniere_date_captifs"),
+                "derniere_date_faune": an.get("derniere_date_faune"),
+            },
+            "semaine": {
+                "periode_debut": sem.get("periode_debut"),
+                "periode_fin": sem.get("periode_fin"),
+                "volailles": sem["volailles"],
+                "oiseaux_captifs": sem["oiseaux_captifs"],
+                "faune_sauvage": sem["faune_sauvage"],
+                "total": sem["total"],
+                "derniere_notification": sem.get("derniere_notification"),
+            },
+        },
+    }
+
+
 def extraire_dernier_pdf_woah(html_brut: str) -> tuple[str, int]:
     """Repère l'URL du dernier HPAI Situation Report PDF indexé sur woah.org."""
     trouves: list[tuple[int, str]] = []
@@ -826,6 +1017,9 @@ def construire_snapshot_historique(donnees: dict[str, Any]) -> dict[str, Any]:
     veille = donnees.get("veille_automatisee") or {}
     fao = veille.get("fao_empresi_30j") or {}
     fr = veille.get("france_agriculture") or {}
+    adis = veille.get("france_adis") or {}
+    adis_an = adis.get("annee_en_cours") or {}
+    adis_sem = adis.get("semaine") or {}
 
     sources_cibles = {
         "cdc",
@@ -833,6 +1027,7 @@ def construire_snapshot_historique(donnees: dict[str, Any]) -> dict[str, Any]:
         "woah_wahis",
         "fao",
         "agriculture_fr",
+        "adis_eu",
         "europepmc",
         "ecdc",
     }
@@ -873,6 +1068,18 @@ def construire_snapshot_historique(donnees: dict[str, Any]) -> dict[str, Any]:
             "foyers_commerciaux_saison": fr.get("foyers_commerciaux_saison"),
             "foyers_basse_cour_saison": fr.get("foyers_basse_cour_saison"),
             "foyers_total_saison": fr.get("foyers_total_saison"),
+        },
+        "france_adis": {
+            "date_creation": adis.get("date_creation"),
+            "periode_fin": adis_an.get("periode_fin"),
+            "annee_volailles": adis_an.get("volailles"),
+            "annee_captifs": adis_an.get("oiseaux_captifs"),
+            "annee_faune_sauvage": adis_an.get("faune_sauvage"),
+            "annee_total": adis_an.get("total"),
+            "semaine_volailles": adis_sem.get("volailles"),
+            "semaine_captifs": adis_sem.get("oiseaux_captifs"),
+            "semaine_faune_sauvage": adis_sem.get("faune_sauvage"),
+            "semaine_total": adis_sem.get("total"),
         },
         "statut_interhumain": str(donnees.get("statut_interhumain") or ""),
         "sources_statut": sources_statut,
@@ -948,6 +1155,7 @@ def actualiser(
             ("woah_wahis", collecter_woah_sitrep),
             ("fao", collecter_fao_empresi),
             ("agriculture_fr", collecter_agriculture_fr),
+            ("adis_eu", collecter_adis_france),
             ("europepmc", collecter_europepmc),
             ("ecdc", collecter_ecdc),
         ):
@@ -1007,6 +1215,9 @@ def actualiser(
 
                 elif nom == "agriculture_fr" and "france_agriculture" in res:
                     veille["france_agriculture"] = res["france_agriculture"]
+
+                elif nom == "adis_eu" and "france_adis" in res:
+                    veille["france_adis"] = res["france_adis"]
 
                 elif nom == "europepmc" and "publications_europepmc_2024_2026" in res:
                     ind["publications_europepmc_2024_2026"] = int(res["publications_europepmc_2024_2026"])

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28T16:56:47Z",
+  "updated_at": "2026-12-28T18:35:39Z",
   "date_coupure": "2026-12-28",
   "statut_interhumain": "Aucune transmission interhumaine confirmée (CDC, ECDC, OMS, SpF)",
   "indicateurs": {
@@ -214,6 +214,16 @@
       "date_verif": "2026-12-28",
       "type_donnee": "Veille vétérinaire officielle",
       "utilite": "Suit automatiquement le niveau de risque national en France (élevé, modéré ou négligeable) et le décompte des foyers commerciaux et basses-cours de la saison en cours.",
+      "statut": "actualise"
+    },
+    {
+      "id": "adis_eu",
+      "label": "Commission européenne (ADIS): notifications officielles IAHP France (hebdomadaire et année civile)",
+      "url": "https://food.ec.europa.eu/animals/animal-diseases/animal-disease-information-system-adis_en",
+      "periode": "Année civile en cours et semaine glissante",
+      "date_verif": "2026-12-28",
+      "type_donnee": "Veille vétérinaire officielle",
+      "utilite": "Complète la page DGAL France par les notifications réglementaires européennes ADIS (volailles, oiseaux captifs et faune sauvage) publiées chaque semaine sans délai éditorial.",
       "statut": "actualise"
     },
     {
@@ -2409,6 +2419,34 @@
           "foyers_faune_sauvage": 558
         }
       ]
+    },
+    "france_adis": {
+      "source": "Commission européenne ADIS (Animal Disease Information System)",
+      "url_portail": "https://food.ec.europa.eu/animals/animal-diseases/animal-disease-information-system-adis_en",
+      "url_annuel": "https://webgate.ec.europa.eu/tracesnt/adis/public/notification/outbreaks-current-year-report",
+      "url_hebdo": "https://webgate.ec.europa.eu/tracesnt/adis/public/notification/outbreaks-weekly-report",
+      "date_creation": "2026-12-25",
+      "annee_en_cours": {
+        "periode_debut": "2026-01-01",
+        "periode_fin": "2026-12-23",
+        "volailles": 24,
+        "oiseaux_captifs": 23,
+        "faune_sauvage": 45,
+        "total": 92,
+        "derniere_notification": "2026-12-17",
+        "derniere_date_volailles": "2026-11-20",
+        "derniere_date_captifs": "2026-12-08",
+        "derniere_date_faune": "2026-12-17"
+      },
+      "semaine": {
+        "periode_debut": "2026-12-17",
+        "periode_fin": "2026-12-23",
+        "volailles": 0,
+        "oiseaux_captifs": 0,
+        "faune_sauvage": 4,
+        "total": 4,
+        "derniere_notification": "2026-12-21"
+      }
     }
   },
   "atlas_mondial": {
