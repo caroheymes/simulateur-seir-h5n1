@@ -4280,7 +4280,7 @@
               </article>
               <article class="nature-card nature-ref">
                 <h3 id="natureCard2Title">2. Actualisation hebdomadaire et périmètre</h3>
-                <p id="natureCard2Text">Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi à 06h00 UTC (07h00 heure de Paris en hiver). La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.</p>
+                <p id="natureCard2Text">Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi matin (avec créneau de rattrapage en journée) et archivés dans historique_stats.json. La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.</p>
               </article>
               <article class="nature-card nature-sim">
                 <h3 id="natureCard3Title">3. Mode expert (simulateur SEIR) sur demande</h3>
@@ -12043,7 +12043,7 @@ for fid, jour in resultat.jours_arrivee.items():
       setTxt("natureCard1Title", "1. Données officielles observées", "1. Observed official data");
       setTxt("natureCard1Text", "Cette page publique consolide exclusivement des comptages et bulletins officiels vérifiés (OMS, CHP Hong Kong, OMSA/WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australie, DGAL France). Ce sont des cas et des foyers recensés, pas des prédictions.", "This public page consolidates exclusively verified official tallies and bulletins (WHO, CHP Hong Kong, WOAH, FAO EMPRES-i+, CDC, USDA, EFSA, DAFF Australia, French Ministry of Agriculture). These are reported cases and outbreaks, not forecasts.");
       setTxt("natureCard2Title", "2. Actualisation hebdomadaire et périmètre", "2. Weekly update cadence and scope");
-      setTxt("natureCard2Text", "Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi à 06h17 UTC (07h17 heure de Paris en hiver) et archivés dans historique_stats.json. La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.", "Global headline indicators and surveillance feeds (CDC, CHP Hong Kong, FAO 30-day outbreaks, WOAH, France DGAL) are refreshed automatically every Monday at 06:17 UTC and archived in historique_stats.json. The country-by-country atlas breakdown and 9-subtype table are consolidated as of the date shown in the page header.");
+      setTxt("natureCard2Text", "Les indicateurs mondiaux et flux de veille (CDC, CHP Hong Kong, FAO 30 jours, WOAH, DGAL France) sont collectés automatiquement chaque lundi matin (avec créneau de rattrapage en journée) et archivés dans historique_stats.json. La ventilation pays par pays de l'atlas et le tableau des 9 variants sont consolidés à la date indiquée en tête de page.", "Global headline indicators and surveillance feeds (CDC, CHP Hong Kong, FAO 30-day outbreaks, WOAH, France DGAL) are refreshed automatically every Monday morning (with a midday fallback slot) and archived in historique_stats.json. The country-by-country atlas breakdown and 9-subtype table are consolidated as of the date shown in the page header.");
       setTxt("natureCard3Title", "3. Mode expert (simulateur SEIR) sur demande", "3. Expert mode (SEIR simulator) on request");
       setTxt("natureCard3Text", "Pour garder une façade publique strictement factuelle, le simulateur compartimental SEIR multi-populations, l'analyse spectrale et la carte de flux ne sont pas exposés ici. Un accès démonstration est disponible sur demande via LinkedIn.", "To keep the public view strictly factual and evidence-based, the multi-host SEIR compartmental simulator, spectral analysis and spatial flow map are not exposed here. Demonstration access is available on request via LinkedIn.");
       setTxt("epizooticHeading", "Repères épizootiques fiabilisés (volailles, faune sauvage et interface mammifères)", "Verified epizootic benchmarks (poultry, wild birds and mammal interface)");
@@ -13536,8 +13536,8 @@ for fid, jour in resultat.jours_arrivee.items():
       const foot = document.getElementById("historyFootNote");
       if (foot) {
         foot.innerHTML = isEn
-          ? `Series automatically appended in <code>historique_stats.json</code> every Monday (06:17 UTC). Rolling (FAO 30d), seasonal (France) and cumulative (WHO/USDA) scales are kept separate for methodological accuracy.`
-          : `Série alimentée automatiquement dans <code>historique_stats.json</code> chaque lundi (06h17 UTC). Les échelles glissantes (FAO 30 j), saisonnières (France) et cumulées (OMS/USDA) sont séparées pour éviter toute lecture trompeuse.`;
+          ? `Series automatically appended in <code>historique_stats.json</code> every Monday morning (with a midday fallback slot). Rolling (FAO 30d), seasonal (France) and cumulative (WHO/USDA) scales are kept separate for methodological accuracy.`
+          : `Série alimentée automatiquement dans <code>historique_stats.json</code> chaque lundi matin (avec créneau de rattrapage en journée). Les échelles glissantes (FAO 30 j), saisonnières (France) et cumulées (OMS/USDA) sont séparées pour éviter toute lecture trompeuse.`;
       }
     }
 

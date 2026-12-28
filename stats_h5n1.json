@@ -2381,11 +2381,11 @@
     },
     "ecdc_derniere_date": "2026-11-10",
     "woah_sitrep": {
-      "source": "WOAH / OMSA, HPAI Situation Report 89 (November 202 6)",
+      "source": "WOAH / OMSA, HPAI Situation Report 89 (November 2026)",
       "url": "https://www.woah.org/app/uploads/2026/12/hpai-situation-report-89.pdf",
       "page_index": "https://www.woah.org/en/disease/avian-influenza/",
       "numero_rapport": 89,
-      "periode_couverte": "November 202 6",
+      "periode_couverte": "November 2026",
       "vagues": [
         {
           "periode": "01 Oct 2024 - 30 Sep 2025",

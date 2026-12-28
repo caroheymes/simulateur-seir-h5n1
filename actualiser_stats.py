@@ -471,6 +471,12 @@ def _entier_en(tok: str) -> int:
     return int(tok.replace(",", "").strip())
 
 
+def _corriger_crenage_annees(texte: str) -> str:
+    """Répare les coupures de crénage PDF sur les années (ex. '202 6' -> '2026')."""
+    corrige = re.sub(r"\b(20\d)\s+(\d)\b", r"\1\2", texte)
+    return re.sub(r"\b(20)\s+(\d{2})\b", r"\1\2", corrige)
+
+
 def parser_texte_woah_sitrep(
     texte: str,
     url: str = "",
@@ -491,10 +497,10 @@ def parser_texte_woah_sitrep(
         flags=re.IGNORECASE,
     )
     if m_per:
-        periode_couverte = m_per.group(1).strip()
+        periode_couverte = _corriger_crenage_annees(m_per.group(1).strip())
 
     idx_t1 = norm.find("Table 1.")
-    bloc_t1 = norm[idx_t1 : idx_t1 + 1800] if idx_t1 != -1 else norm
+    bloc_t1 = _corriger_crenage_annees(norm[idx_t1 : idx_t1 + 1800] if idx_t1 != -1 else norm)
 
     periodes = re.findall(
         r"\d{2}\s+[A-Za-z]{3,9}\s+202\d\s*[-–—]\s*\d{2}\s+[A-Za-z]{3,9}\s+202\d",

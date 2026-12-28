@@ -2,8 +2,9 @@ name: Refresh H5N1 statistics
 
 on:
   schedule:
-    # Lundi 06h17 UTC (07h17 hiver / 08h17 été heure de Paris), décalé hors minute :00
-    - cron: "17 6 * * 1"
+    # Lundi 03h43 UTC (créneau creux: 04h43 hiver / 05h43 été Paris) + rattrapage 12h43 UTC si créneau matinal décalé/ignoré
+    - cron: "43 3 * * 1"
+    - cron: "43 12 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -19,31 +20,50 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     outputs:
-      updated: ${{ steps.commit.outputs.updated }}
+      updated: ${{ steps.commit.outputs.updated || 'false' }}
       sha: ${{ steps.commit.outputs.sha }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Skip duplicate scheduled run if already updated today
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            TODAY=$(date -u +%Y-%m-%d)
+            LAST_DATE=$(python3 -c 'import json; print(json.load(open("stats_h5n1.json", encoding="utf-8")).get("date_coupure", ""))' 2>/dev/null || echo "")
+            if [ "$LAST_DATE" = "$TODAY" ]; then
+              echo "Deja actualise aujourd'hui ($TODAY), saut du creneau de rattrapage."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "should_run=true" >> "$GITHUB_OUTPUT"
+
       - name: Set up Python 3.12
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install dependencies
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
 
       - name: Fetch public H5N1 updates and validate scenarios with SciPy
+        if: steps.guard.outputs.should_run == 'true'
         run: python actualiser_stats.py
 
       - name: Run unit tests after update
+        if: steps.guard.outputs.should_run == 'true'
         run: pytest -q test_seir_multihote.py test_seir_spatial.py test_seuils_surveillance.py
 
       - name: Commit updated stats_h5n1.json and historique_stats.json if changed
         id: commit
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           if git diff --quiet stats_h5n1.json historique_stats.json && [ -z "$(git ls-files --others --exclude-standard historique_stats.json)" ]; then
             echo "updated=false" >> "$GITHUB_OUTPUT"
